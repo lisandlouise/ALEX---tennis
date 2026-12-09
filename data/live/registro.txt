@@ -1,0 +1,14 @@
+[2026-12-09 17:51:55] Avvio: notifiche attive, filtro tutti
+[2026-12-09 17:51:59] Nuova partita: Andrade da Silva L. – Covato M. (CHALLENGER UOMINI - SINGOLARE: La Paz (Bolivia), t), prematch 13 book
+[2026-12-09 17:52:00] Nuova partita: Osorio J. S. – Agamenone F. (CHALLENGER UOMINI - SINGOLARE: La Paz (Bolivia), t), prematch 13 book
+[2026-12-09 17:52:01] Nuova partita: Alvarez Valdes L. C. – Ganesan A. (CHALLENGER UOMINI - SINGOLARE: La Paz (Bolivia), t), prematch 13 book
+[2026-12-09 17:52:03] Nuova partita: Fabre A. – Baker B. (ITF UOMINI - SINGOLARE: M25 Punta Cana 2 (Repubbli), prematch 9 book
+[2026-12-09 17:52:06] Nuova partita: Gakhov I. – Munoz E. (ITF UOMINI - SINGOLARE: M25 Punta Cana 2 (Repubbli), prematch 4 book
+[2026-12-09 17:52:07] Nuova partita: Reguer A. – Milovanova V. (ITF DONNE - SINGOLARE: W35 Sharm ElSheikh 3 (Egitt), prematch 13 book
+[2026-12-09 17:52:08] Nuova partita: Kucikova K. N. – Sedysheva A. (ITF DONNE - SINGOLARE: W35 Sharm ElSheikh 3 (Egitt), prematch 13 book
+[2026-12-09 17:52:09] Nuova partita: Kujovic K. – Ziatdinova A. (ITF DONNE - SINGOLARE: W35 Sharm ElSheikh 3 (Egitt), prematch 13 book
+[2026-12-09 17:52:10] Nuova partita: Korpanec Davies A. – Slama M. (ITF DONNE - SINGOLARE: W35 Weston, FL 3 (USA), ter), prematch 13 book
+[2026-12-09 17:52:11] Nuova partita: McAdoo R. – Gailis R. (ITF DONNE - SINGOLARE: W35 Weston, FL 3 (USA), ter), prematch 13 book
+[2026-12-09 17:52:13] Nuova partita: Teixido Garcia A. – El Jardi D. (ITF DONNE - SINGOLARE: W35 Weston, FL 3 (USA), ter), prematch 13 book
+[2026-12-09 17:52:14] Nuova partita: Vozniak K. – Hu V. (ITF DONNE - SINGOLARE: W35 Weston, FL 3 (USA), ter), prematch 1 book
+[2026-12-09 17:52:15] Nuova partita: Brancaccio N. – Ce G. (ITF DONNE - SINGOLARE: W50 Punta Cana 2 (Repubblic), prematch 12 book
