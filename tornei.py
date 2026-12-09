@@ -176,7 +176,7 @@ TAG_RE = re.compile(r"<[^>]+>")
 SLAMS = {"australian-open": "Slam", "french-open": "Slam", "roland-garros": "Slam", "wimbledon": "Slam", "us-open": "Slam"}
 EXCL = ("itf", "utr", "exhibition", "showdown", "teamtennis", "davis", "billie", "united-cup", "hopman", "laver",
         "next-gen", "olympic", "championship", "invitational", "kooyong", "mubadala", "six-kings", "hurlingham",
-        "battle", "tie-break", "fed-cup", "team", "world-tennis-league", "boodles", "giorgio")
+        "battle", "tie-break", "fed-cup", "team", "world-tennis-league", "boodles", "giorgio", "atp-cup")
 # traduzioni dei nomi di citta' usate da diretta.it
 TRAD = {"rome": ["roma", "rome"], "munich": ["monaco"], "hamburg": ["amburgo"], "stuttgart": ["stoccarda"],
         "barcelona": ["barcellona"], "beijing": ["pechino"], "london": ["londra"], "marseille": ["marsiglia"],
@@ -189,7 +189,9 @@ TRAD = {"rome": ["roma", "rome"], "munich": ["monaco"], "hamburg": ["amburgo"], 
         "strasbourg": ["strasburgo"], "nottingham": ["nottingham"], "rabat": ["rabat"], "lyon": ["lione", "lyon"],
         "masters-cup-atp": ["finals-turin", "finals-torino", "finals-london"],
         "masters-cup-wta": ["finals-riyadh", "finals-cancun", "finals-guadalajara", "finals-fort-worth", "finals-indian-wells"],
-        "french-open": ["french-open", "open-di-francia"], "roland-garros": ["french-open", "open-di-francia"]}
+        "french-open": ["french-open", "open-di-francia"], "queen-s-club": ["londra", "london", "queens-club"],
+        "tokyo-japan-open": ["tokyo"], "bucharest": ["bucarest"], "portoroz-wta": ["portorose"], "portoroz": ["portorose"],
+        "saint-petersburg": ["st-petersburg", "san-pietroburgo"], "wta-elite-trophy": ["zhuhai"], "hertogenbosch": ["s-hertogenbosch", "hertogenbosch"], "roland-garros": ["french-open", "open-di-francia"]}
 
 
 def strip(x):
@@ -234,7 +236,7 @@ def level(tour, slug, name, usd, draw):
     if usd is None:
         return "?"
     if tour == "wta":
-        return ("1000" if usd >= 2300000 else "500" if usd >= 700000 else "250" if usd >= 180000
+        return ("1000" if usd >= 2300000 else "500" if usd >= 700000 else "250" if usd >= 210000
                 else "125" if usd >= 80000 else "ITF")
     return ("1000" if usd >= 4500000 else "500" if usd >= 1600000 else "250" if usd >= 420000
             else "Challenger" if usd >= 30000 else "ITF")
@@ -253,7 +255,7 @@ def te_calendar(tour, year):
         if not m:
             continue
         cells = [strip(c) for c in top_level(tr, "td")]
-        d = re.search(r"(\d{2})\.(\d{2})\.(\d{4})", " ".join(cells))
+        d = re.search(r"(\d{2})\.(\d{2})\.\s*(\d{4})", " ".join(cells))
         usd, cur = None, None
         draw = None
         for i, c in enumerate(cells):
@@ -266,26 +268,42 @@ def te_calendar(tour, year):
                         break
         name_m = re.search(r'href="[^"]*/%s/%s/%s/"[^>]*>(.*?)</a>' % (re.escape(m.group(1)), m.group(2), path), tr, re.S)
         name = strip(name_m.group(1)) if name_m else m.group(1)
+        sf = re.search(r'class="s-color"[^>]*>\s*<span title="([^"]+)"', tr)
         conv = usd * (1.1 if cur == "€" else 1.27 if cur == "£" else 1.0) if usd else None
         rows.append({"anno": year, "circuito": tour.upper(), "slug_te": m.group(1), "nome": name,
                      "inizio": "%s-%s-%s" % (d.group(3), d.group(2), d.group(1)) if d else "",
-                     "montepremi": int(usd) if usd else "", "valuta": cur or "", "tabellone": draw or "",
+                     "montepremi": int(usd) if usd else "", "valuta": cur or "", "tabellone": draw or "", "superficie_te": sf.group(1) if sf else "",
                      "livello": level(tour, m.group(1), name, conv, draw)})
     if not rows:
         save_raw("te_calendario_%s_%d_vuoto.html" % (tour, year), html, 500000)
     return st, rows
 
 
+MENU = {"ATP": [], "WTA": []}   # (nome, slug) dal menu di diretta.it
+
+
+def norm(x):
+    import unicodedata
+    x = unicodedata.normalize("NFKD", x or "").encode("ascii", "ignore").decode().lower()
+    x = re.sub(r"\b(wta|atp|challenger)\b", " ", x)
+    return re.sub(r"[^a-z0-9]+", "-", x).strip("-")
+
+
 def candidates(te_slug, name, tour):
     base = re.sub(r"-(wta|atp)$", "", te_slug)
     base2 = re.sub(r"-\d+$", "", base)
+    nm = norm(name)
+    nm2 = re.sub(r"-\d+$", "", nm)
     out = []
-    for c in TRAD.get(base, []) + TRAD.get(base2, []) + [base, base2, re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")]:
+    pool = TRAD.get(te_slug, []) + TRAD.get(base, []) + TRAD.get(base2, []) + [base, base2, nm]
+    for mn, mu in MENU.get(tour, []):
+        n = norm(mn)
+        if n in (nm, nm2, base, base2) or mu in (base, base2) or n.startswith(nm2 + "-") or mu.startswith(base2 + "-"):
+            pool.append(mu)
+    for c in pool:
         if c and c not in out:
             out.append(c)
-    if tour == "WTA":
-        out += [c + "-2" for c in out[:2]]
-    return out[:6]
+    return out[:10]
 
 
 def diretta_archive(cat, slug):
@@ -318,6 +336,9 @@ def main():
             rep["menu"][u] = {"http": st, "lunghezza": len(txt or "")}
             if st == 200 and txt:
                 save_raw("menu_%s.txt" % u.replace("/", "_"), txt, 200000)
+                tour = {"5724": "ATP", "5725": "WTA"}.get(cid)
+                if tour:
+                    MENU[tour] = re.findall(r"MN÷([^¬]*)¬MU÷([^¬]*)", txt)
             pause()
     # 1) calendari TennisExplorer
     rows = []
@@ -331,39 +352,35 @@ def main():
             pause()
     # 2) collegamento a diretta.it (solo ATP/WTA principali)
     main_lv = ("Slam", "1000", "500", "250", "Finals")
-    cache = {}
+    arch = {}
+
+    def get_arch(cat, c):
+        if (cat, c) not in arch:
+            st, eds = diretta_archive(cat, c)
+            arch[(cat, c)] = eds or {}
+            pause()
+        return arch[(cat, c)]
+
     for r in rows:
         r.update({"categoria_diretta": "", "slug_diretta": "", "url_diretta": "", "collegamento": ""})
         if r["livello"] not in main_lv:
             continue
         cat = "atp-singolare" if r["circuito"] == "ATP" else "wta-singolare"
-        key = (cat, r["slug_te"])
-        if key not in cache:
-            found = None
-            for c in candidates(r["slug_te"], r["nome"], r["circuito"]):
-                st, eds = diretta_archive(cat, c)
-                pause()
-                if eds:
-                    found = (c, eds)
-                    break
-            cache[key] = found
-        found = cache[key]
-        if not found:
-            r["collegamento"] = "non trovato"
-            continue
-        slug, eds = found
-        r["categoria_diretta"], r["slug_diretta"] = cat, slug
-        url = eds.get(r["anno"])
-        if url:
-            r["url_diretta"], r["collegamento"] = url, "ok"
-        elif r["anno"] == max(YEARS):
-            r["url_diretta"], r["collegamento"] = "/tennis/%s/%s/" % (cat, slug), "ok (edizione corrente)"
-        else:
-            r["collegamento"] = "torneo trovato, anno assente"
+        any_found = None
+        for c in candidates(r["slug_te"], r["nome"], r["circuito"]):
+            eds = get_arch(cat, c)
+            if not eds:
+                continue
+            any_found = any_found or c
+            if r["anno"] in eds:
+                r.update({"categoria_diretta": cat, "slug_diretta": c, "url_diretta": eds[r["anno"]], "collegamento": "ok"})
+                break
+        if not r["collegamento"]:
+            r["collegamento"] = "torneo trovato (%s), anno assente" % any_found if any_found else "non trovato"
     # uscita
     ref = pathlib.Path("data/reference")
     ref.mkdir(parents=True, exist_ok=True)
-    cols = ["anno", "circuito", "livello", "nome", "slug_te", "inizio", "montepremi", "valuta", "tabellone",
+    cols = ["anno", "circuito", "livello", "nome", "slug_te", "inizio", "montepremi", "valuta", "tabellone", "superficie_te",
             "categoria_diretta", "slug_diretta", "url_diretta", "collegamento"]
     rows.sort(key=lambda x: (x["anno"], x["circuito"], x["inizio"], x["slug_te"]))
     with open(ref / "tournaments.csv", "w", newline="", encoding="utf-8") as f:
