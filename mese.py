@@ -31,8 +31,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 
-MESE = os.environ.get("MESE", "2026-11")
-YEAR, MONTH = int(MESE[:4]), int(MESE[5:7])
+MESE = YEAR = MONTH = None
 MAX_MIN = float(os.environ.get("MAX_MINUTI", "320"))
 PAUSE = float(os.environ.get("PAUSA", "1.0"))
 TE_TZ = int(os.environ.get("TE_FUSO", "1"))   # TennisExplorer mostra GMT+1
@@ -42,13 +41,50 @@ TE = "https://www.tennisexplorer.com"
 DI = "https://www.diretta.it"
 ODDS_URL = "https://global.ds.lsapp.eu/odds/pq_graphql"
 MAIN_LV = ("Slam", "1000", "500", "250", "Finals")
-WORK = pathlib.Path("data/work") / MESE
+WORK = None
 T0 = time.time()
 LOG = []
 SIGN = {"v": "SW9D1eZo"}
 UTC = datetime.timezone.utc
-MONTH_START = datetime.datetime(YEAR, MONTH, 1, tzinfo=UTC)
-MONTH_END = datetime.datetime(YEAR + (MONTH == 12), MONTH % 12 + 1, 1, tzinfo=UTC)
+MONTH_START = MONTH_END = None
+
+
+def set_month(m):
+    global MESE, YEAR, MONTH, WORK, MONTH_START, MONTH_END
+    MESE = m
+    YEAR, MONTH = int(m[:4]), int(m[5:7])
+    WORK = pathlib.Path("data/work") / m
+    MONTH_START = datetime.datetime(YEAR, MONTH, 1, tzinfo=UTC)
+    MONTH_END = datetime.datetime(YEAR + (MONTH == 12), MONTH % 12 + 1, 1, tzinfo=UTC)
+
+
+def done_path():
+    return pathlib.Path("data/done") / ("%s.txt" % MESE)
+
+
+def month_list():
+    """MESI='2026-11:2022-01' (dal piu' recente) oppure '2026-11,2026-10' oppure MESE='2026-11'."""
+    spec = os.environ.get("MESI") or os.environ.get("MESE") or "2026-11"
+    out = []
+    for part in spec.split(","):
+        part = part.strip()
+        if ":" in part:
+            a, b = part.split(":")
+            y, mo = int(a[:4]), int(a[5:7])
+            y2, mo2 = int(b[:4]), int(b[5:7])
+            step = -1 if (y, mo) > (y2, mo2) else 1
+            while True:
+                out.append("%04d-%02d" % (y, mo))
+                if (y, mo) == (y2, mo2):
+                    break
+                mo += step
+                if mo == 0:
+                    y, mo = y - 1, 12
+                elif mo == 13:
+                    y, mo = y + 1, 1
+        elif part:
+            out.append(part)
+    return out
 
 
 def log(m):
@@ -120,8 +156,18 @@ def top_level(html, tag):
 
 def load_jsonl(p):
     out = {}
+    lines = []
     if p.exists():
-        for line in p.read_text(encoding="utf-8").splitlines():
+        lines += p.read_text(encoding="utf-8").splitlines()
+    pz = p.with_name(p.name + ".gz")
+    if pz.exists():
+        try:
+            with gzip.open(pz, "rt", encoding="utf-8") as f:
+                lines += f.read().splitlines()
+        except (EOFError, OSError):
+            pass
+    if lines:
+        for line in lines:
             try:
                 o = json.loads(line)
                 out[o["id"]] = o
@@ -131,8 +177,9 @@ def load_jsonl(p):
 
 
 def append_jsonl(p, obj):
+    """Accoda in un file .gz (piu' blocchi gzip uno dopo l'altro: si legge come un file unico)."""
     p.parent.mkdir(parents=True, exist_ok=True)
-    with open(p, "a", encoding="utf-8") as f:
+    with gzip.open(p.with_name(p.name + ".gz"), "at", encoding="utf-8") as f:
         f.write(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
@@ -173,7 +220,7 @@ def load_tournaments():
         if r["livello"] not in MAIN_LV:
             continue
         te[(r["slug_te"], int(r["anno"]), r["circuito"])] = r
-        if r.get("url_diretta") and int(r["anno"]) in (YEAR, YEAR - 1):
+        if r.get("url_diretta"):
             di.append(r)
     return te, di
 
@@ -282,7 +329,7 @@ def te_match(mid, meta):
          "g2": players[1][1].strip() if len(players) > 1 else "", "g2_te": players[1][0] if len(players) > 1 else "",
          "set_g1": int(sw.group(1)) if sw else "", "set_g2": int(sw.group(2)) if sw else "",
          "punteggio": score_txt, "ritiro_wo": flag.group(0) if flag else "",
-         "n_set": len(sets)}
+         "n_set": len(sets), "qualificazione": int("qualif" in rnd.lower())}
     # quote
     menus = {k: strip(re.sub(r"\(\d+\)", "", v)) for k, v in re.findall(r'id="oddsMenu-(\d+)"[^>]*>(.*?)</li>', html, re.S)}
     odds = []
@@ -469,6 +516,40 @@ def di_pbp(eid):
     return rows
 
 
+def split_pbp(rows):
+    """Separa i punti del tie-break (che diretta.it mette come righe 'game') dai game veri.
+    Riga del game di tie-break: senza chi serve e senza punti (es. 6-7). Punti del tie-break: con chi serve, senza punti."""
+    games, tb = [], []
+    by_set = collections.OrderedDict()
+    for r in rows:
+        by_set.setdefault(r["set"], []).append(r)
+    for st, rs in by_set.items():
+        has_tb = any(not r.get("serve") and not r.get("punti") for r in rs)
+        n_g = n_p = 0
+        for r in rs:
+            if has_tb and r.get("serve") and not r.get("punti"):
+                n_p += 1
+                tb.append({"match_id": r["match_id"], "set": st, "punto": n_p, "punti_g1": r["game_g1"], "punti_g2": r["game_g2"],
+                           "serve": r["serve"], "vince": r["vince"], "perso_al_servizio": r.get("break_subito", "")})
+            else:
+                n_g += 1
+                g = dict(r)
+                g["game"] = n_g
+                g["tiebreak"] = int(not r.get("serve") and not r.get("punti"))
+                games.append(g)
+    return games, tb
+
+
+def pbp_check(m):
+    """True se il numero di game del punto per punto coincide con il punteggio."""
+    games, _ = split_pbp(m.get("pbp") or [])
+    if not games:
+        return None
+    sets = re.findall(r"(\d+)-(\d+)", re.sub(r"\(\d+-\d+\)", "", m.get("punteggio", "")))
+    exp = sum(int(a) + int(b) for a, b in sets)
+    return len(games) == exp
+
+
 def di_match(r, trow):
     eid = r["AA"]
     m = {"id": eid, "torneo": r.get("_stage", ""), "anno": trow["anno"], "circuito": trow["circuito"],
@@ -563,8 +644,16 @@ def build_players(te_ms, di_ms, links):
         r = by_di.get(di_id) if di_id else None
         r2 = by_te.get(te_id) if te_id else None
         if r and r2 and r is not r2:
-            dubbi.append("%s (%s) / %s (%s)" % (di_name, di_id, te_name, te_id))
-            return
+            # due righe per lo stesso giocatore (una solo diretta, una solo TE): si uniscono
+            if (r["id_te"] and r["id_te"] != te_id) or (r2["id_diretta"] and r2["id_diretta"] != di_id):
+                dubbi.append("%s (%s) / %s (%s)" % (di_name, di_id, te_name, te_id))
+                return
+            keep, drop = (r, r2) if r["id"] < r2["id"] else (r2, r)
+            keep["id_te"], keep["id_diretta"] = te_id, di_id
+            keep["varianti"] = "|".join(sorted(set(filter(None, (keep["varianti"] + "|" + drop["varianti"]).split("|")))))
+            old.remove(drop)
+            by_di[di_id] = by_te[te_id] = keep
+            r = keep
         r = r or r2
         if not r:
             r = {"id": "P%05d" % nxt, "nome": "", "id_te": "", "id_diretta": "", "varianti": ""}
@@ -595,6 +684,11 @@ def build_players(te_ms, di_ms, links):
         if d["id"] not in linked_di:
             for b in (1, 2):
                 upsert(d.get("g%d_id" % b), d.get("g%d" % b), "", "")
+    # doppioni: un giocatore solo TE e uno solo diretta con lo stesso cognome e iniziale
+    only_te = [r for r in old if r["id_te"] and not r["id_diretta"]]
+    only_di = [r for r in old if r["id_diretta"] and not r["id_te"]]
+    DOPPIONI[0] = sum(1 for a in only_te for b in only_di
+                      if any(same_player(v, a["nome"]) for v in b["varianti"].split("|") if v))
     p.parent.mkdir(parents=True, exist_ok=True)
     with open(p, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["id", "nome", "id_te", "id_diretta", "varianti"])
@@ -606,6 +700,7 @@ def build_players(te_ms, di_ms, links):
 # =====================================================================
 # Report
 # =====================================================================
+DOPPIONI = [0]
 TE_DI_BOOK = {"bet365": "bet365.it", "bwin": "bwin.it", "William Hill": "WilliamHill.it", "Betsson": "BetssonIT"}
 CLONI = ("GoldBet", "Lottomatica", "BetflagIT", "Planetwin365")
 
@@ -622,7 +717,9 @@ def report(te_ms, di_ms, links, te_err, di_err, n_players, dubbi, te_days):
          "- diretta.it: %d partite scaricate (%d errori)" % (len(di_ms), len(di_err)),
          "- Collegate: %d (%s delle TE, %s delle diretta)" % (len(links), pct(len(links), len(te_ms)), pct(len(links), len(di_ms))),
          "- Differenza orario di inizio tra le fonti (minuti, mediana): %s" % (statistics.median([l["diff_inizio_min"] for l in links]) if links else "-"),
-         "- Giocatori in players.csv: %d; casi dubbi: %d" % (n_players, len(dubbi)), ""]
+         "- Giocatori in players.csv: %d; casi dubbi: %d; doppioni (stesso nome, senza uno dei due id): %d" % (n_players, len(dubbi), DOPPIONI[0]),
+         "- Partite con game del punto per punto = game del punteggio: %d su %d con punto per punto (tie-break separati in pbp_tiebreak)" % (
+             sum(1 for d in di_ms if pbp_check(d)), sum(1 for d in di_ms if pbp_check(d) is not None)), ""]
     per = collections.Counter((m["circuito"], m.get("livello") or "", "qualif." if m.get("qualificazione") else "tabellone") for m in di_ms)
     L += ["Partite diretta per circuito e livello: " + ", ".join("%s %s %s: %d" % (a, b, q, c) for (a, b, q), c in sorted(per.items())), ""]
     # non collegate
@@ -739,19 +836,19 @@ def report(te_ms, di_ms, links, te_err, di_err, n_players, dubbi, te_days):
 
 
 # =====================================================================
-def main():
-    te_tour, di_tour = load_tournaments()
-    st, html = http_get(DI + "/tennis/")
-    mm = re.search(r"feed_sign[\"']?\s*[:=]\s*[\"']([A-Za-z0-9]{4,20})", html or "")
-    if mm:
-        SIGN["v"] = mm.group(1)
+def run_month(te_tour, di_tour):
+    """Ritorna True se il mese e' completo."""
+    log("===== %s =====" % MESE)
+    if done_path().exists() and os.environ.get("FORZA") != "1" and not os.environ.get("SOLO_USCITE"):
+        log("%s gia' completo: salto" % MESE)
+        return True
     te_done = load_jsonl(WORK / "te.jsonl")
     di_done = load_jsonl(WORK / "diretta.jsonl")
     te_err, di_err, te_days = [], [], []
     # --- elenco partite TE
     todo_te = []
     day = MONTH_START.date()
-    while day < MONTH_END.date():
+    while day < MONTH_END.date() and not os.environ.get("SOLO_USCITE"):
         for tour in ("atp", "wta"):
             st, ms = te_day(tour, day)
             keep = [m for m in ms if (m["slug_te"], m["anno"], m["circuito"]) in te_tour]
@@ -764,7 +861,7 @@ def main():
     log("TE: %d partite da scaricare (%d gia' fatte)" % (len(todo_te), len(te_done)))
     # --- elenco partite diretta
     todo_di = []
-    for trow in di_tour:
+    for trow in ([] if os.environ.get("SOLO_USCITE") else di_tour):
         try:
             start = datetime.date.fromisoformat(trow["inizio"])
         except ValueError:
@@ -804,24 +901,41 @@ def main():
                 append_jsonl(WORK / "diretta.jsonl", m)
             except Exception as e:
                 di_err.append("diretta %s: %s" % (r.get("AA"), e))
+    complete = not (i < len(todo_te) or j < len(todo_di)) and not any("giorno" in e for e in te_err) \
+        and not any("HTTP" in e for e in di_err) and not os.environ.get("SOLO_USCITE")
     if i < len(todo_te) or j < len(todo_di):
         log("TEMPO FINITO: restano %d TE e %d diretta. Rilanciare lo script: riprende da qui." % (len(todo_te) - i, len(todo_di) - j))
     for m in di_done.values():
         m.setdefault("qualificazione", int("qualific" in m.get("torneo", "").lower()))
         m.setdefault("ritiro_wo", {"8": "ritiro", "9": "walkover"}.get(m.get("stato_dettaglio", ""), ""))
+    links_pre = None
     te_ms = sorted(te_done.values(), key=lambda m: m.get("inizio_utc", ""))
     di_ms = sorted(di_done.values(), key=lambda m: m.get("inizio_utc", ""))
     # --- uscite
     links = link(te_ms, di_ms)
+    tm = {t["id"]: t for t in te_ms}
+    for t in te_ms:
+        t.setdefault("qualificazione", int("qualif" in (t.get("turno") or "").lower()))
+    for d in di_ms:
+        d["turno_diretta"] = d.get("turno_diretta", d.get("turno", ""))
+        d["te_id"] = ""
+    dmap = {d["id"]: d for d in di_ms}
+    for l in links:
+        d, t = dmap[l["diretta_id"]], tm[l["te_id"]]
+        d["te_id"] = t["id"]
+        if t.get("turno"):
+            d["turno"] = t["turno"]
+        d["qualificazione"] = int(bool(d.get("qualificazione")) or bool(t.get("qualificazione")))
+        t["qualificazione"] = d["qualificazione"]
     n_pl, dubbi = build_players(te_ms, di_ms, links)
     te_cols = ["id", "slug_te", "anno", "circuito", "inizio_utc", "turno", "superficie_te", "g1", "g1_te", "g2", "g2_te",
-               "set_g1", "set_g2", "punteggio", "n_set", "ritiro_wo"]
+               "set_g1", "set_g2", "punteggio", "n_set", "ritiro_wo", "qualificazione"]
     write_csv_gz(pathlib.Path("data/te") / MESE / "matches.csv.gz", te_cols, te_ms)
     write_csv_gz(pathlib.Path("data/te") / MESE / "odds_summary.csv.gz",
                  ["match_id", "bookmaker", "mercato", "periodo", "linea", "lato", "apertura", "apertura_utc", "chiusura",
                   "chiusura_utc", "dopo_inizio", "mosso", "testo_apertura", "testo_chiusura"],
                  [o for m in te_ms for o in m["odds"]])
-    di_cols = ["id", "torneo", "anno", "circuito", "livello", "slug_te", "inizio_utc", "turno", "g1", "g1_id", "g1_slug",
+    di_cols = ["id", "te_id", "torneo", "anno", "circuito", "livello", "slug_te", "inizio_utc", "turno", "turno_diretta", "g1", "g1_id", "g1_slug",
                "g2", "g2_id", "g2_slug", "set_g1", "set_g2", "punteggio", "vincitore", "stato", "stato_dettaglio",
                "superficie", "qualificazione", "ritiro_wo", "quote_esito"]
     base = pathlib.Path("data/diretta") / MESE
@@ -829,8 +943,15 @@ def main():
     write_csv_gz(base / "odds_summary.csv.gz", ["match_id", "bookmaker", "mercato", "periodo", "linea", "lato",
                                                  "apertura", "chiusura", "attiva", "esito"], [o for m in di_ms for o in m["odds"]])
     write_csv_gz(base / "stats.csv.gz", ["match_id", "periodo", "sezione", "voce", "g1", "g2"], [o for m in di_ms for o in m["stats"]])
-    write_csv_gz(base / "pbp.csv.gz", ["match_id", "set", "game", "game_g1", "game_g2", "serve", "vince", "break_subito", "punti"],
-                 [o for m in di_ms for o in m["pbp"]])
+    games_all, tb_all = [], []
+    for m in di_ms:
+        g, t = split_pbp(m.get("pbp") or [])
+        games_all += g
+        tb_all += t
+    write_csv_gz(base / "pbp.csv.gz", ["match_id", "set", "game", "game_g1", "game_g2", "serve", "vince", "break_subito",
+                                       "tiebreak", "punti"], games_all)
+    write_csv_gz(base / "pbp_tiebreak.csv.gz", ["match_id", "set", "punto", "punti_g1", "punti_g2", "serve", "vince",
+                                                "perso_al_servizio"], tb_all)
     lp = pathlib.Path("data/links") / ("%s.csv" % MESE)
     lp.parent.mkdir(parents=True, exist_ok=True)
     with open(lp, "w", newline="", encoding="utf-8") as f:
@@ -840,7 +961,36 @@ def main():
     rp = pathlib.Path("data/reports/mese") / ("%s.md" % MESE)
     rp.parent.mkdir(parents=True, exist_ok=True)
     rp.write_text(report(te_ms, di_ms, links, te_err, di_err, n_pl, dubbi, te_days), encoding="utf-8")
-    log("Fatto: TE %d, diretta %d, collegate %d" % (len(te_ms), len(di_ms), len(links)))
+    if complete:
+        done_path().parent.mkdir(parents=True, exist_ok=True)
+        done_path().write_text("completo %s: TE %d, diretta %d, collegate %d\n" % (
+            datetime.datetime.now(UTC).isoformat()[:16], len(te_ms), len(di_ms), len(links)), encoding="utf-8")
+        if os.environ.get("TIENI_LAVORO") != "1":
+            for f in WORK.glob("*.jsonl*"):
+                f.unlink()   # i dati sono gia' nei CSV del mese; il lavoro serviva solo per riprendere
+    log("Fatto %s: TE %d, diretta %d, collegate %d, completo %s" % (MESE, len(te_ms), len(di_ms), len(links), complete))
+    return complete
+
+
+def main():
+    te_tour, di_tour = load_tournaments()
+    st, html = http_get(DI + "/tennis/")
+    mm = re.search(r"feed_sign[\"']?\s*[:=]\s*[\"']([A-Za-z0-9]{4,20})", html or "")
+    if mm:
+        SIGN["v"] = mm.group(1)
+    left = []
+    for m in month_list():
+        set_month(m)
+        if not time_left():
+            left.append(m)
+            continue
+        if not run_month(te_tour, di_tour):
+            left.append(m)
+    log("Mesi da completare: %s" % (", ".join(left) or "nessuno"))
+    gho = os.environ.get("GITHUB_OUTPUT")
+    if gho:
+        with open(gho, "a") as f:
+            f.write("restano=%d\n" % len(left))
 
 
 if __name__ == "__main__":
