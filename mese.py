@@ -34,7 +34,13 @@ import urllib.request
 MESE = YEAR = MONTH = None
 MAX_MIN = float(os.environ.get("MAX_MINUTI", "320"))
 PAUSE = float(os.environ.get("PAUSA", "1.0"))
-TE_TZ = int(os.environ.get("TE_FUSO", "1"))   # TennisExplorer mostra GMT+1
+TE_TZ = int(os.environ.get("TE_FUSO", "1"))   # usato solo per "today/tomorrow"
+from zoneinfo import ZoneInfo
+TE_ZONE = ZoneInfo(os.environ.get("TE_ZONA", "Europe/Prague"))   # TennisExplorer: ora dell'Europa centrale, con ora legale
+
+
+def te_local_to_utc(y, mo, d, hh, mi):
+    return datetime.datetime(y, mo, d, hh, mi, tzinfo=TE_ZONE).astimezone(UTC)
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 TE = "https://www.tennisexplorer.com"
@@ -169,7 +175,7 @@ def top_level_attrs(html, tag):
     return out
 
 
-TE_VERSION = 2   # 2 = colonne k1/k2 lette per classe (la v1 scambiava la colonna della linea per la quota over)
+TE_VERSION = 3   # 3 = orari TE con ora legale; 2 = colonne k1/k2 lette per classe (la v1 scambiava la colonna della linea per la quota over)
 
 
 def load_jsonl(p):
@@ -261,7 +267,7 @@ def te_ts(txt, match_dt):
     elif mo + 6 < match_dt.month:
         y += 1
     try:
-        return datetime.datetime(y, mo, d, hh, mi, tzinfo=UTC) - datetime.timedelta(hours=TE_TZ)
+        return te_local_to_utc(y, mo, d, hh, mi)
     except ValueError:
         return None
 
@@ -332,13 +338,13 @@ def te_match(mid, meta):
         if not dm:
             rel = {"today": 0, "tomorrow": 1, "yesterday": -1}.get(head.group(1).strip().lower())
             if rel is not None:
-                loc = (datetime.datetime.now(UTC) + datetime.timedelta(hours=TE_TZ, days=rel)).date()
+                loc = (datetime.datetime.now(TE_ZONE) + datetime.timedelta(days=rel)).date()
                 dm = re.match(r"(\d{2})\.(\d{2})\.(\d{4})", loc.strftime("%d.%m.%Y"))
     if head and dm:
         d, mo, y = int(dm.group(1)), int(dm.group(2)), int(dm.group(3))
         hh = int(head.group(2) or 0)
         mi = int(head.group(3) or 0)
-        match_dt = datetime.datetime(y, mo, d, hh, mi, tzinfo=UTC) - datetime.timedelta(hours=TE_TZ)
+        match_dt = te_local_to_utc(y, mo, d, hh, mi)
         rest = [strip(x) for x in strip(head.group(4)).split(",")]
         rest = [x for x in rest if x]
         rnd = rest[1] if len(rest) > 1 else ""
