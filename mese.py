@@ -477,7 +477,9 @@ def di_match(r, trow):
          "g1_id": r.get("PX", ""), "g2_id": r.get("PY", ""), "g1_slug": r.get("WU", ""), "g2_slug": r.get("WV", ""),
          "set_g1": r.get("AG", ""), "set_g2": r.get("AH", ""), "punteggio": di_sets(r),
          "stato": r.get("AB", ""), "stato_dettaglio": r.get("AC", ""), "vincitore": r.get("AS", ""),
-         "superficie": (r.get("_stage", "").rsplit(",", 1)[-1].strip() if "," in r.get("_stage", "") else "")}
+         "superficie": (r.get("_stage", "").rsplit(",", 1)[-1].strip() if "," in r.get("_stage", "") else ""),
+         "qualificazione": int("qualific" in r.get("_stage", "").lower()),
+         "ritiro_wo": {"8": "ritiro", "9": "walkover"}.get(r.get("AC", ""), "")}
     kind, odds = di_odds(eid, r.get("JA"), r.get("JB"))
     m["quote_esito"] = kind
     pause()
@@ -492,12 +494,27 @@ def di_match(r, trow):
 # =====================================================================
 # Collegamento
 # =====================================================================
-def same_player(a, b):
-    ta, tb = surname_tokens(a), norm_tokens(b)
-    tb2 = surname_tokens(b)
-    if not ta or not tb:
+def split_di(name):
+    """diretta 'Tirante T. A.' / 'Struff J-L.' / 'Wang Xin.' -> (cognome, iniziali)."""
+    parts = (name or "").split()
+    sur, ini = [], []
+    for p in parts:
+        (ini if ini or p.endswith(".") else sur).append(p)
+    return norm_tokens(" ".join(sur)), norm_tokens(" ".join(ini))
+
+
+def same_player(di_name, te_name):
+    """di_name stile diretta ('Cerundolo J. M.'), te_name stile TE ('Cerundolo Juan Manuel')."""
+    sur, ini = split_di(di_name)
+    tt = norm_tokens(te_name)
+    if not sur or not tt:
         return False
-    return set(ta) <= set(tb) or set(tb2) <= set(norm_tokens(a))
+    if not set(sur) <= set(tt):
+        return False
+    rest = [t for t in tt if t not in sur]
+    if ini and rest:
+        return any(r.startswith(ini[0]) for r in rest)
+    return True
 
 
 def link(te_ms, di_ms):
@@ -606,8 +623,8 @@ def report(te_ms, di_ms, links, te_err, di_err, n_players, dubbi, te_days):
          "- Collegate: %d (%s delle TE, %s delle diretta)" % (len(links), pct(len(links), len(te_ms)), pct(len(links), len(di_ms))),
          "- Differenza orario di inizio tra le fonti (minuti, mediana): %s" % (statistics.median([l["diff_inizio_min"] for l in links]) if links else "-"),
          "- Giocatori in players.csv: %d; casi dubbi: %d" % (n_players, len(dubbi)), ""]
-    per = collections.Counter((m["circuito"], m.get("livello") or "") for m in di_ms)
-    L += ["Partite diretta per circuito e livello: " + ", ".join("%s %s: %d" % (a, b, c) for (a, b), c in sorted(per.items())), ""]
+    per = collections.Counter((m["circuito"], m.get("livello") or "", "qualif." if m.get("qualificazione") else "tabellone") for m in di_ms)
+    L += ["Partite diretta per circuito e livello: " + ", ".join("%s %s %s: %d" % (a, b, q, c) for (a, b, q), c in sorted(per.items())), ""]
     # non collegate
     lt = {l["te_id"] for l in links}
     ld = {l["diretta_id"] for l in links}
@@ -708,9 +725,9 @@ def report(te_ms, di_ms, links, te_err, di_err, n_players, dubbi, te_days):
     L += ["", "## Ritiri e walkover", ""]
     L.append("- TE: %d partite segnate (%s)" % (sum(1 for t in te_ms if t["ritiro_wo"]),
                                                 ", ".join(sorted({t["ritiro_wo"] for t in te_ms if t["ritiro_wo"]}))))
-    L.append("- diretta: stato_dettaglio diversi da 3: %s" % dict(collections.Counter(d["stato_dettaglio"] for d in di_ms if d["stato_dettaglio"] != "3")))
-    both = [(tm[l["te_id"]]["ritiro_wo"], dm[l["diretta_id"]]["stato_dettaglio"]) for l in links
-            if tm[l["te_id"]]["ritiro_wo"] or dm[l["diretta_id"]]["stato_dettaglio"] != "3"]
+    L.append("- diretta: %s" % dict(collections.Counter(d["ritiro_wo"] for d in di_ms if d["ritiro_wo"])))
+    both = [(tm[l["te_id"]]["ritiro_wo"] or "-", dm[l["diretta_id"]]["ritiro_wo"] or "-") for l in links
+            if tm[l["te_id"]]["ritiro_wo"] or dm[l["diretta_id"]]["ritiro_wo"]]
     L.append("- Partite collegate con ritiro/walkover in almeno una fonte: %d %s" % (len(both), both[:15]))
     if dubbi:
         L += ["", "## Giocatori dubbi", ""] + ["- " + x for x in dubbi[:40]]
@@ -789,6 +806,9 @@ def main():
                 di_err.append("diretta %s: %s" % (r.get("AA"), e))
     if i < len(todo_te) or j < len(todo_di):
         log("TEMPO FINITO: restano %d TE e %d diretta. Rilanciare lo script: riprende da qui." % (len(todo_te) - i, len(todo_di) - j))
+    for m in di_done.values():
+        m.setdefault("qualificazione", int("qualific" in m.get("torneo", "").lower()))
+        m.setdefault("ritiro_wo", {"8": "ritiro", "9": "walkover"}.get(m.get("stato_dettaglio", ""), ""))
     te_ms = sorted(te_done.values(), key=lambda m: m.get("inizio_utc", ""))
     di_ms = sorted(di_done.values(), key=lambda m: m.get("inizio_utc", ""))
     # --- uscite
@@ -803,7 +823,7 @@ def main():
                  [o for m in te_ms for o in m["odds"]])
     di_cols = ["id", "torneo", "anno", "circuito", "livello", "slug_te", "inizio_utc", "turno", "g1", "g1_id", "g1_slug",
                "g2", "g2_id", "g2_slug", "set_g1", "set_g2", "punteggio", "vincitore", "stato", "stato_dettaglio",
-               "superficie", "quote_esito"]
+               "superficie", "qualificazione", "ritiro_wo", "quote_esito"]
     base = pathlib.Path("data/diretta") / MESE
     write_csv_gz(base / "matches.csv.gz", di_cols, di_ms)
     write_csv_gz(base / "odds_summary.csv.gz", ["match_id", "bookmaker", "mercato", "periodo", "linea", "lato",
