@@ -1,2 +1,2 @@
-[2026-12-09 13:24:24] Elenco: diretta 357, TE 395 (in seguimento: diretta 347, TE 365)
-[2026-12-09 13:40:39] Fotografie: diretta 157, TE 365, righe con cambi 467
+[2026-12-09 13:53:36] Elenco: diretta 0, TE 0 (in seguimento: diretta 347, TE 365)
+[2026-12-09 13:54:39] Fotografie: diretta 39, TE 0, righe con cambi 14
