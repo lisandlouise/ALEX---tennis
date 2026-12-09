@@ -1,0 +1,42 @@
+APERTO 8.0 wss://p2tt2.fsdatacentre.com/WebSocketConnection-Secure
+INVIATO 8.1 #PushClient WebSocket Client v5.1.3$-
+RICEVUTO 8.3 d%
+INVIATO 8.3 /fs/fs3_serviced(<-
+RICEVUTO 8.4 /fs/fs3_serviceutime:1796834578UIPlg`
+INVIATO 8.4 /fs/fs3_sys_1d(<-
+RICEVUTO 8.6 /fs/fs3_sys_1sst:1Rp/i/fs/fs3_sys_1mlp:1S/i/fs/fs3_sys_1utime:1796834578S/i
+INVIATO 8.6 /fsds/changes/dsos/event/stats/7/xh943ETid(<-
+RICEVUTO 8.8 /fsds/changes/dsos/event/stats/7/xh943ETi{eventSummaryOddsStatsUpdate:{__typename:EventSummaryOddsStatsUpdate,updateSummaryOddsStats:[{__typename:EventParticipant,id:jgl7FloB,updateStats:[{__typename:StatsEventParticipant,values:[{__typename:StatsEntry,type:calculated_first_serve_points_won,label:68% (13/19),value:68}]}]}],eTag:OpTBY6to}}g1@
+INVIATO 8.8 /fsds/changes/dlo2/event/liveodds/xh943ETi/1133/HOME_AWAY/FULL_TIMEd(<-
+RICEVUTO 8.9 
+INVIATO 8.9 /fsds/changes/dlo2/event/liveodds/xh943ETi/851/HOME_AWAY/FULL_TIMEd(<-
+RICEVUTO 9.1 
+INVIATO 9.1 /fsds/changes/dlo2/event/liveodds/xh943ETi/1205/HOME_AWAY/FULL_TIMEd(<-
+RICEVUTO 9.2 
+INVIATO 9.2 /fsds/changes/dlo2/event/liveodds/xh943ETi/1149/HOME_AWAY/FULL_TIMEd(<-
+RICEVUTO 9.4 /fsds/changes/dlo2/event/liveodds/xh943ETi/1149/HOME_AWAY/FULL_TIME{eventLiveOddsOverviewUpdate:{__typename:EventLiveOddsOverviewUpdate,oddsOverview:{__typename:EventOddsOverviewHomeAway,home:{__typename:EventOddsOverviewItem,value:1.07,opening:1.5,active:true,eventParticipantId:boWaHAGb,change:{__typename:EventOddsItemChange,type:DOWN,previous:1.5}},away:{__typename:EventOddsOverviewItem,value:6.5,opening:2.35,active:true,eventParticipantId:jgl7FloB,change:{__typename:EventOddsItemChange,type:UP,previous:2.35}}},eTag:IBv7xGsJ}}j7) /fsds/changes/dlo2/event/liveodds/xh943ETi/1149/HOME_AWAY/FULL_TIME{eventLiveOddsOverviewUpdate:{__typename:EventLiveOddsOverviewUpdate,oddsOverview:{__typename:EventOddsOverviewHomeAway,home:{__typename:EventOddsOverviewItem,value:1.07,opening:1.5,active:true,eventParticipantId:boWaHAGb,change:{__typename:EventOddsItemChange,type:DOWN,previous:1.5}},away:{__typename:EventOddsOverviewItem,value:6.5,opening:2.35,active:true,eventParticipantId:jgl7FloB,change:{__typename:EventOddsItemChange,type:UP,previous:2.35}}},eTag:IBv7xGsJ}}k7) 
+RICEVUTO 19.3 /fs/fs3_sys_1sst:1S /i'2
+RICEVUTO 19.5 /fs/fs3_sys_1mlp:1S0/i'2
+RICEVUTO 19.5 /fs/fs3_sys_1utime:1796834599S@/i'2
+RICEVUTO 19.5 /fs/fs3_serviceutime:1796834599UI`lg`'2
+RICEVUTO 19.5 /fsds/changes/dlo2/event/liveodds/xh943ETi/1149/HOME_AWAY/FULL_TIME{eventLiveOddsOverviewUpdate:{__typename:EventLiveOddsOverviewUpdate,oddsOverview:{__typename:EventOddsOverviewHomeAway,home:{__typename:EventOddsOverviewItem,value:1.11,opening:1.5,active:true,eventParticipantId:boWaHAGb,change:{__typename:EventOddsItemChange,type:DOWN,previous:1.5}},away:{__typename:EventOddsOverviewItem,value:5.25,opening:2.35,active:true,eventParticipantId:jgl7FloB,change:{__typename:EventOddsItemChange,type:UP,previous:2.35}}},eTag:2Dyk6o2G}}l7) '2
+RICEVUTO 19.5 /fsds/changes/dlo2/event/liveodds/xh943ETi/1149/HOME_AWAY/FULL_TIME{eventLiveOddsOverviewUpdate:{__typename:EventLiveOddsOverviewUpdate,oddsOverview:{__typename:EventOddsOverviewHomeAway,home:{__typename:EventOddsOverviewItem,value:1.11,opening:1.5,active:true,eventParticipantId:boWaHAGb,change:{__typename:EventOddsItemChange,type:DOWN,previous:1.5}},away:{__typename:EventOddsOverviewItem,value:5.25,opening:2.35,active:true,eventParticipantId:jgl7FloB,change:{__typename:EventOddsItemChange,type:UP,previous:2.35}}},eTag:2Dyk6o2G}}m7) '2
+RICEVUTO 31.0 /fsds/changes/dsos/event/stats/7/xh943ETi{eventSummaryOddsStatsUpdate:{__typename:EventSummaryOddsStatsUpdate,updateSummaryOddsStats:[{__typename:EventParticipant,id:jgl7FloB,updateStats:[{__typename:StatsEventParticipant,values:[{__typename:StatsEntry,type:calculated_second_serve_points_won,label:63% (10/16),value:63}]}]}],eTag:noqCA0g2}}h1@'2
+RICEVUTO 38.4 /fs/fs3_sys_1sst:1SP/i'2
+RICEVUTO 38.5 /fs/fs3_sys_1mlp:1S`/i'2
+RICEVUTO 38.5 /fs/fs3_sys_1utime:1796834620Sp/i'2
+RICEVUTO 38.6 /fs/fs3_serviceutime:1796834620UIplg`'2
+RICEVUTO 39.5 /fsds/changes/dsos/event/stats/7/xh943ETi{eventSummaryOddsStatsUpdate:{__typename:EventSummaryOddsStatsUpdate,updateSummaryOddsStats:[{__typename:EventParticipant,id:jgl7FloB,updateStats:[{__typename:StatsEventParticipant,values:[{__typename:StatsEntry,type:calculated_first_serve_points_won,label:70% (14/20),value:70}]}]}],eTag:U1pgAiaJ}}i1@'2
+RICEVUTO 48.6 /fsds/changes/dlo2/event/liveodds/xh943ETi/1149/HOME_AWAY/FULL_TIME{eventLiveOddsOverviewUpdate:{__typename:EventLiveOddsOverviewUpdate,oddsOverview:{__typename:EventOddsOverviewHomeAway,home:{__typename:EventOddsOverviewItem,value:1.16,opening:1.5,active:true,eventParticipantId:boWaHAGb,change:{__typename:EventOddsItemChange,type:DOWN,previous:1.5}},away:{__typename:EventOddsOverviewItem,value:4.3,opening:2.35,active:true,eventParticipantId:jgl7FloB,change:{__typename:EventOddsItemChange,type:UP,previous:2.35}}},eTag:vVdW6wAO}}n7) '2
+RICEVUTO 48.6 /fsds/changes/dlo2/event/liveodds/xh943ETi/1149/HOME_AWAY/FULL_TIME{eventLiveOddsOverviewUpdate:{__typename:EventLiveOddsOverviewUpdate,oddsOverview:{__typename:EventOddsOverviewHomeAway,home:{__typename:EventOddsOverviewItem,value:1.16,opening:1.5,active:true,eventParticipantId:boWaHAGb,change:{__typename:EventOddsItemChange,type:DOWN,previous:1.5}},away:{__typename:EventOddsOverviewItem,value:4.3,opening:2.35,active:true,eventParticipantId:jgl7FloB,change:{__typename:EventOddsItemChange,type:UP,previous:2.35}}},eTag:vVdW6wAO}}o7) '2
+RICEVUTO 58.9 /fsds/changes/dsos/event/stats/7/xh943ETi{eventSummaryOddsStatsUpdate:{__typename:EventSummaryOddsStatsUpdate,updateSummaryOddsStats:[{__typename:EventParticipant,id:jgl7FloB,updateStats:[{__typename:StatsEventParticipant,values:[{__typename:StatsEntry,type:calculated_second_serve_points_won,label:65% (11/17),value:65}]}]}],eTag:p2MBJGgU}}j1@'2
+RICEVUTO 59.6 /fs/fs3_sys_1sst:1T/i'2
+RICEVUTO 59.7 /fs/fs3_sys_1mlp:1T/i'2
+RICEVUTO 59.7 /fs/fs3_sys_1utime:1796834641T /i'2
+RICEVUTO 59.8 /fs/fs3_serviceutime:1796834641UJlg`'2
+RICEVUTO 74.7 
+RICEVUTO 80.8 /fs/fs3_sys_1sst:1T0/i'2
+RICEVUTO 80.8 /fs/fs3_sys_1mlp:1T@/i'2
+RICEVUTO 80.9 /fs/fs3_sys_1utime:1796834662TP/i'2
+RICEVUTO 80.9 /fs/fs3_serviceutime:1796834662UJlg`'2
+RICEVUTO 95.8 
