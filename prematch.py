@@ -115,7 +115,8 @@ def di_upcoming():
             continue
         for r in mese.parse_feed(txt):
             stage = (r.get("_stage") or "").upper()
-            main = stage.startswith("ATP - SINGOLARE") or stage.startswith("WTA - SINGOLARE")
+            main = (stage.startswith("ATP - SINGOLARE") or stage.startswith("WTA - SINGOLARE")) \
+                and not any(w in stage for w in ("NEXT GEN", "UNITED CUP", "DAVIS", "BILLIE", "LAVER", "HOPMAN", "ESIBIZ"))
             if not (main or (TUTTI and "SINGOLARE" in stage)):
                 continue
             try:
