@@ -29,6 +29,8 @@ jobs:
           SCRIPT: ${{ github.event.inputs.script }}
           OPZIONI: ${{ github.event.inputs.opzioni }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_TOKEN_TENNIS: ${{ secrets.TELEGRAM_TOKEN_TENNIS }}
+          TELEGRAM_CHAT_ID_TENNIS: ${{ secrets.TELEGRAM_CHAT_ID_TENNIS }}
         run: |
           for kv in $OPZIONI; do export "$kv"; done
           python "$SCRIPT"
