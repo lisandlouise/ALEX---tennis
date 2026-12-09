@@ -1,0 +1,42 @@
+name: Prematch tennis
+
+on:
+  workflow_dispatch:
+    inputs:
+      filtro:
+        description: "principali = solo ATP/WTA; tutti = anche Challenger/ITF (per provare)"
+        default: "principali"
+      prova:
+        description: "1 = un solo giro di prova, 0 = raccolta continua"
+        default: "0"
+  schedule:
+    - cron: "17,47 * * * *"   # rete di sicurezza: se la catena si interrompe, riparte da qui
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: prematch-tennis
+  cancel-in-progress: false
+
+jobs:
+  prematch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rilevazione (circa 5h40)
+        env:
+          FILTRO: ${{ github.event.inputs.filtro || 'principali' }}
+          PROVA: ${{ github.event.inputs.prova || '0' }}
+          MAX_MINUTI: "335"
+        run: python prematch.py
+      - name: Rilancio automatico
+        if: (success() || failure()) && github.event.inputs.prova != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run prematch.yml
