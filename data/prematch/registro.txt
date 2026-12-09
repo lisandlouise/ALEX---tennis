@@ -39,3 +39,9 @@
 [2026-12-09 23:04:04] Fotografie: diretta 2, TE 67, righe con cambi 41
 [2026-12-09 23:10:06] Fotografie: diretta 8, TE 24, righe con cambi 20
 [2026-12-09 23:15:15] Fotografie: diretta 4, TE 1, righe con cambi 1
+[2026-12-09 23:20:52] Fotografie: diretta 9, TE 9, righe con cambi 6
+[2026-12-09 23:26:25] Fotografie: diretta 19, TE 0, righe con cambi 13
+[2026-12-09 23:32:08] Fotografie: diretta 9, TE 13, righe con cambi 10
+[2026-12-09 23:42:30] Elenco: diretta 0, TE 0 (in seguimento: diretta 347, TE 365)
+[2026-12-09 23:43:39] Fotografie: diretta 9, TE 27, righe con cambi 18
+[2026-12-09 23:48:45] Fotografie: diretta 4, TE 0, righe con cambi 0
