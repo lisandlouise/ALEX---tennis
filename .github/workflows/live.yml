@@ -1,0 +1,43 @@
+name: Live tennis
+
+on:
+  workflow_dispatch:
+    inputs:
+      filtro:
+        description: "principali = solo ATP/WTA; tutti = anche Challenger/ITF (per provare)"
+        default: "principali"
+      minuti:
+        description: "Durata di questa esecuzione in minuti (335 = continua e si rilancia)"
+        default: "335"
+  schedule:
+    - cron: "7,37 * * * *"   # rete di sicurezza: se la catena si interrompe, riparte da qui
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: live-tennis
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Registrazione live e notifiche
+        env:
+          FILTRO: ${{ github.event.inputs.filtro || 'principali' }}
+          MAX_MINUTI: ${{ github.event.inputs.minuti || '335' }}
+          TELEGRAM_TOKEN_TENNIS: ${{ secrets.TELEGRAM_TOKEN_TENNIS }}
+          TELEGRAM_CHAT_ID_TENNIS: ${{ secrets.TELEGRAM_CHAT_ID_TENNIS }}
+        run: python live.py
+      - name: Rilancio automatico
+        if: (success() || failure()) && (github.event.inputs.minuti || '335') == '335'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run live.yml
