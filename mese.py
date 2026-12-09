@@ -154,6 +154,24 @@ def top_level(html, tag):
     return out
 
 
+def top_level_attrs(html, tag):
+    """Come top_level, ma restituisce (attributi del tag, contenuto)."""
+    out, depth, start, attrs = [], 0, None, ""
+    for m in re.finditer(r"<(/?)%s(?=[\s>])([^>]*)>" % tag, html or "", re.I):
+        if not m.group(1):
+            if depth == 0:
+                start, attrs = m.end(), m.group(2)
+            depth += 1
+        elif depth > 0:
+            depth -= 1
+            if depth == 0 and start is not None:
+                out.append((attrs, html[start:m.start()]))
+    return out
+
+
+TE_VERSION = 2   # 2 = colonne k1/k2 lette per classe (la v1 scambiava la colonna della linea per la quota over)
+
+
 def load_jsonl(p):
     out = {}
     lines = []
@@ -306,14 +324,22 @@ def te_match(mid, meta):
     st, html = http_get("%s/match-detail/?id=%s" % (TE, mid))
     if st != 200:
         return {"id": mid, "errore": "HTTP %s" % st}
-    head = re.search(r'<div class="box boxBasic lGray"><span class="upper">(\d{2})\.(\d{2})\.(\d{4})</span>,\s*(\d{2}):(\d{2})?(.*?)</div>', html, re.S)
+    head = re.search(r'<div class="box boxBasic lGray"><span class="upper">([^<]+)</span>,\s*(\d{2}):(\d{2})?(.*?)</div>', html, re.S)
     match_dt, rnd, surf = None, "", ""
+    dm = None
     if head:
-        d, mo, y = int(head.group(1)), int(head.group(2)), int(head.group(3))
-        hh = int(head.group(4) or 0)
-        mi = int(head.group(5) or 0)
+        dm = re.match(r"\s*(\d{2})\.(\d{2})\.(\d{4})", head.group(1))
+        if not dm:
+            rel = {"today": 0, "tomorrow": 1, "yesterday": -1}.get(head.group(1).strip().lower())
+            if rel is not None:
+                loc = (datetime.datetime.now(UTC) + datetime.timedelta(hours=TE_TZ, days=rel)).date()
+                dm = re.match(r"(\d{2})\.(\d{2})\.(\d{4})", loc.strftime("%d.%m.%Y"))
+    if head and dm:
+        d, mo, y = int(dm.group(1)), int(dm.group(2)), int(dm.group(3))
+        hh = int(head.group(2) or 0)
+        mi = int(head.group(3) or 0)
         match_dt = datetime.datetime(y, mo, d, hh, mi, tzinfo=UTC) - datetime.timedelta(hours=TE_TZ)
-        rest = [strip(x) for x in strip(head.group(6)).split(",")]
+        rest = [strip(x) for x in strip(head.group(4)).split(",")]
         rest = [x for x in rest if x]
         rnd = rest[1] if len(rest) > 1 else ""
         surf = rest[2] if len(rest) > 2 else ""
@@ -342,19 +368,28 @@ def te_match(mid, meta):
         if not table:
             continue
         mk, scope, line = (te_market_name(menu, "") if menu == "Home/Away" else (None, None, None))
-        for tr in top_level(table[0], "tr"):
-            cls = re.match(r'\s*', tr)
-            tds = top_level(tr, "td")
-            if not tds:
+        for tr_attrs, tr in top_level_attrs(table[0], "tr"):
+            cells = top_level_attrs(tr, "td")
+            if not cells:
                 continue
-            first = strip(tds[0])
-            if 'odds-type' in tr[:200] or (len(tds) == 1 and menu != "Home/Away"):
+            first = strip(cells[0][1])
+            if "odds-type" in tr_attrs or (len(cells) == 1 and menu != "Home/Away"):
                 mk, scope, line = te_market_name(menu, first)
                 continue
-            if mk is None or len(tds) < 3 or not first or first.lower().startswith("average"):
+            if "odds-head" in tr_attrs or "average" in tr_attrs:
+                continue
+            if mk is None or len(cells) < 3 or not first or first.lower().startswith("average"):
                 continue
             book = first
-            for side, c in (("1", tds[1]), ("2", tds[2])):
+            k1 = [c for a, c in cells if re.search(r'class="[^"]*\bk1\b', a)]
+            k2 = [c for a, c in cells if re.search(r'class="[^"]*\bk2\b', a)]
+            if not (k1 and k2):
+                continue
+            val = [strip(c) for a, c in cells if 'class="value' in a]
+            if val and fnum(val[0]) is not None and line is not None and abs(fnum(val[0]) - abs(line)) > 0.01 \
+                    and abs(fnum(val[0]) - line) > 0.01:
+                line = fnum(val[0])
+            for side, c in (("1", k1[0]), ("2", k2[0])):
                 cell = te_cell(c, match_dt)
                 if not cell:
                     continue
@@ -366,6 +401,7 @@ def te_match(mid, meta):
                              "testo_apertura": cell["testo_apertura"], "testo_chiusura": cell["testo_ultima"],
                              "dopo_inizio": int(after), "mosso": int(cell["mosso"])})
     m["odds"] = odds
+    m["v"] = TE_VERSION
     return m
 
 
@@ -839,10 +875,10 @@ def report(te_ms, di_ms, links, te_err, di_err, n_players, dubbi, te_days):
 def run_month(te_tour, di_tour):
     """Ritorna True se il mese e' completo."""
     log("===== %s =====" % MESE)
-    if done_path().exists() and os.environ.get("FORZA") != "1" and not os.environ.get("SOLO_USCITE"):
+    if done_path().exists() and ("v%d" % TE_VERSION) in done_path().read_text(encoding="utf-8") and os.environ.get("FORZA") != "1" and not os.environ.get("SOLO_USCITE"):
         log("%s gia' completo: salto" % MESE)
         return True
-    te_done = load_jsonl(WORK / "te.jsonl")
+    te_done = {k: v for k, v in load_jsonl(WORK / "te.jsonl").items() if v.get("v") == TE_VERSION}
     di_done = load_jsonl(WORK / "diretta.jsonl")
     te_err, di_err, te_days = [], [], []
     # --- elenco partite TE
@@ -963,8 +999,8 @@ def run_month(te_tour, di_tour):
     rp.write_text(report(te_ms, di_ms, links, te_err, di_err, n_pl, dubbi, te_days), encoding="utf-8")
     if complete:
         done_path().parent.mkdir(parents=True, exist_ok=True)
-        done_path().write_text("completo %s: TE %d, diretta %d, collegate %d\n" % (
-            datetime.datetime.now(UTC).isoformat()[:16], len(te_ms), len(di_ms), len(links)), encoding="utf-8")
+        done_path().write_text("v%d completo %s: TE %d, diretta %d, collegate %d\n" % (
+            TE_VERSION, datetime.datetime.now(UTC).isoformat()[:16], len(te_ms), len(di_ms), len(links)), encoding="utf-8")
         if os.environ.get("TIENI_LAVORO") != "1":
             for f in WORK.glob("*.jsonl*"):
                 f.unlink()   # i dati sono gia' nei CSV del mese; il lavoro serviva solo per riprendere
