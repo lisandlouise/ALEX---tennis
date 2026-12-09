@@ -1,0 +1,83 @@
+name: Storico tennis
+
+on:
+  workflow_dispatch:
+    inputs:
+      mesi:
+        description: "Mesi, dal piu' recente: es. 2026-11:2022-01"
+        default: "2026-11:2022-01"
+      riavvii:
+        description: "Riavvii automatici rimasti (0 = nessuno)"
+        default: "40"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: storico-tennis
+  cancel-in-progress: false
+
+jobs:
+  raccolta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Recupera il lavoro in corso
+        uses: actions/cache/restore@v4
+        with:
+          path: data/work
+          key: lavoro-${{ github.run_id }}
+          restore-keys: lavoro-
+
+      - name: Raccolta
+        id: run
+        env:
+          MESI: ${{ github.event.inputs.mesi }}
+          MAX_MINUTI: "300"
+        run: python mese.py
+
+      - name: Conserva il lavoro in corso
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: data/work
+          key: lavoro-${{ github.run_id }}
+
+      - name: Salva i dati nel repository
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r -q --cached data/work 2>/dev/null || true
+          grep -qx "data/work/" .gitignore 2>/dev/null || echo "data/work/" >> .gitignore
+          git add .gitignore data
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica"
+          else
+            git commit -q -m "Storico tennis: ${{ github.event.inputs.mesi }}"
+            for i in 1 2 3; do
+              git pull -q --rebase origin main && git push -q origin HEAD:main && break
+              sleep 5
+            done
+          fi
+
+      - name: Riavvio automatico
+        if: success() && steps.run.outputs.restano != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEFT: ${{ github.event.inputs.riavvii }}
+          MESI: ${{ github.event.inputs.mesi }}
+        run: |
+          if [[ "$LEFT" =~ ^[0-9]+$ ]] && [ "$LEFT" -gt 0 ]; then
+            gh workflow run storico.yml -f mesi="$MESI" -f riavvii="$((LEFT - 1))"
+          else
+            echo "Nessun riavvio"
+          fi
