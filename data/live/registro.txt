@@ -1,37 +1,6 @@
-[2026-12-09 17:51:55] Avvio: notifiche attive, filtro tutti
-[2026-12-09 17:51:59] Nuova partita: Andrade da Silva L. – Covato M. (CHALLENGER UOMINI - SINGOLARE: La Paz (Bolivia), t), prematch 13 book
-[2026-12-09 17:52:00] Nuova partita: Osorio J. S. – Agamenone F. (CHALLENGER UOMINI - SINGOLARE: La Paz (Bolivia), t), prematch 13 book
-[2026-12-09 17:52:01] Nuova partita: Alvarez Valdes L. C. – Ganesan A. (CHALLENGER UOMINI - SINGOLARE: La Paz (Bolivia), t), prematch 13 book
-[2026-12-09 17:52:03] Nuova partita: Fabre A. – Baker B. (ITF UOMINI - SINGOLARE: M25 Punta Cana 2 (Repubbli), prematch 9 book
-[2026-12-09 17:52:06] Nuova partita: Gakhov I. – Munoz E. (ITF UOMINI - SINGOLARE: M25 Punta Cana 2 (Repubbli), prematch 4 book
-[2026-12-09 17:52:07] Nuova partita: Reguer A. – Milovanova V. (ITF DONNE - SINGOLARE: W35 Sharm ElSheikh 3 (Egitt), prematch 13 book
-[2026-12-09 17:52:08] Nuova partita: Kucikova K. N. – Sedysheva A. (ITF DONNE - SINGOLARE: W35 Sharm ElSheikh 3 (Egitt), prematch 13 book
-[2026-12-09 17:52:09] Nuova partita: Kujovic K. – Ziatdinova A. (ITF DONNE - SINGOLARE: W35 Sharm ElSheikh 3 (Egitt), prematch 13 book
-[2026-12-09 17:52:10] Nuova partita: Korpanec Davies A. – Slama M. (ITF DONNE - SINGOLARE: W35 Weston, FL 3 (USA), ter), prematch 13 book
-[2026-12-09 17:52:11] Nuova partita: McAdoo R. – Gailis R. (ITF DONNE - SINGOLARE: W35 Weston, FL 3 (USA), ter), prematch 13 book
-[2026-12-09 17:52:13] Nuova partita: Teixido Garcia A. – El Jardi D. (ITF DONNE - SINGOLARE: W35 Weston, FL 3 (USA), ter), prematch 13 book
-[2026-12-09 17:52:14] Nuova partita: Vozniak K. – Hu V. (ITF DONNE - SINGOLARE: W35 Weston, FL 3 (USA), ter), prematch 1 book
-[2026-12-09 17:52:15] Nuova partita: Brancaccio N. – Ce G. (ITF DONNE - SINGOLARE: W50 Punta Cana 2 (Repubblic), prematch 12 book
-[2026-12-09 17:59:48] Fine partita: McAdoo R. – Gailis R.
-[2026-12-09 18:00:18] FINE 1° SET Alvarez Valdes L. C. – Ganesan A. 6-3, telegram ok
-[2026-12-09 18:02:52] FINE 1° SET Kucikova K. N. – Sedysheva A. 2-6, telegram ok
-[2026-12-09 18:06:57] Nuova partita: Mashtakov N. – Minor G. (ITF UOMINI - SINGOLARE: M25 Punta Cana 2 (Repubbli), prematch 4 book
-[2026-12-09 18:06:58] Nuova partita: Garcia J. – Rus A. (ITF DONNE - SINGOLARE: W50 Punta Cana 2 (Repubblic), prematch 13 book
-[2026-12-09 18:10:01] Fine partita: Osorio J. S. – Agamenone F.
-[2026-12-09 18:10:01] Fine partita: Gakhov I. – Munoz E.
-[2026-12-09 18:10:01] Fine partita: Korpanec Davies A. – Slama M.
-[2026-12-09 18:12:54] Nuova partita: Storck F. L. – Zanellato N. (CHALLENGER UOMINI - SINGOLARE: Rio de Janeiro (Bra), prematch 13 book
-[2026-12-09 18:15:47] Nuova partita: Chang H. – Fetecau I. (ITF DONNE - SINGOLARE: W35 Weston, FL 3 (USA), ter), prematch 13 book
-[2026-12-09 18:18:35] Fine partita: Reguer A. – Milovanova V.
-[2026-12-09 18:18:44] FINE 1° SET Kujovic K. – Ziatdinova A. 6-3, telegram ok
-[2026-12-09 18:25:07] Nuova partita: Allen K. – Mushika Mao (ITF DONNE - SINGOLARE: W35 Weston, FL 3 (USA), ter), prematch 10 book
-[2026-12-09 18:29:13] Nuova partita: Torres J. B. – Bertran P. (ITF UOMINI - SINGOLARE: M25 Punta Cana 2 (Repubbli), prematch 5 book
-[2026-12-09 18:31:00] FINE 1° SET Vozniak K. – Hu V. 3-6, telegram ok
-[2026-12-09 18:32:23] Fine partita: Andrade da Silva L. – Covato M.
-[2026-12-09 18:32:23] Fine partita: Fabre A. – Baker B.
-[2026-12-09 18:36:04] FINE 1° SET Mashtakov N. – Minor G. 6-1, telegram ok
-[2026-12-09 18:38:01] Fine partita: Alvarez Valdes L. C. – Ganesan A.
-[2026-12-09 18:38:01] Fine partita: Brancaccio N. – Ce G.
-[2026-12-09 18:40:05] FINE 1° SET Garcia J. – Rus A. 2-6, telegram ok
-[2026-12-09 18:47:00] Nuova partita: Magadan A. – Gomez J. S. (CHALLENGER UOMINI - SINGOLARE: La Paz (Bolivia), t), prematch 12 book
-[2026-12-09 18:49:34] Fine partita: Teixido Garcia A. – El Jardi D.
+[2026-12-10 07:32:15] Avvio: notifiche attive, filtro ATP/WTA
+[2026-12-10 07:32:45] FINE 1° SET Storck F. L. – Zanellato N. 6-4, telegram ok
+[2026-12-10 07:32:54] FINE 1° SET Chang H. – Fetecau I. 6-3, telegram ok
+[2026-12-10 07:33:01] FINE 1° SET Allen K. – Mushika Mao 5-7, telegram ok
+[2026-12-10 07:33:07] FINE 1° SET Torres J. B. – Bertran P. 6-2, telegram ok
+[2026-12-10 07:33:15] FINE 1° SET Magadan A. – Gomez J. S. 4-6, telegram ok
