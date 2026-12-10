@@ -242,9 +242,13 @@ def main():
         mese.SIGN["v"] = mm.group(1)
     stato_p = DIR / "stato.json"
     try:
-        tracked = json.loads(stato_p.read_text(encoding="utf-8"))
+        saved = json.loads(stato_p.read_text(encoding="utf-8"))
+        age = (now() - datetime.datetime.fromisoformat(saved.get("_salvato", "2000-01-01T00:00:00+00:00"))).total_seconds()
+        # stato vecchio (esecuzione precedente finita da piu' di 15 minuti): non si usa, per non mandare notifiche in ritardo
+        tracked = {k: v for k, v in saved.items() if not k.startswith("_")} if age < 900 else {}
     except Exception:
         tracked = {}
+    tracked = {k: v for k, v in tracked.items() if is_main(v.get("torneo"))}
     log("Avvio: notifiche %s, filtro %s" % ("attive" if (NOTIFY and TOKEN and CHAT) else "spente", "tutti" if TUTTI else "ATP/WTA"))
     last_list = last_save = 0
     tick = 0
@@ -282,6 +286,8 @@ def main():
                         else:
                             tracked[eid]["fuori"] = 0
             for eid, m in list(tracked.items()):
+                if m.get("fuori", 0) > 0 or not last_list:
+                    continue      # solo partite viste "in corso" nell'ultimo controllo
                 games, tb, sets = score_state(eid)
                 if len(games) != m["n_game"]:
                     m["n_game"] = len(games)
@@ -327,7 +333,7 @@ def main():
                         append("quote.jsonl.gz", {"t": now().isoformat(), "id": eid, "n_game": m["n_game"],
                                                   "q": {b: [v["q1"], v["q2"], int(v["attive"])] for b, v in od.items()}})
             stato_p.parent.mkdir(parents=True, exist_ok=True)
-            stato_p.write_text(json.dumps(tracked, ensure_ascii=False), encoding="utf-8")
+            stato_p.write_text(json.dumps(dict(tracked, _salvato=now().isoformat()), ensure_ascii=False), encoding="utf-8")
         except Exception:
             log("ERRORE " + traceback.format_exc()[-600:])
         tick += 1
