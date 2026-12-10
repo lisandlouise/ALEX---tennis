@@ -56,3 +56,4 @@
 [2026-12-10 00:46:50] Elenco: diretta 0, TE 0 (in seguimento: diretta 347, TE 365)
 [2026-12-10 00:47:42] Fotografie: diretta 7, TE 20, righe con cambi 13
 [2026-12-10 00:53:06] Fotografie: diretta 8, TE 5, righe con cambi 4
+[2026-12-10 00:58:10] Fotografie: diretta 1, TE 0, righe con cambi 0
