@@ -4,3 +4,13 @@
 [2026-12-10 07:33:01] FINE 1° SET Allen K. – Mushika Mao 5-7, telegram ok
 [2026-12-10 07:33:07] FINE 1° SET Torres J. B. – Bertran P. 6-2, telegram ok
 [2026-12-10 07:33:15] FINE 1° SET Magadan A. – Gomez J. S. 4-6, telegram ok
+[2026-12-10 07:34:28] Fine partita: Kucikova K. N. – Sedysheva A.
+[2026-12-10 07:34:28] Fine partita: Kujovic K. – Ziatdinova A.
+[2026-12-10 07:34:28] Fine partita: Vozniak K. – Hu V.
+[2026-12-10 07:34:28] Fine partita: Mashtakov N. – Minor G.
+[2026-12-10 07:34:28] Fine partita: Garcia J. – Rus A.
+[2026-12-10 07:34:28] Fine partita: Storck F. L. – Zanellato N.
+[2026-12-10 07:34:28] Fine partita: Chang H. – Fetecau I.
+[2026-12-10 07:34:28] Fine partita: Allen K. – Mushika Mao
+[2026-12-10 07:34:28] Fine partita: Torres J. B. – Bertran P.
+[2026-12-10 07:34:28] Fine partita: Magadan A. – Gomez J. S.
