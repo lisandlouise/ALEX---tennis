@@ -48,3 +48,8 @@
 [2026-12-10 05:19:41] Fotografie: diretta 2, TE 16, righe con cambi 8
 [2026-12-10 05:24:47] Fotografie: diretta 0, TE 2, righe con cambi 2
 [2026-12-10 05:30:25] Fotografie: diretta 2, TE 16, righe con cambi 8
+[2026-12-10 05:35:54] Fotografie: diretta 3, TE 9, righe con cambi 10
+[2026-12-10 05:41:27] Fotografie: diretta 0, TE 16, righe con cambi 6
+[2026-12-10 05:47:25] Fotografie: diretta 10, TE 17, righe con cambi 14
+[2026-12-10 05:53:02] Fotografie: diretta 0, TE 16, righe con cambi 8
+[2026-12-10 06:03:54] Fotografie: diretta 2, TE 20, righe con cambi 12
