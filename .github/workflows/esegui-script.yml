@@ -31,6 +31,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TELEGRAM_TOKEN_TENNIS: ${{ secrets.TELEGRAM_TOKEN_TENNIS }}
           TELEGRAM_CHAT_ID_TENNIS: ${{ secrets.TELEGRAM_CHAT_ID_TENNIS }}
+          BETFAIR_APP_KEY: ${{ secrets.BETFAIR_APP_KEY }}
+          BETFAIR_USERNAME: ${{ secrets.BETFAIR_USERNAME }}
+          BETFAIR_PASSWORD: ${{ secrets.BETFAIR_PASSWORD }}
+          BETFAIR_CERT_PFX: ${{ secrets.BETFAIR_CERT_PFX }}
+          BETFAIR_CERT_PASSWORD: ${{ secrets.BETFAIR_CERT_PASSWORD }}
         run: |
           for kv in $OPZIONI; do export "$kv"; done
           python "$SCRIPT"
