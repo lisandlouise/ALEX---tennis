@@ -1,1 +1,4 @@
 [2026-12-12 14:27:10] Elenco: diretta 0, TE 0 (in seguimento: diretta 5, TE 30)
+[2026-12-12 14:32:16] Fotografie: diretta 0, TE 2, righe con cambi 0
+[2026-12-12 14:42:19] Fotografie: diretta 0, TE 1, righe con cambi 0
+[2026-12-12 14:52:22] Fotografie: diretta 0, TE 1, righe con cambi 0
