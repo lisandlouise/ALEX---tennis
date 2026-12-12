@@ -2,3 +2,7 @@
 [2026-12-12 14:32:16] Fotografie: diretta 0, TE 2, righe con cambi 0
 [2026-12-12 14:42:19] Fotografie: diretta 0, TE 1, righe con cambi 0
 [2026-12-12 14:52:22] Fotografie: diretta 0, TE 1, righe con cambi 0
+[2026-12-12 15:02:28] Fotografie: diretta 0, TE 1, righe con cambi 0
+[2026-12-12 15:12:31] Fotografie: diretta 0, TE 1, righe con cambi 0
+[2026-12-12 15:22:34] Fotografie: diretta 0, TE 1, righe con cambi 0
+[2026-12-12 15:27:57] Elenco: diretta 0, TE 0 (in seguimento: diretta 2, TE 27)
