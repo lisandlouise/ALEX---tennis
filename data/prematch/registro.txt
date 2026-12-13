@@ -1,3 +1,5 @@
 [2026-12-13 07:07:24] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 15)
 [2026-12-13 07:42:28] Fotografie: diretta 0, TE 1, righe con cambi 0
 [2026-12-13 08:07:49] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 11)
+[2026-12-13 08:42:53] Fotografie: diretta 0, TE 1, righe con cambi 0
+[2026-12-13 09:08:15] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 7)
