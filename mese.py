@@ -34,6 +34,9 @@ import urllib.request
 MESE = YEAR = MONTH = None
 MAX_MIN = float(os.environ.get("MAX_MINUTI", "320"))
 PAUSE = float(os.environ.get("PAUSA", "1.0"))
+TE_PAUSE = float(os.environ.get("TE_PAUSA", "2.5"))    # TennisExplorer: piu' lento, per non farsi bloccare
+TE_MIN_QUOTA = 0.5        # TE deve avere almeno meta' delle partite diretta (se diretta > 50)
+TE_TENTATIVI = 3
 TE_TZ = int(os.environ.get("TE_FUSO", "1"))   # usato solo per "today/tomorrow"
 from zoneinfo import ZoneInfo
 TE_ZONE = ZoneInfo(os.environ.get("TE_ZONA", "Europe/Prague"))   # TennisExplorer: ora dell'Europa centrale, con ora legale
@@ -98,8 +101,8 @@ def log(m):
     LOG.append(str(m))
 
 
-def time_left():
-    return time.time() - T0 < MAX_MIN * 60
+def time_left(minutes=0):
+    return time.time() - T0 < (MAX_MIN - minutes) * 60
 
 
 def http_get(url, headers=None, timeout=60, attempts=3):
@@ -129,6 +132,10 @@ def http_get(url, headers=None, timeout=60, attempts=3):
 
 def pause():
     time.sleep(PAUSE + random.random() * 0.8)
+
+
+def te_pause():
+    time.sleep(TE_PAUSE + random.random() * 1.5)
 
 
 def fnum(x):
@@ -277,6 +284,10 @@ def te_day(tour, day):
     st, html = http_get(url)
     if st != 200:
         return st, []
+    if "match-detail" not in html and ("result" not in html or len(html) < 20000):
+        # pagina senza tabella risultati: possibile blocco (captcha o pagina vuota)
+        log("TE %s %s: pagina senza risultati (%d caratteri)" % (tour, day, len(html)))
+        return "vuota", []
     out, cur, seen = [], None, set()
     for m in re.finditer(r'href="(/([a-z0-9-]+)/(\d{4})/(?:atp|wta)-(?:men|women)/)"|href="/match-detail/\?id=(\d+)"', html):
         if m.group(1):
@@ -743,6 +754,7 @@ def build_players(te_ms, di_ms, links):
 # Report
 # =====================================================================
 DOPPIONI = [0]
+RETRY = []
 TE_DI_BOOK = {"bet365": "bet365.it", "bwin": "bwin.it", "William Hill": "WilliamHill.it", "Betsson": "BetssonIT"}
 CLONI = ("GoldBet", "Lottomatica", "BetflagIT", "Planetwin365")
 
@@ -878,14 +890,72 @@ def report(te_ms, di_ms, links, te_err, di_err, n_players, dubbi, te_days):
 
 
 # =====================================================================
+def read_csv_gz(p):
+    if not p.exists():
+        return []
+    with gzip.open(p, "rt", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def di_from_csv():
+    """Ricostruisce le partite diretta di un mese gia' scaricato dai CSV (per rifare solo TennisExplorer)."""
+    base = pathlib.Path("data/diretta") / MESE
+    ms = {r["id"]: dict(r, odds=[], stats=[], pbp=[]) for r in read_csv_gz(base / "matches.csv.gz")}
+    for r in read_csv_gz(base / "odds_summary.csv.gz"):
+        if r["match_id"] in ms:
+            for k in ("apertura", "chiusura", "linea"):
+                r[k] = fnum(r[k]) if r[k] != "" else ""
+            r["attiva"] = int(r.get("attiva") or 0)
+            ms[r["match_id"]]["odds"].append(r)
+    for r in read_csv_gz(base / "stats.csv.gz"):
+        if r["match_id"] in ms:
+            ms[r["match_id"]]["stats"].append(r)
+    tb = {}
+    for r in read_csv_gz(base / "pbp_tiebreak.csv.gz"):
+        tb.setdefault((r["match_id"], r["set"]), []).append(r)
+    for r in read_csv_gz(base / "pbp.csv.gz"):
+        if r["match_id"] not in ms:
+            continue
+        ms[r["match_id"]]["pbp"].append({k: r[k] for k in ("match_id", "set", "game", "game_g1", "game_g2", "serve", "vince",
+                                                          "break_subito", "punti")})
+        if r.get("tiebreak") == "1":
+            for p in sorted(tb.get((r["match_id"], r["set"]), []), key=lambda x: int(x["punto"])):
+                ms[r["match_id"]]["pbp"].append({"match_id": r["match_id"], "set": r["set"], "game": "", "game_g1": p["punti_g1"],
+                                                 "game_g2": p["punti_g2"], "serve": p["serve"], "vince": p["vince"],
+                                                 "break_subito": p["perso_al_servizio"], "punti": ""})
+    for m in ms.values():
+        m["turno"] = m.get("turno_diretta") or m.get("turno", "")
+        m.pop("te_id", None)
+    return ms
+
+
+def te_attempts(add=False):
+    p = WORK / "te_tentativi.txt"
+    n = int(p.read_text()) if p.exists() else 0
+    if add:
+        n += 1
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(str(n))
+    return n
+
+
 def run_month(te_tour, di_tour):
     """Ritorna True se il mese e' completo."""
     log("===== %s =====" % MESE)
-    if done_path().exists() and ("v%d" % TE_VERSION) in done_path().read_text(encoding="utf-8") and os.environ.get("FORZA") != "1" and not os.environ.get("SOLO_USCITE"):
-        log("%s gia' completo: salto" % MESE)
-        return True
+    done_txt = done_path().read_text(encoding="utf-8") if done_path().exists() else ""
+    m_di = re.search(r"diretta (\d+)", done_txt)
+    m_te = re.search(r"TE (\d+)", done_txt)
+    te_missing = bool(m_di and m_te and int(m_di.group(1)) > 50 and int(m_te.group(1)) < TE_MIN_QUOTA * int(m_di.group(1)))
+    solo_te = False
+    if ("v%d" % TE_VERSION) in done_txt and os.environ.get("FORZA") != "1" and not os.environ.get("SOLO_USCITE"):
+        if te_missing and "TE mancante" not in done_txt:
+            solo_te = True
+            log("%s: TennisExplorer mancante, lo riscarico (diretta resta quella gia' salvata)" % MESE)
+        else:
+            log("%s gia' completo: salto" % MESE)
+            return True
     te_done = {k: v for k, v in load_jsonl(WORK / "te.jsonl").items() if v.get("v") == TE_VERSION}
-    di_done = load_jsonl(WORK / "diretta.jsonl")
+    di_done = di_from_csv() if solo_te else load_jsonl(WORK / "diretta.jsonl")
     te_err, di_err, te_days = [], [], []
     # --- elenco partite TE
     todo_te = []
@@ -898,12 +968,12 @@ def run_month(te_tour, di_tour):
             if st != 200:
                 te_err.append("TE giorno %s %s: HTTP %s" % (day, tour, st))
             todo_te += [m for m in keep if m["id"] not in te_done]
-            pause()
+            te_pause()
         day += datetime.timedelta(days=1)
     log("TE: %d partite da scaricare (%d gia' fatte)" % (len(todo_te), len(te_done)))
     # --- elenco partite diretta
     todo_di = []
-    for trow in ([] if os.environ.get("SOLO_USCITE") else di_tour):
+    for trow in ([] if (os.environ.get("SOLO_USCITE") or solo_te) else di_tour):
         try:
             start = datetime.date.fromisoformat(trow["inizio"])
         except ValueError:
@@ -933,7 +1003,7 @@ def run_month(te_tour, di_tour):
                     append_jsonl(WORK / "te.jsonl", m)
             except Exception as e:
                 te_err.append("TE %s: %s" % (meta["id"], e))
-            pause()
+            te_pause() if j >= len(todo_di) else pause()
         if j < len(todo_di):
             r, trow = todo_di[j]
             j += 1
@@ -945,6 +1015,22 @@ def run_month(te_tour, di_tour):
                 di_err.append("diretta %s: %s" % (r.get("AA"), e))
     complete = not (i < len(todo_te) or j < len(todo_di)) and not any("giorno" in e for e in te_err) \
         and not any("HTTP" in e for e in di_err) and not os.environ.get("SOLO_USCITE")
+    # controllo: TennisExplorer deve avere almeno meta' delle partite diretta
+    te_flag = ""
+    n_di_all = len(di_done)
+    if complete and n_di_all > 50 and len(te_done) < TE_MIN_QUOTA * n_di_all:
+        n_try = te_attempts(add=True)
+        if n_try >= TE_TENTATIVI:
+            te_flag = " TE mancante (%d tentativi)" % n_try
+            log("%s: TennisExplorer ancora scarso (%d contro %d diretta) dopo %d tentativi: segno 'TE mancante'" % (
+                MESE, len(te_done), n_di_all, n_try))
+        else:
+            complete = False
+            log("%s: TennisExplorer scarso (%d contro %d diretta), tentativo %d di %d: aspetto 40 minuti e riprovo" % (
+                MESE, len(te_done), n_di_all, n_try, TE_TENTATIVI))
+            if time_left(60):
+                time.sleep(40 * 60)
+                RETRY.append(MESE)
     if i < len(todo_te) or j < len(todo_di):
         log("TEMPO FINITO: restano %d TE e %d diretta. Rilanciare lo script: riprende da qui." % (len(todo_te) - i, len(todo_di) - j))
     for m in di_done.values():
@@ -1005,13 +1091,32 @@ def run_month(te_tour, di_tour):
     rp.write_text(report(te_ms, di_ms, links, te_err, di_err, n_pl, dubbi, te_days), encoding="utf-8")
     if complete:
         done_path().parent.mkdir(parents=True, exist_ok=True)
-        done_path().write_text("v%d completo %s: TE %d, diretta %d, collegate %d\n" % (
-            TE_VERSION, datetime.datetime.now(UTC).isoformat()[:16], len(te_ms), len(di_ms), len(links)), encoding="utf-8")
+        done_path().write_text("v%d completo%s %s: TE %d, diretta %d, collegate %d\n" % (
+            TE_VERSION, te_flag, datetime.datetime.now(UTC).isoformat()[:16], len(te_ms), len(di_ms), len(links)), encoding="utf-8")
         if os.environ.get("TIENI_LAVORO") != "1":
-            for f in WORK.glob("*.jsonl*"):
+            for f in list(WORK.glob("*.jsonl*")) + list(WORK.glob("te_tentativi.txt")):
                 f.unlink()   # i dati sono gia' nei CSV del mese; il lavoro serviva solo per riprendere
     log("Fatto %s: TE %d, diretta %d, collegate %d, completo %s" % (MESE, len(te_ms), len(di_ms), len(links), complete))
     return complete
+
+
+def write_summary():
+    """Tabella mese per mese da data/done (TE, diretta, collegate, stato)."""
+    rows = []
+    for p in sorted(pathlib.Path("data/done").glob("*.txt"), reverse=True):
+        t = p.read_text(encoding="utf-8")
+        g = lambda k: (re.search(k + r" (\d+)", t) or [None, "-"])[1]
+        stato = "TE mancante" if "TE mancante" in t else ("ok" if ("v%d" % TE_VERSION) in t else "vecchia versione")
+        te, di = g("TE"), g("diretta")
+        if stato == "ok" and di.isdigit() and int(di) > 50 and te.isdigit() and int(te) < TE_MIN_QUOTA * int(di):
+            stato = "da rifare (TE)"
+        rows.append("| %s | %s | %s | %s | %s |" % (p.stem, te, di, g("collegate"), stato))
+    out = ["# Storico tennis – riepilogo per mese", "",
+           "Aggiornato: %s UTC" % datetime.datetime.now(UTC).strftime("%Y-%m-%d %H:%M"), "",
+           "| Mese | TennisExplorer | diretta | collegate | stato |", "|---|---|---|---|---|"] + rows
+    p = pathlib.Path("data/reports/riepilogo_storico.md")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
 def main():
@@ -1026,9 +1131,14 @@ def main():
         if not time_left():
             left.append(m)
             continue
-        if not run_month(te_tour, di_tour):
+        done = run_month(te_tour, di_tour)
+        while not done and RETRY and RETRY[-1] == m and time_left(30):
+            RETRY.pop()
+            done = run_month(te_tour, di_tour)      # nuovo tentativo dopo l'attesa
+        if not done:
             left.append(m)
     log("Mesi da completare: %s" % (", ".join(left) or "nessuno"))
+    write_summary()
     gho = os.environ.get("GITHUB_OUTPUT")
     if gho:
         with open(gho, "a") as f:
