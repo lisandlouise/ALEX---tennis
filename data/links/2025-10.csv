@@ -1,1 +1,776 @@
 te_id,diretta_id,invertiti,diff_inizio_min,te_g1,te_g2,di_g1,di_g2
+3033791,EiKw7bKG,1,0,Nardi Luca,Ofner Sebastian,Ofner S.,Nardi L.
+3033785,QPpnYzJF,0,0,Munar Jaume,Fucsovics Marton,Munar J.,Fucsovics M.
+3033777,WUeSD6X0,0,0,Goffin David,Muller Alexandre,Goffin D.,Muller A.
+3033795,GzyAaGCj,1,0,Bellucci Mattia,Walton Adam,Walton A.,Bellucci M.
+3035263,pfD1L3rH,0,0,Sinner Jannik,Tien Learner,Sinner J.,Tien L.
+3035647,bweFQNNk,0,0,Thompson Jordan,Holmgren August,Thompson J.,Holmgren A.
+3034795,23k5snw1,1,0,Noskova Linda,Potapova Anastasia,Potapova A.,Noskova L.
+3035649,f5lOO1h2,1,0,Altmaier Daniel,Schoolkate Tristan,Schoolkate T.,Altmaier D.
+3033781,n5Io5xkT,0,0,Mannarino Adrian,Berrettini Matteo,Mannarino A.,Berrettini M.
+3035645,zcZNOM9a,0,0,Cilic Marin,Basilashvili Nikoloz,Cilic M.,Basilashvili N.
+3033797,vyJgURHs,1,0,Kartal Sonay,Andreeva Mirra,Andreeva M.,Kartal S.
+3035651,6ge9n5p9,0,0,Nishioka Yoshihito,Shevchenko Alexander,Nishioka Y.,Shevchenko A.
+3035653,6uGzY5VF,1,0,Vacherot Valentin,Djere Laslo,Djere L.,Vacherot V.
+3033783,AaNMAtLi,1,0,Bergs Zizou,Korda Sebastian,Korda S.,Bergs Z.
+3033793,Uw1qEFRq,1,0,Baez Sebastian,Zhang Zhizhen,Zhang Z.,Baez S.
+3033799,llq05QRE,1,0,Navarro Emma,Swiatek Iga,Swiatek I.,Navarro E.
+3035655,bizluNxq,1,0,Hanfmann Yannick,Sonego Lorenzo,Sonego L.,Hanfmann Y.
+3033789,Iasvzcl3,0,0,Marozsan Fabian,Wawrinka Stan,Marozsan F.,Wawrinka S.
+3033829,2qoJHOiI,1,0,Pegula Jessica,Kostyuk Marta,Kostyuk M.,Pegula J.
+3033767,IPQU8Kk4,0,0,Ugo Carabelli Camilo,Atmane Terence,Ugo Carabelli C.,Atmane T.
+3035667,8rJsqieE,0,0,Comesana Francisco,Blanchet Ugo,Comesana F.,Blanchet U.
+3035659,KOHSZR03,1,0,Svrcina Dalibor,Wu Yibing,Wu Y.,Svrcina D.
+3035669,fJTdw17e,0,0,Brooksby Jenson,Trotter James,Brooksby J.,Trotter J. K.
+3033763,4M0efLzB,1,0,Borges Nuno,Van De Zandschulp Botic,Van De Zandschulp B.,Borges N.
+3033771,6RYUw0jU,1,0,O'Connell Christopher,Dzumhur Damir,Dzumhur D.,O'Connell C.
+3033779,rsTeNJ4c,1,0,Bonzi Benjamin,Opelka Reilly,Opelka R.,Bonzi B.
+3033765,pEcKFS2l,0,0,Majchrzak Kamil,Quinn Ethan,Majchrzak K.,Quinn E.
+3033773,4dH4LcZ9,1,0,De Jong Jesper,Zhou Yi,Zhou Y.,De Jong J.
+3033759,W82mds6b,0,0,Cazaux Arthur,Martinez Pedro,Cazaux A.,Martinez P.
+3035209,YFXWRL04,1,0,Gauff Coco,Lys Eva,Lys E.,Gauff C.
+3035661,EsoFQrum,0,0,Royer Valentin,Navone Mariano,Royer V.,Navone M.
+3035665,SWR4yux8,1,0,Tabilo Alejandro,Giron Marcos,Giron M.,Tabilo A.
+3035441,xpWhmG4U,1,0,Anisimova Amanda,Paolini Jasmine,Paolini J.,Anisimova A.
+3035663,S8qIpqFL,1,0,Halys Quentin,McDonald Mackenzie,McDonald M.,Halys Q.
+3033761,CMKCJy4M,1,0,Shang Juncheng,Kovacevic Aleksandar,Kovacevic A.,Shang J.
+3033769,2iaiCgdd,0,0,Rinderknech Arthur,Medjedovic Hamad,Rinderknech A.,Medjedovic H.
+3035657,279qWq0S,0,0,Arnaldi Matteo,Sakamoto Rei,Arnaldi M.,Sakamoto R.
+3033775,zs9vb3yn,0,0,Yunchaokete Bu,Cerundolo Juan Manuel,Bu Y.,Cerundolo J. M.
+3036049,naq5a9Di,1,0,Goffin David,Shelton Ben,Shelton B.,Goffin D.
+3036689,hrgMBnxp,1,0,Diallo Gabriel,Bonzi Benjamin,Bonzi B.,Diallo G.
+3036245,vRRWdyEj,1,0,Hanfmann Yannick,Tiafoe Frances,Tiafoe F.,Hanfmann Y.
+3036077,ATUMAnnQ,0,0,Cerundolo Francisco,Mannarino Adrian,Cerundolo F.,Mannarino A.
+3036067,GzF7aMQc,0,0,Humbert Ugo,Thompson Jordan,Humbert U.,Thompson J.
+3036213,CO9gQ3Qp,1,0,Rune Holger,Baez Sebastian,Baez S.,Rune H.
+3036143,bsNZD50s,1,0,Noskova Linda,Kartal Sonay,Kartal S.,Noskova L.
+3033757,0lf4ha5N,0,0,Tien Learner,Kecmanovic Miomir,Tien L.,Kecmanovic M.
+3036055,GOvcfdFj,1,0,Machac Tomas,Bellucci Mattia,Bellucci M.,Machac T.
+3036053,WhGOZOYa,1,0,Mpetshi Perricard Giovanni,Nardi Luca,Nardi L.,Mpetshi Perricard G.
+3036405,zgeBysaJ,1,0,Pegula Jessica,Navarro Emma,Navarro E.,Pegula J.
+3036125,nRi6qvO7,1,0,Djokovic Novak,Cilic Marin,Cilic M.,Djokovic N.
+3036675,Sj07CeiL,0,0,Griekspoor Tallon,Brooksby Jenson,Griekspoor T.,Brooksby J.
+3036051,OU1LCsPs,0,0,Munar Jaume,Cobolli Flavio,Munar J.,Cobolli F.
+3036123,6Rv15kL7,1,0,Vacherot Valentin,Bublik Alexander,Bublik A.,Vacherot V.
+3036165,dA0l9yG5,0,0,Bergs Zizou,Ruud Casper,Bergs Z.,Ruud C.
+3036329,Yiuj31Cd,0,0,Fritz Taylor,Marozsan Fabian,Fritz T.,Marozsan F.
+3037182,MBjnuoEc,0,0,Wang Yafan,Sonmez Zeynep,Wang Y.,Sonmez Z.
+3037178,6L1VD8Fb,0,0,Andreescu Bianca Vanessa,Valentova Tereza,Andreescu B.,Valentova T.
+3037180,UNELOPTG,0,0,Siniakova Katerina,McNally Caty,Siniakova K.,McNally C.
+3036813,jLuyApoT,0,0,Auger Aliassime Felix,Tabilo Alejandro,Auger-Aliassime F.,Tabilo A.
+3036685,69klP2B7,1,0,Majchrzak Kamil,Nakashima Brandon,Nakashima B.,Majchrzak K.
+3036677,pz1Mt3Rk,1,0,De Minaur Alex,Ugo Carabelli Camilo,Ugo Carabelli C.,De Minaur A.
+3036811,SYSYrQad,1,0,Lehecka Jiri,Halys Quentin,Halys Q.,Lehecka J.
+3036121,KfIBHOZj,1,0,Nishioka Yoshihito,Rublev Andrey,Rublev A.,Nishioka Y.
+3037188,SUtda905,1,0,Zakharova Anastasia,Parks Alycia,Parks A.,Zakharova A.
+3037184,lpV4cmVH,1,0,Birrell Kimberly,Lamens Suzan,Lamens S.,Birrell K.
+3037186,2mevCnpB,1,0,Bronzetti Lucia,Tian Fangran,Tian F.,Bronzetti L.
+3036885,pbs3LQUp,0,0,Rinderknech Arthur,Michelsen Alex,Rinderknech A.,Michelsen A.
+3036715,WQ3Kp5EO,0,0,De Jong Jesper,Mensik Jakub,De Jong J.,Mensik J.
+3036687,fVVropYQ,0,0,Shapovalov Denis,O'Connell Christopher,Shapovalov D.,O'Connell C.
+3036755,CC5jlJWi,0,0,Zverev Alexander,Royer Valentin,Zverev A.,Royer V.
+3037192,Q3m3y3DM,1,0,Ruzic Antonia,Cocciaretto Elisabetta,Cocciaretto E.,Ruzic A.
+3036679,6cPm0R1b,1,0,Musetti Lorenzo,Comesana Francisco,Comesana F.,Musetti L.
+3037190,tGDaHsMj,0,0,Arango Emiliana,Bondar Anna,Arango E.,Bondar A.
+3036841,lCcPka5C,0,0,Anisimova Amanda,Gauff Coco,Anisimova A.,Gauff C.
+3037130,zNOWvDGL,1,0,Tien Learner,Moutet Corentin,Moutet C.,Tien L.
+3037540,p4Cn1dMq,1,0,Tomova Viktoriya,Boulter Katie,Boulter K.,Tomova V.
+3036883,tdHWKEuQ,0,0,Davidovich Fokina Alejandro,Arnaldi Matteo,Davidovich Fokina A.,Arnaldi M.
+3037198,dAYCeRaU,1,0,Gracheva Varvara,Tomljanovic Ajla,Tomljanovic A.,Gracheva V.
+3037202,Qk8UM3bT,1,0,Kudermetova Polina,Starodubtseva Yulia,Starodubtseva Y.,Kudermetova P.
+3036922,tjtRvBgA,0,0,Darderi Luciano,Yunchaokete Bu,Darderi L.,Bu Y.
+3036753,CIQaA3lm,1,0,Norrie Cameron,Cazaux Arthur,Cazaux A.,Norrie C.
+3037196,Y73NFUpn,0,0,Jovic Iva,Rakhimova Kamilla,Jovic I.,Rakhimova K.
+3037156,K4wl1VVh,1,0,Noskova Linda,Pegula Jessica,Pegula J.,Noskova L.
+3037200,UyffwPrA,0,0,Wang Xiyu,Bucsa Cristina,Wang Xiy.,Bucsa C.
+3036681,CQbTilil,1,0,Medvedev Daniil,Svrcina Dalibor,Svrcina D.,Medvedev D.
+3036065,fsp5v6Ws,1,0,Sinner Jannik,Altmaier Daniel,Altmaier D.,Sinner J.
+3037208,ADbnAQEN,1,0,Uchijima Moyuka,Eala Alexandra,Eala A.,Uchijima M.
+3037204,dAGDQoa4,0,0,Putintseva Yulia,Parry Diane,Putintseva Y.,Parry D.
+3038316,tW5eazid,0,0,Borges Nuno,Vukic Aleksandar,Borges N.,Vukic A.
+3037206,0rN4S7Ui,1,0,Blinkova Anna,Dolehide Caroline,Dolehide C.,Blinkova A.
+3036851,vZ5fF9ck,1,0,Shang Juncheng,Khachanov Karen,Khachanov K.,Shang J.
+3037484,bVWaut0N,0,0,Zakharova Anastasia,Andreescu Bianca Vanessa,Zakharova A.,Andreescu B.
+3037486,zeU9U3U7,0,0,Siniakova Katerina,Wang Yafan,Siniakova K.,Wang Y.
+3037510,h4AINPi4,1,0,Ruzic Antonia,Arango Emiliana,Arango E.,Ruzic A.
+3037100,A5GmDknn,1,0,Diallo Gabriel,Goffin David,Goffin D.,Diallo G.
+3037122,WWGeq9ef,1,0,Rune Holger,Humbert Ugo,Humbert U.,Rune H.
+3037624,AJeLHCs4,1,0,Gracheva Varvara,Jovic Iva,Jovic I.,Gracheva V.
+3037258,460Hytrn,1,0,Bergs Zizou,Cerundolo Francisco,Cerundolo F.,Bergs Z.
+3037496,0bF0A0ac,1,0,Bronzetti Lucia,Birrell Kimberly,Birrell K.,Bronzetti L.
+3037576,QXYuRbbd,1,0,Kudermetova Polina,Tomova Viktoriya,Tomova V.,Kudermetova P.
+3037270,l4LWW0kl,1,0,Mpetshi Perricard Giovanni,Fritz Taylor,Fritz T.,Mpetshi Perricard G.
+3037656,IwnSDw0C,0,0,Putintseva Yulia,Blinkova Anna,Putintseva Y.,Blinkova A.
+3037636,YyJsnFhC,0,0,Uchijima Moyuka,Wang Xiyu,Uchijima M.,Wang Xiy.
+3037490,pM5IcNFi,1,0,Munar Jaume,Nishioka Yoshihito,Nishioka Y.,Munar J.
+3037238,MZYYVtyp,1,0,Djokovic Novak,Hanfmann Yannick,Hanfmann Y.,Djokovic N.
+3037630,0OKZmyOa,1,0,Anisimova Amanda,Noskova Linda,Noskova L.,Anisimova A.
+3037240,IHW5iF3K,0,0,Vacherot Valentin,Machac Tomas,Vacherot V.,Machac T.
+3037634,hIc8XFwJ,0,0,Griekspoor Tallon,Sinner Jannik,Griekspoor T.,Sinner J.
+3037554,GtMIddml,1,0,Baptiste Hailey,Krueger Ashlyn,Krueger A.,Baptiste H.
+3037570,2cp09ZWg,1,0,Bouzkova Marie,Osorio Camila,Osorio C.,Bouzkova M.
+3037556,WzsyBn8b,1,0,Siegemund Laura,Yastremska Dayana,Yastremska D.,Siegemund L.
+3037488,QHYis2VA,1,0,De Minaur Alex,Majchrzak Kamil,Majchrzak K.,De Minaur A.
+3037506,hS8rLHDF,0,0,Auger Aliassime Felix,De Jong Jesper,Auger-Aliassime F.,De Jong J.
+3038712,f5KLYIcL,0,0,Mertens Elise,Kudermetova Polina,Mertens E.,Kudermetova P.
+3038710,t2fnKJrS,0,0,Siniakova Katerina,Shnaider Diana,Siniakova K.,Shnaider D.
+3038318,bBM0SxF5,1,0,Borges Nuno,Shang Juncheng,Shang J.,Borges N.
+3037492,lKorhJqT,1,0,Lehecka Jiri,Shapovalov Denis,Shapovalov D.,Lehecka J.
+3037548,Ec5n4veE,1,0,Joint Maya,Zhu Lin,Zhu L.,Joint M.
+3038708,CM2VN1q3,1,0,Bouzas Maneiro Jessica,Gracheva Varvara,Gracheva V.,Bouzas Maneiro J.
+3037566,UqnhBe2s,1,0,Tauson Clara,Danilovic Olga,Danilovic O.,Tauson C.
+3037518,0jk1Yt6M,1,0,Musetti Lorenzo,Darderi Luciano,Darderi L.,Musetti L.
+3038724,Ek1hTdLr,0,0,Ruzic Antonia,Linette Magda,Ruzic A.,Linette M.
+3037502,ELLG6IbM,1,0,Rinderknech Arthur,Zverev Alexander,Zverev A.,Rinderknech A.
+3038722,n3a0Rzje,1,0,Yuan Yue (1998),Bronzetti Lucia,Bronzetti L.,Yuan Y.
+3037620,4MhDJYCi,0,0,Tien Learner,Norrie Cameron,Tien L.,Norrie C.
+3038720,0nyJEc6k,0,0,Uchijima Moyuka,Wang Xinyu,Uchijima M.,Wang Xin.
+3037622,xYB1crdk,1,0,Medvedev Daniil,Davidovich Fokina Alejandro,Davidovich Fokina A.,Medvedev D.
+3037550,dMz2dSy8,0,0,Alexandrova Ekaterina,Mboko Victoria,Alexandrova E.,Mboko V.
+3038714,6qvRCyy2,1,0,Kenin Sofia,Zakharova Anastasia,Zakharova A.,Kenin S.
+3037544,nB3f2IPQ,0,0,Osaka Naomi,Fernandez Leylah,Osaka N.,Fernandez L.
+3038716,nuHDzuT8,1,0,Samsonova Liudmila,Arango Emiliana,Arango E.,Samsonova L.
+3037546,6ksH5iWI,1,0,Cristian Jaqueline,Kessler McCartney,Kessler M.,Cristian J.
+3038584,jss9PppR,1,0,Bergs Zizou,Diallo Gabriel,Diallo G.,Bergs Z.
+3037560,S2zp9QxB,1,0,Muchova Karolina,Kostyuk Marta,Kostyuk M.,Muchova K.
+3037558,pKrTC8wn,0,0,Frech Magdalena,Kudermetova Veronika,Frech M.,Kudermetova V.
+3037552,O6PQfzI0,1,0,Li Ann,Raducanu Emma,Raducanu E.,Li A.
+3037542,ldXgbl7e,0,0,Sramkova Rebecca,Kalinskaya Anna,Sramkova R.,Kalinskaya A.
+3037562,CS5LGHvK,1,0,Zhang Shuai,Navarro Emma,Navarro E.,Zhang S.
+3038586,dOc65Phe,1,0,Rune Holger,Mpetshi Perricard Giovanni,Mpetshi Perricard G.,Rune H.
+3037568,bPw97D16,0,0,Bencic Belinda,Vekic Donna,Bencic B.,Vekic D.
+3038718,8ldvMuEF,0,0,Noskova Linda,Putintseva Yulia,Noskova L.,Putintseva Y.
+3037564,pMDZhEnD,0,0,Cirstea Sorana-Mihaela,Ostapenko Jelena,Cirstea S.,Ostapenko J.
+3039552,zyMQAv97,1,0,Swiatek Iga,Bouzkova Marie,Bouzkova M.,Swiatek I.
+3038752,xYNAByl3,1,0,Djokovic Novak,Munar Jaume,Munar J.,Djokovic N.
+3039550,KGeWKwk5,1,0,Siegemund Laura,Andreeva Mirra,Andreeva M.,Siegemund L.
+3038928,dzOY2JJj,0,0,Vacherot Valentin,Griekspoor Tallon,Vacherot V.,Griekspoor T.
+3039566,6PmtzPCa,1,0,Siniakova Katerina,Joint Maya,Joint M.,Siniakova K.
+3039548,dt7LWLVQ,1,0,Pegula Jessica,Baptiste Hailey,Baptiste H.,Pegula J.
+3040394,r7MkDJft,0,0,Jovic Iva,Bouzas Maneiro Jessica,Jovic I.,Bouzas Maneiro J.
+3040718,CO9Olcil,0,0,Alexandrova Ekaterina,Li Ann,Alexandrova E.,Li A.
+3039644,bwLv5rZ8,0,0,Rinderknech Arthur,Lehecka Jiri,Rinderknech A.,Lehecka J.
+3040730,MsTgBfck,0,0,Frech Magdalena,Muchova Karolina,Frech M.,Muchova K.
+3040686,vuyT5zAk,1,0,Samsonova Liudmila,Kenin Sofia,Kenin S.,Samsonova L.
+3040754,xWfLiIJr,0,0,Bencic Belinda,Mertens Elise,Bencic B.,Mertens E.
+3039848,2eavCB3j,1,0,Gauff Coco,Uchijima Moyuka,Uchijima M.,Gauff C.
+3039562,tO57fgbE,1,0,De Minaur Alex,Borges Nuno,Borges N.,De Minaur A.
+3040768,4fAppXGt,0,0,Zhang Shuai,Cirstea Sorana-Mihaela,Zhang S.,Cirstea S.
+3039582,lWXg3Rz9,1,0,Tauson Clara,Ruzic Antonia,Ruzic A.,Tauson C.
+3040728,dQf8JrGL,0,0,Sabalenka Aryna,Sramkova Rebecca,Sabalenka A.,Sramkova R.
+3040814,KlqjSdJq,1,0,Noskova Linda,Osaka Naomi,Osaka N.,Noskova L.
+3039580,UNn1yX3k,0,0,Auger Aliassime Felix,Musetti Lorenzo,Auger-Aliassime F.,Musetti L.
+3039674,pfqMHLIE,0,0,Paolini Jasmine,Yuan Yue (1998),Paolini J.,Yuan Y.
+3039904,Gxr69Gx8,1,0,Medvedev Daniil,Tien Learner,Tien L.,Medvedev D.
+3040688,0lYhfbCT,1,0,Rybakina Elena,Cristian Jaqueline,Cristian J.,Rybakina E.
+3041276,CIbHjScn,1,0,Pegula Jessica,Alexandrova Ekaterina,Alexandrova E.,Pegula J.
+3041342,vNyVO7p9,0,0,Sabalenka Aryna,Samsonova Liudmila,Sabalenka A.,Samsonova L.
+3041308,lOgtoORN,0,0,Siegemund Laura,Frech Magdalena,Siegemund L.,Frech M.
+3041274,QX8HmBCm,1,0,Siniakova Katerina,Jovic Iva,Jovic I.,Siniakova K.
+3041062,lGyu2lKi,1,0,Vacherot Valentin,Rune Holger,Rune H.,Vacherot V.
+3041494,rF8hDcYj,0,0,Paolini Jasmine,Tauson Clara,Paolini J.,Tauson C.
+3041550,hENPuvsp,1,0,Rybakina Elena,Noskova Linda,Noskova L.,Rybakina E.
+3040960,0M9tSRhB,1,0,Djokovic Novak,Bergs Zizou,Bergs Z.,Djokovic N.
+3041454,AoSBtf5K,1,0,Swiatek Iga,Bencic Belinda,Bencic B.,Swiatek I.
+3041328,E7dgeN7L,1,0,Gauff Coco,Zhang Shuai,Zhang S.,Gauff C.
+3041842,86mq9Zjf,1,0,Pegula Jessica,Siniakova Katerina,Siniakova K.,Pegula J.
+3041866,fDdyjRye,0,0,Sabalenka Aryna,Rybakina Elena,Sabalenka A.,Rybakina E.
+3041418,8vcFLRPH,0,0,Rinderknech Arthur,Auger Aliassime Felix,Rinderknech A.,Auger-Aliassime F.
+3042006,YmgnH2el,1,0,Gauff Coco,Siegemund Laura,Siegemund L.,Gauff C.
+3041552,bwLtvwTg,0,0,Medvedev Daniil,De Minaur Alex,Medvedev D.,De Minaur A.
+3041968,tbtrZ6tg,0,0,Paolini Jasmine,Swiatek Iga,Paolini J.,Swiatek I.
+3042288,W0WnPCkA,1,0,Tomljanovic Ajla,Joint Maya,Joint M.,Tomljanovic A.
+3042306,6sTHSod2,1,0,Rakhimova Kamilla,Chen Meng Yi,Chen M.,Rakhimova K.
+3042290,KQ4zG8Cd,1,0,Ruzic Antonia,Tomova Viktoriya,Tomova V.,Ruzic A.
+3042292,6JpVyjZF,1,0,Sasnovich Aliaksandra,Maria Tatjana,Maria T.,Sasnovich A.
+3042302,YTU9U7Rk,0,0,Gibson Talia,Bronzetti Lucia,Gibson T.,Bronzetti L.
+3042294,ObBRHUsp,1,0,Osorio Camila,Tagger Lilli,Tagger L.,Osorio C.
+3042304,SSPeNjKM,1,0,Guo Hanyu,Kudermetova Polina,Kudermetova P.,Guo H.
+3042344,nVLUx6gc,1,0,Blanchet Ugo,Simakin Ilia,Simakin I.,Blanchet U.
+3042338,46dpVgzi,0,0,Hijikata Rinky,Paul Jakub,Hijikata R.,Paul J.
+3042504,CEWdyzJ6,1,0,Korpatsch Tamara,Qu Yihan,Qu Y.,Korpatsch T.
+3042298,EqlwzU3S,1,0,Sonmez Zeynep,Fruhvirtova Linda,Fruhvirtova L.,Sonmez Z.
+3042300,ppYvRYKc,0,0,Putintseva Yulia,Kawa Katarzyna,Putintseva Y.,Kawa K.
+3042340,6BEcvbD4,0,0,Duckworth James,Purtseladze Saba,Duckworth J.,Purtseladze S.
+3041926,h4hDwSWo,1,0,Vacherot Valentin,Djokovic Novak,Djokovic N.,Vacherot V.
+3042366,0dvrzNkT,1,0,Zahraj Patrick,Prizmic Dino,Prizmic D.,Zahraj P.
+3042356,Ea4HlM4M,1,0,Lajal Mark,Sakamoto Rei,Sakamoto R.,Lajal M.
+3042286,Y54M8i5T,0,0,Starodubtseva Yulia,Hon Priscilla,Starodubtseva Y.,Hon P.
+3042352,fePxypO9,1,0,Droguet Titouan,Holmgren August,Holmgren A.,Droguet T.
+3042342,vPC5xxrH,0,0,Kukushkin Mikhail,Daniel Taro,Kukushkin M.,Daniel T.
+3042278,vclbsKVj,0,0,Gauff Coco,Paolini Jasmine,Gauff C.,Paolini J.
+3042506,WI7KvRoK,0,1,Yang Yidi,Zheng Saisai,Yang Y.,Zheng S.
+3042368,6Z09jrzA,1,0,Zeppieri Giulio,Sachko Vitaliy,Sachko V.,Zeppieri G.
+3042212,S2UQ6SIq,1,0,Pegula Jessica,Sabalenka Aryna,Sabalenka A.,Pegula J.
+3042264,UudsRP1E,1,0,Rinderknech Arthur,Medvedev Daniil,Medvedev D.,Rinderknech A.
+3042350,jNIoZNhM,1,0,Topo Marko,Harris Billy,Harris B.,Topo M.
+3042360,Yqolq0Sq,0,0,Durasovic Viktor,Gigante Matteo,Durasovic V.,Gigante M.
+3042348,ng4HT1Gq,1,0,Tomic Bernard,Yevseyev Denis,Yevseyev D.,Tomic B.
+3042358,Wj3z5sk3,0,0,Misolic Filip,Rejchtman Vinciguerra William,Misolic F.,Rejchtman Vinciguerra W.
+3042364,pKC0h45c,1,0,Clarke Jay,Gueymard Wayenburg Sascha,Gueymard Wayenburg S.,Clarke J.
+3042346,zi6EzGCT,1,0,Huesler Marc-Andrea,Draxl Liam,Draxl L.,Huesler M.
+3042362,KtLEU0Dj,1,0,Fery Arthur,Buse Ignacio,Buse I.,Fery A.
+3042542,M9Z0gTek,0,0,Tomljanovic Ajla,Ruzic Antonia,Tomljanovic A.,Ruzic A.
+3042546,4CFYGNgD,0,0,Guo Hanyu,Rakhimova Kamilla,Guo H.,Rakhimova K.
+3042556,tjWQsibT,0,0,Putintseva Yulia,Gibson Talia,Putintseva Y.,Gibson T.
+3042554,xMHdxVLj,1,0,Blanchet Ugo,Hijikata Rinky,Hijikata R.,Blanchet U.
+3042568,S01HM1qI,0,0,McNally Caty,Liu Claire,McNally C.,Liu C.
+3042570,bmOl4gTj,1,0,Garland Joanna,Koike Ena,Koike E.,Garland J.
+3042564,O4QFIhrp,0,0,Gracheva Varvara,Sakatsume Himeno,Gracheva V.,Sakatsume H.
+3042566,W6oyQzjA,1,0,Ruse Elena Gabriela,Salkova Dominika,Salkova D.,Ruse G.
+3042544,j3liZ49s,0,0,Sasnovich Aliaksandra,Osorio Camila,Sasnovich A.,Osorio C.
+3042618,Kp3Plf2b,1,0,Starodubtseva Yulia,Korpatsch Tamara,Korpatsch T.,Starodubtseva Y.
+3042668,S4ieCIz3,0,0,Topo Marko,Droguet Titouan,Topo M.,Droguet T.
+3042560,bNvbVVRk,0,0,Valentova Tereza,Charaeva Alina,Valentova T.,Charaeva A.
+3042670,tAMhH4Ia,1,0,Vacherot Valentin,Rinderknech Arthur,Rinderknech A.,Vacherot V.
+3042578,Ac6Avz53,1,0,Juvan Kaja,Sharma Astra,Sharma A.,Juvan K.
+3042562,Ek3Rzh4S,1,0,Minnen Greetje,Saito Sara,Saito S.,Minnen G.
+3042572,6PaJxEZF,0,0,Birrell Kimberly,Hontama Mai,Birrell K.,Hontama M.
+3042620,MH7ES3od,1,0,Sonmez Zeynep,Yang Yidi,Yang Y.,Sonmez Z.
+3042658,niy7NQMr,1,0,Lajal Mark,Quinn Ethan,Quinn E.,Lajal M.
+3044128,ObJY8h0L,1,0,Herbert Pierre-Hugues,Rodionov Jurij,Rodionov J.,Herbert P.H.
+3042738,hQgVoGNj,1,0,Tomic Bernard,Huesler Marc-Andrea,Huesler M.,Tomic B.
+3044130,Sh10NiFE,0,0,Basilashvili Nikoloz,Basile Alessio,Basilashvili N.,Basile A.
+3042576,WY78ONE5,0,0,Cocciaretto Elisabetta,Inglis Maddison,Cocciaretto E.,Inglis M.
+3042664,xEBZ2Eck,1,0,Gauff Coco,Pegula Jessica,Pegula J.,Gauff C.
+3042616,4tZ4xQdU,0,0,Duckworth James,Kukushkin Mikhail,Duckworth J.,Kukushkin M.
+3042672,S01qeK04,0,0,Misolic Filip,Durasovic Viktor,Misolic F.,Durasovic V.
+3044132,zJ48LVqR,0,0,Spizzirri Eliot,Piros Zsombor,Spizzirri E.,Piros Z.
+3044134,SWPPAEV8,1,0,Blockx Alexander,Onclin Gauthier,Onclin G.,Blockx A.
+3042660,E519Ivun,1,0,Zeppieri Giulio,Zahraj Patrick,Zahraj P.,Zeppieri G.
+3044136,vXK51Ahe,1,0,Colson Tibo,Faria Jaime,Faria J.,Colson T.
+3042740,ptWxOUi5,0,0,Fery Arthur,Clarke Jay,Fery A.,Clarke J.
+3044138,0QXwmBw2,0,0,Royer Valentin,Merida Aguilar Daniel,Royer V.,Merida Aguilar D.
+3044140,KU443WNr,0,0,Bailly Gilles Arnaud,Trungelliti Marco,Bailly G. A.,Trungelliti M.
+3044142,ncODalN7,1,0,Hanfmann Yannick,Hemery Calvin,Hemery C.,Hanfmann Y.
+3043636,GbTrIbrJ,1,0,Danilovic Olga,Hibino Nao,Hibino N.,Danilovic O.
+3042580,hMZqOEKM,0,0,Galfi Dalma,Okamura Kyoka,Galfi D.,Okamura K.
+3042582,I3JOGWCd,1,0,Townsend Taylor,Yamaguchi Mei,Yamaguchi M.,Townsend T.
+3043704,SM4Uoz2N,0,0,Gracheva Varvara,Ruse Elena Gabriela,Gracheva V.,Ruse G.
+3043754,neeWc4Wi,0,0,Cocciaretto Elisabetta,Juvan Kaja,Cocciaretto E.,Juvan K.
+3043750,dKkMEPyR,0,0,Valentova Tereza,Minnen Greetje,Valentova T.,Minnen G.
+3043628,SOHSLtqf,0,0,Osaka Naomi,Sonobe Wakana,Osaka N.,Sonobe W.
+3042712,08MVJGJq,1,0,Kessler McCartney,Kenin Sofia,Kenin S.,Kessler M.
+3043706,Cft1tEPp,1,0,Garland Joanna,McNally Caty,McNally C.,Garland J.
+3042598,tEEu75x2,0,0,Marozsan Fabian,Nardi Luca,Marozsan F.,Nardi L.
+3042720,df6YwxBF,0,0,Bencic Belinda,Linette Magda,Bencic B.,Linette M.
+3043644,OUZ07sU0,0,0,Cirstea Sorana-Mihaela,Uchijima Moyuka,Cirstea S.,Uchijima M.
+3042574,OtrTRdLc,1,0,Volynets Katie,Kinoshita Hayu,Kinoshita H.,Volynets K.
+3043630,zRxlTOjK,0,0,Lamens Suzan,Arango Emiliana,Lamens S.,Arango E.
+3044810,M7lh6u5j,0,0,Galfi Dalma,Townsend Taylor,Galfi D.,Townsend T.
+3042592,nXvjVHOi,0,0,Diallo Gabriel,Omarkhanov Amir,Diallo G.,Omarkhanov A.
+3043762,SvYv2GS1,1,0,Starodubtseva Yulia,Putintseva Yulia,Putintseva Y.,Starodubtseva Y.
+3043634,S2th93al,1,0,Krueger Ashlyn,Sakkari Maria,Sakkari M.,Krueger A.
+3043646,8hGUu2zQ,0,0,Boulter Katie,Noskova Linda,Boulter K.,Noskova L.
+3043928,fg812Yhe,1,0,Duckworth James,Blanchet Ugo,Blanchet U.,Duckworth J.
+3044144,vDbmThR0,0,0,Basilashvili Nikoloz,Herbert Pierre-Hugues,Basilashvili N.,Herbert P.H.
+3044146,0Mssfero,0,0,Spizzirri Eliot,Blockx Alexander,Spizzirri E.,Blockx A.
+3043760,WCvW3xbk,1,0,Sonmez Zeynep,Sasnovich Aliaksandra,Sasnovich A.,Sonmez Z.
+3044840,tAWAmUgm,1,0,Volynets Katie,Birrell Kimberly,Birrell K.,Volynets K.
+3042676,UarAyrNc,0,0,Kecmanovic Miomir,Muller Alexandre,Kecmanovic M.,Muller A.
+3044534,6kLg7xcD,1,0,Bailly Gilles Arnaud,Royer Valentin,Royer V.,Bailly G. A.
+3044300,MqO7GtzR,1,0,Hanfmann Yannick,Colson Tibo,Colson T.,Hanfmann Y.
+3042708,lU2Qubt3,1,0,Shnaider Diana,Wang Xiyu,Wang Xiy.,Shnaider D.
+3042680,hbmkSwpp,1,0,Fearnley Jacob,Griekspoor Tallon,Griekspoor T.,Fearnley J.
+3044158,MwXlT4Cm,0,0,Giron Marcos,Bellucci Mattia,Giron M.,Bellucci M.
+3043924,bREh4fOr,1,0,Moutet Corentin,Tomic Bernard,Tomic B.,Moutet C.
+3044150,x6eIYQlQ,1,0,Bonzi Benjamin,Opelka Reilly,Opelka R.,Bonzi B.
+3042686,MFdJXaMM,1,0,Korda Sebastian,Popyrin Alexei,Popyrin A.,Korda S.
+3042684,GdIzNr84,0,0,Borg Leo,Ofner Sebastian,Borg L.,Ofner S.
+3043638,drY85LbD,1,0,Fernandez Leylah,Baptiste Hailey,Baptiste H.,Fernandez L.
+3045002,v7eczwWq,0,0,Cristian Jaqueline,Cocciaretto Elisabetta,Cristian J.,Cocciaretto E.
+3045008,8ILIsLwA,0,0,Li Ann,Gracheva Varvara,Li A.,Gracheva V.
+3045010,0hIAqs9c,1,0,Sramkova Rebecca,Garland Joanna,Garland J.,Sramkova R.
+3043642,zkLzKKD6,0,0,Golubic Viktorija,Andreescu Bianca Vanessa,Golubic V.,Andreescu B.
+3045012,UX9Rua8M,0,0,Galfi Dalma,Parks Alycia,Galfi D.,Parks A.
+3043758,vTvQPJK8,1,0,Tomljanovic Ajla,Tauson Clara,Tauson C.,Tomljanovic A.
+3046430,Cl3nEydE,1,0,Kudermetova Veronika,Ruzic Antonia,Ruzic A.,Kudermetova V.
+3045004,lElhRagT,1,0,Bouzas Maneiro Jessica,Volynets Katie,Volynets K.,Bouzas Maneiro J.
+3043926,S6690CN7,0,0,Vukic Aleksandar,Topo Marko,Vukic A.,Topo M.
+3042600,YmBX8R7k,1,0,Walton Adam,Schoolkate Tristan,Schoolkate T.,Walton A.
+3043756,0rTYNckL,1,0,Samsonova Liudmila,Guo Hanyu,Guo H.,Samsonova L.
+3043640,Sxc1ztbm,0,0,Bouzkova Marie,Shibahara Ena,Bouzkova M.,Shibahara E.
+3045006,ppzOLwHj,0,0,Valentova Tereza,Eala Alexandra,Valentova T.,Eala A.
+3042716,zww6LTfl,1,0,Muchova Karolina,Vondrousova Marketa,Vondrousova M.,Muchova K.
+3046422,4bYinM7c,0,0,Hijikata Rinky,Skatov Timofey,Hijikata R.,Skatov T.
+3043632,69TJN2Es,0,0,Mertens Elise,Bucsa Cristina,Mertens E.,Bucsa C.
+3042718,8YPwIfld,1,0,Yastremska Dayana,Mboko Victoria,Mboko V.,Yastremska D.
+3045310,j36xRTLr,0,0,Spizzirri Eliot,Martinez Pedro,Spizzirri E.,Martinez P.
+3045306,d2l4qxxA,1,0,Bailly Gilles Arnaud,Altmaier Daniel,Altmaier D.,Bailly G. A.
+3042706,4IUMHofD,1,0,Zhu Lin,Raducanu Emma,Raducanu E.,Zhu L.
+3042596,fwh47EWp,0,0,Nakashima Brandon,Medjedovic Hamad,Nakashima B.,Medjedovic H.
+3044302,Ct5SsVno,1,0,Etcheverry Tomas Martin,Lajal Mark,Lajal M.,Etcheverry T. M.
+3045308,A989NfFj,0,0,Royer Valentin,Baez Sebastian,Royer V.,Baez S.
+3044148,Aa3WANdJ,1,0,Mpetshi Perricard Giovanni,Ruusuvuori Emil,Ruusuvuori E.,Mpetshi Perricard G.
+3044308,dUvW1jvH,0,0,Majchrzak Kamil,Misolic Filip,Majchrzak K.,Misolic F.
+3042710,8jyEJ7P0,0,0,Yuan Yue (1998),Wang Xinyu,Yuan Y.,Wang Xin.
+3042586,zgBXCz9N,1,0,Shevchenko Alexander,Djere Laslo,Djere L.,Shevchenko A.
+3044156,EX9NCqS6,0,0,Comesana Francisco,Goffin David,Comesana F.,Goffin D.
+3042688,2DtIZLiA,1,0,Cilic Marin,Budkov Kjaer Nicolai,Budkov Kjaer N.,Cilic M.
+3044154,ITvMRCht,1,0,Collignon Raphael,Bergs Zizou,Bergs Z.,Collignon R.
+3042682,r99iJ07T,0,0,Ymer Elias,Ymer Mikael,Ymer E.,Ymer M.
+3044304,hxrF5Yvh,0,0,Berrettini Matteo,Zeppieri Giulio,Berrettini M.,Zeppieri G.
+3044160,4MO5PMBC,1,0,Van De Zandschulp Botic,Fonseca Joao,Fonseca J.,Van De Zandschulp B.
+3046242,COy0p0xA,0,0,Cristian Jaqueline,Bouzas Maneiro Jessica,Cristian J.,Bouzas Maneiro J.
+3045196,UZWGQDpS,1,0,Danilovic Olga,Krueger Ashlyn,Krueger A.,Danilovic O.
+3045192,6izSwERE,0,0,Osaka Naomi,Lamens Suzan,Osaka N.,Lamens S.
+3044940,jehKv9Ub,0,0,Bencic Belinda,Starodubtseva Yulia,Bencic B.,Starodubtseva Y.
+3042584,SS7PEdvB,0,0,Struff Jan-Lennard,McDonald Mackenzie,Struff J-L.,McDonald M.
+3042588,6DJGGI9b,1,0,Mochizuki Shintaro,Cazaux Arthur,Cazaux A.,Mochizuki S.
+3045194,GzsVWZlB,0,0,Cirstea Sorana-Mihaela,Boulter Katie,Cirstea S.,Boulter K.
+3042590,EabaRZNG,1,0,Michelsen Alex,Zhukayev Beibit,Zhukayev B.,Michelsen A.
+3044938,zJYghsHl,1,0,Duckworth James,Diallo Gabriel,Diallo G.,Duckworth J.
+3046248,MgeDTVDi,0,0,Tomljanovic Ajla,Sonmez Zeynep,Tomljanovic A.,Sonmez Z.
+3045304,vRHwTGiT,1,0,Basilashvili Nikoloz,Halys Quentin,Halys Q.,Basilashvili N.
+3046424,QshJm2tI,1,0,Cobolli Flavio,Hijikata Rinky,Hijikata R.,Cobolli F.
+3046644,rwm9WJjT,1,0,Moutet Corentin,Shevchenko Alexander,Shevchenko A.,Moutet C.
+3044162,8fVdRrs0,1,0,Dzumhur Damir,Cina Federico,Cinà F.,Dzumhur D.
+3042678,Ei0NDvVj,0,0,Kovacevic Aleksandar,Ugo Carabelli Camilo,Kovacevic A.,Ugo Carabelli C.
+3046276,SGTAjkv9,1,0,Shnaider Diana,Muchova Karolina,Muchova K.,Shnaider D.
+3045302,Oljdob7c,0,0,Hanfmann Yannick,Arnaldi Matteo,Hanfmann Y.,Arnaldi M.
+3044306,02oN3C94,1,0,Sonego Lorenzo,Fery Arthur,Fery A.,Sonego L.
+3046432,4GDtCLH6,1,0,Zhu Lin,Andreeva Mirra,Andreeva M.,Zhu L.
+3042674,MgLrLMxH,1,0,Fucsovics Marton,De Jong Jesper,De Jong J.,Fucsovics M.
+3046436,E5ey8Uxf,0,0,Bonzi Benjamin,Royer Valentin,Bonzi B.,Royer V.
+3046476,8Y38NXQs,0,0,Korda Sebastian,Majchrzak Kamil,Korda S.,Majchrzak K.
+3046426,GvkSucyB,1,0,Marozsan Fabian,Nakashima Brandon,Nakashima B.,Marozsan F.
+3046354,4KmUWtyq,0,0,Lehecka Jiri,Bailly Gilles Arnaud,Lehecka J.,Bailly G. A.
+3046684,8SWD7GBN,0,0,Collignon Raphael,Comesana Francisco,Collignon R.,Comesana F.
+3046602,pncE5VUF,1,0,Ruud Casper,Cilic Marin,Cilic M.,Ruud C.
+3045740,QNqmJQ5E,1,0,Davidovich Fokina Alejandro,Giron Marcos,Giron M.,Davidovich Fokina A.
+3046066,CrYJzqBj,1,0,Shapovalov Denis,Borg Leo,Borg L.,Shapovalov D.
+3046244,fDY16Px8,1,0,Sramkova Rebecca,Li Ann,Li A.,Sramkova R.
+3046246,Q7DIXMh4,1,0,Fernandez Leylah,Galfi Dalma,Galfi D.,Fernandez L.
+3046328,KvU1TwfA,1,0,Valentova Tereza,Mertens Elise,Mertens E.,Valentova T.
+3046270,6wXZMubS,0,0,Kessler McCartney,Samsonova Liudmila,Kessler M.,Samsonova L.
+3046264,Isr1qZ96,1,0,Golubic Viktorija,Bouzkova Marie,Bouzkova M.,Golubic V.
+3047024,4OZPUEg2,1,0,Michelsen Alex,Vukic Aleksandar,Vukic A.,Michelsen A.
+3046434,fm5ZTvhT,1,0,Paolini Jasmine,Kudermetova Veronika,Kudermetova V.,Paolini J.
+3046986,04nf9X7r,1,0,Mochizuki Shintaro,Darderi Luciano,Darderi L.,Mochizuki S.
+3046262,v3DhA2EM,1,0,Medvedev Daniil,Walton Adam,Walton A.,Medvedev D.
+3046494,2Zyytts9,0,0,Alexandrova Ekaterina,Yuan Yue (1998),Alexandrova E.,Yuan Y.
+3046342,KfpE9DwI,1,0,Rybakina Elena,Yastremska Dayana,Yastremska D.,Rybakina E.
+3047034,EsytVIGc,1,0,Mpetshi Perricard Giovanni,Basilashvili Nikoloz,Basilashvili N.,Mpetshi Perricard G.
+3047238,UBUvgcYq,0,0,Sonego Lorenzo,Kovacevic Aleksandar,Sonego L.,Kovacevic A.
+3046474,K62S9j8s,0,0,Etcheverry Tomas Martin,Kecmanovic Miomir,Etcheverry T. M.,Kecmanovic M.
+3047202,tloayY6s,1,0,Auger Aliassime Felix,Dzumhur Damir,Dzumhur D.,Auger-Aliassime F.
+3046974,867FGFF8,1,0,Struff Jan-Lennard,Khachanov Karen,Khachanov K.,Struff J-L.
+3046740,p6mtuqkn,0,0,Humbert Ugo,Berrettini Matteo,Humbert U.,Berrettini M.
+3047200,6VnwXCGl,0,0,Musetti Lorenzo,Hanfmann Yannick,Musetti L.,Hanfmann Y.
+3047204,fiJkoOhd,0,0,Rune Holger,Fucsovics Marton,Rune H.,Fucsovics M.
+3046746,dUpADXVi,1,0,Spizzirri Eliot,Van De Zandschulp Botic,Van De Zandschulp B.,Spizzirri E.
+3046668,d4N60sbt,1,0,Ymer Elias,Fearnley Jacob,Fearnley J.,Ymer E.
+3047530,p0CpUqcU,1,0,Fernandez Leylah,Sramkova Rebecca,Sramkova R.,Fernandez L.
+3046970,COXbkIaC,1,0,Cristian Jaqueline,Osaka Naomi,Osaka N.,Cristian J.
+3047544,lKPbSz8L,1,0,Paolini Jasmine,Bencic Belinda,Bencic B.,Paolini J.
+3047542,lr8oJWU7,1,0,Cirstea Sorana-Mihaela,Golubic Viktorija,Golubic V.,Cirstea S.
+3047154,tC1b7JID,0,0,Duckworth James,Cobolli Flavio,Duckworth J.,Cobolli F.
+3047528,INgs4jv1,0,0,Valentova Tereza,Danilovic Olga,Valentova T.,Danilovic O.
+3047592,4xmtzQKi,1,0,Medvedev Daniil,Marozsan Fabian,Marozsan F.,Medvedev D.
+3047590,px8295fD,0,0,Alexandrova Ekaterina,Kessler McCartney,Alexandrova E.,Kessler M.
+3047540,UH9cUdw9,1,0,Michelsen Alex,Mochizuki Shintaro,Mochizuki S.,Michelsen A.
+3047864,ldLG7d54,0,0,Humbert Ugo,Sonego Lorenzo,Humbert U.,Sonego L.
+3047758,OMHcRYrB,1,0,Rybakina Elena,Tomljanovic Ajla,Tomljanovic A.,Rybakina E.
+3047256,pA1iTbjf,1,0,Shnaider Diana,Zhu Lin,Zhu L.,Shnaider D.
+3047400,ryAwjyGc,0,0,Lehecka Jiri,Bonzi Benjamin,Lehecka J.,Bonzi B.
+3047896,va9wwFzf,0,0,Rune Holger,Etcheverry Tomas Martin,Rune H.,Etcheverry T. M.
+3047862,W4MciyLN,1,0,Moutet Corentin,Struff Jan-Lennard,Struff J-L.,Moutet C.
+3047892,ImVGXbsH,1,0,Mpetshi Perricard Giovanni,Musetti Lorenzo,Musetti L.,Mpetshi Perricard G.
+3047928,jcyxtxhR,1,0,Auger Aliassime Felix,Spizzirri Eliot,Spizzirri E.,Auger-Aliassime F.
+3047420,0CUctFHj,1,0,Ruud Casper,Korda Sebastian,Korda S.,Ruud C.
+3047442,IPhBkmVp,0,0,Collignon Raphael,Davidovich Fokina Alejandro,Collignon R.,Davidovich Fokina A.
+3047916,0nFZlFUs,1,0,Shapovalov Denis,Ymer Elias,Ymer E.,Shapovalov D.
+3048200,CKZ5w5Vj,1,0,Birrell Kimberly,Bouzkova Marie,Bouzkova M.,Birrell K.
+3048202,lvQGaeng,1,0,Boulter Katie,Blinkova Anna,Blinkova A.,Boulter K.
+3048204,4Syi18Nc,1,0,Gracheva Varvara,Arango Emiliana,Arango E.,Gracheva V.
+3048014,fXvkEoFU,0,0,Fernandez Leylah,Cirstea Sorana-Mihaela,Fernandez L.,Cirstea S.
+3048208,lvtudY2F,1,0,Galfi Dalma,Krueger Ashlyn,Krueger A.,Galfi D.
+3048394,8C0q01RE,0,0,Inglis Maddison,Baptiste Hailey,Inglis M.,Baptiste H.
+3048210,bkDnjrFd,1,0,Bucsa Cristina,Hibino Nao,Hibino N.,Bucsa C.
+3048214,hhAvh4pp,1,0,Golubic Viktorija,Noguchi Sae,Noguchi S.,Golubic V.
+3048076,pA9yFXj4,1,0,Valentova Tereza,Cristian Jaqueline,Cristian J.,Valentova T.
+3048212,hWMXeDoI,0,0,Lys Eva,Starodubtseva Yulia,Lys E.,Starodubtseva Y.
+3048216,Y7T7cQMM,1,0,Sramkova Rebecca,Shibahara Ena,Shibahara E.,Sramkova R.
+3048220,tExXcfY2,0,0,Sakkari Maria,Sonmez Zeynep,Sakkari M.,Sonmez Z.
+3048098,r9ToNJKc,0,0,Rybakina Elena,Paolini Jasmine,Rybakina E.,Paolini J.
+3048222,txLJljek,1,0,Lamens Suzan,Sasnovich Aliaksandra,Sasnovich A.,Lamens S.
+3048218,p6ZmfCXR,0,0,Charaeva Alina,Sakatsume Himeno,Charaeva A.,Sakatsume H.
+3048238,CAj5VSSa,1,0,Majchrzak Kamil,Martinez Pedro,Martinez P.,Majchrzak K.
+3048236,8xpET6cC,0,0,Royer Valentin,Huesler Marc-Andrea,Royer V.,Huesler M.
+3048144,drQEKdTI,1,0,Alexandrova Ekaterina,Shnaider Diana,Shnaider D.,Alexandrova E.
+3048018,MyOtgjUp,1,0,Medvedev Daniil,Duckworth James,Duckworth J.,Medvedev D.
+3048258,jZGYAG36,1,0,Quinn Ethan,Kopriva Vit,Kopriva V.,Quinn E.
+3048806,WtUVHFpe,1,0,McDonald Mackenzie,Atmane Terence,Atmane T.,McDonald M.
+3048224,MuCQxBzQ,1,0,Bertola Remy,Mannarino Adrian,Mannarino A.,Bertola R.
+3048226,fZJvF7rJ,1,0,Halys Quentin,Shevchenko Alexander,Shevchenko A.,Halys Q.
+3048254,4xs8PFIa,1,0,Kovacevic Aleksandar,Neumayer Lukas,Neumayer L.,Kovacevic A.
+3048228,KGDWolDt,0,0,Opelka Reilly,Brunold Mika,Opelka R.,Brunold M.
+3048256,xjuGNgmC,0,0,Dzumhur Damir,Vukic Aleksandar,Dzumhur D.,Vukic A.
+3048246,vecTWcQP,1,0,Arnaldi Matteo,De Jong Jesper,De Jong J.,Arnaldi M.
+3048178,4lw9lmYo,1,0,Humbert Ugo,Rune Holger,Rune H.,Humbert U.
+3048182,xWrr1QHi,1,0,Lehecka Jiri,Mpetshi Perricard Giovanni,Mpetshi Perricard G.,Lehecka J.
+3048184,boXja4n4,0,0,Moutet Corentin,Michelsen Alex,Moutet C.,Michelsen A.
+3048232,G2mMRpSO,1,0,Goffin David,Comesana Francisco,Comesana F.,Goffin D.
+3048248,baKt9fYI,0,0,Medjedovic Hamad,Schwaerzler Joel,Medjedovic H.,Schwaerzler J. J.
+3048250,pMoYCxZg,1,0,Fearnley Jacob,Svrcina Dalibor,Svrcina D.,Fearnley J.
+3048808,f92PypeA,1,0,Schoolkate Tristan,Klein Lukas,Klein L.,Schoolkate T.
+3048234,YJVVGTD6,0,0,Cilic Marin,Walton Adam,Cilic M.,Walton A.
+3048230,vchcXlbm,0,0,Van De Zandschulp Botic,Bellucci Mattia,Van De Zandschulp B.,Bellucci M.
+3048320,E9XVBjkg,1,0,Auger Aliassime Felix,Collignon Raphael,Collignon R.,Auger-Aliassime F.
+3048332,rmfKZEbc,1,0,Ruud Casper,Shapovalov Denis,Shapovalov D.,Ruud C.
+3048396,WhAYwBAC,1,0,Boulter Katie,Birrell Kimberly,Birrell K.,Boulter K.
+3048428,vVNnIf4c,0,0,Gracheva Varvara,Inglis Maddison,Gracheva V.,Inglis M.
+3048490,0fsGp5Kb,0,0,Wong Hong Yi Cody,Osuigwe Whitney,Wong Hong Yi C.,Osuigwe W.
+3048484,bkP2y1so,0,0,Jimenez Kasintseva Victoria,Shi Han,Jimenez Kasintseva V.,Shi H.
+3048444,0QezZh3d,1,0,Fernandez Leylah,Valentova Tereza,Valentova T.,Fernandez L.
+3048488,pMFxlvRj,0,0,Kawa Katarzyna,Gao Xinyu,Kawa K.,Gao X.
+3048480,GjcEg03T,0,0,Juvan Kaja,Yang Anna,Juvan K.,Yang A.
+3048400,KhmBA32l,1,0,Bucsa Cristina,Galfi Dalma,Galfi D.,Bucsa C.
+3048426,bXNA9xzo,0,0,Lys Eva,Golubic Viktorija,Lys E.,Golubic V.
+3048482,Y7uOrqkB,1,0,Korpatsch Tamara,Wei Sijia,Wei S.,Korpatsch T.
+3048486,4Sm7nRkn,0,0,Liu Claire,Fruhvirtova Linda,Liu C.,Fruhvirtova L.
+3048478,0dxduArJ,0,0,Korneeva Alina,Gibson Talia,Korneeva A.,Gibson T.
+3048456,zFIIEkYo,0,0,Sakkari Maria,Lamens Suzan,Sakkari M.,Lamens S.
+3048474,vo2ka4Zi,0,0,Tararudee Lanlana,Garland Joanna,Tararudee L.,Garland J.
+3048472,nB5ccr44,0,0,Volynets Katie,Salkova Dominika,Volynets K.,Salkova D.
+3048710,vslmsWD6,0,0,Charaeva Alina,Sramkova Rebecca,Charaeva A.,Sramkova R.
+3048494,CS7OBsJc,1,0,Rakotomanga Rajaonah Tiantsoa Sarah,Sharma Astra,Sharma A.,Rakotomanga Rajaonah T.
+3048706,GM3ySEQh,1,0,Rybakina Elena,Alexandrova Ekaterina,Alexandrova E.,Rybakina E.
+3048476,UZYWtNJN,1,0,Prozorova Tatiana,Tjen Janice,Tjen J.,Prozorova T.
+3048492,rwa6eMYG,0,0,Sun Lulu,Li Yuyao,Sun L.,Li Y.
+3048918,zJr5Z54T,1,0,Medvedev Daniil,Moutet Corentin,Moutet C.,Medvedev D.
+3048800,hxEwO2sA,0,0,Bertola Remy,Halys Quentin,Bertola R.,Halys Q.
+3048708,YsdX9LmA,1,0,Majchrzak Kamil,Royer Valentin,Royer V.,Majchrzak K.
+3048810,lQ0Rw6wP,1,0,Kovacevic Aleksandar,McDonald Mackenzie,McDonald M.,Kovacevic A.
+3048802,vVeHJ28E,0,0,Dzumhur Damir,Quinn Ethan,Dzumhur D.,Quinn E.
+3049044,tzUQ9tct,1,0,Cilic Marin,Goffin David,Goffin D.,Cilic M.
+3049048,pEo9iasC,1,0,Arnaldi Matteo,Schoolkate Tristan,Schoolkate T.,Arnaldi M.
+3049050,plKMNNN7,1,0,Ruud Casper,Humbert Ugo,Humbert U.,Ruud C.
+3049042,S6K0MJtn,0,0,Opelka Reilly,Van De Zandschulp Botic,Opelka R.,Van De Zandschulp B.
+3049046,lnh0gLCa,1,0,Fearnley Jacob,Medjedovic Hamad,Medjedovic H.,Fearnley J.
+3049052,xOGEPqge,1,0,Auger Aliassime Felix,Lehecka Jiri,Lehecka J.,Auger-Aliassime F.
+3050272,IwdDPrGU,1,0,Lys Eva,Boulter Katie,Boulter K.,Lys E.
+3050258,0OhtX8Ht,1,0,Gracheva Varvara,Wang Xinyu,Wang Xin.,Gracheva V.
+3050268,McNVC5WO,1,0,Kessler McCartney,Bucsa Cristina,Bucsa C.,Kessler M.
+3050146,lCc15Ehl,1,0,Liu Claire,Jimenez Kasintseva Victoria,Jimenez Kasintseva V.,Liu C.
+3050154,htCVAzVQ,0,0,Juvan Kaja,Korpatsch Tamara,Juvan K.,Korpatsch T.
+3050144,2J7mbxUN,0,0,Kawa Katarzyna,Wong Hong Yi Cody,Kawa K.,Wong Hong Yi C.
+3050260,MB24R4oI,1,0,Joint Maya,Golubic Viktorija,Golubic V.,Joint M.
+3050256,CvnbkBY0,0,0,Sun Lulu,Rakotomanga Rajaonah Tiantsoa Sarah,Sun L.,Rakotomanga Rajaonah T.
+3050266,lpPNER1C,1,0,Kalinskaya Anna,Lamens Suzan,Lamens S.,Kalinskaya A.
+3050230,UJ8zNUht,0,0,Volynets Katie,Tararudee Lanlana,Volynets K.,Tararudee L.
+3050402,W0KGXfQs,1,0,Korneeva Alina,Prozorova Tatiana,Prozorova T.,Korneeva A.
+3050232,8lWXQev8,0,0,Erjavec Veronika,Maria Tatjana,Erjavec V.,Maria T.
+3048430,Qqa5VJd4,1,0,Muchova Karolina,Vondrousova Marketa,Vondrousova M.,Muchova K.
+3050246,8Qmoz0HL,1,0,Wang Xiyu,Jones Francesca,Jones F.,Wang Xiy.
+3050248,IsKyPHOQ,0,0,Cocciaretto Elisabetta,Parry Diane,Cocciaretto E.,Parry D.
+3048788,bHuTUAff,1,0,Nakashima Brandon,Darderi Luciano,Darderi L.,Nakashima B.
+3048944,ITbku1H8,0,0,Brooksby Jenson,Muller Alexandre,Brooksby J.,Muller A.
+3048946,Ime6X9Fa,1,0,Davidovich Fokina Alejandro,Sonego Lorenzo,Sonego L.,Davidovich Fokina A.
+3048770,h4ASWWPs,1,0,Bublik Alexander,Tabilo Alejandro,Tabilo A.,Bublik A.
+3050416,nm7zl2iJ,1,0,Arnaldi Matteo,Kovacevic Aleksandar,Kovacevic A.,Arnaldi M.
+3050234,ERfxxMn9,0,0,Wang Yafan,Rakhimova Kamilla,Wang Y.,Rakhimova K.
+3050426,632A0uyP,1,0,Munar Jaume,Bertola Remy,Bertola R.,Munar J.
+3048772,f3PVlWoQ,0,0,De Minaur Alex,Rodionov Jurij,De Minaur A.,Rodionov J.
+3048948,8E5MXI9r,0,0,Mensik Jakub,Bernet Henry,Mensik J.,Bernet H.
+3048786,SdXqRSgJ,1,0,Griekspoor Tallon,Khachanov Karen,Khachanov K.,Griekspoor T.
+3050274,YkWMqn1n,0,0,Fernandez Leylah,Sakkari Maria,Fernandez L.,Sakkari M.
+3048436,fPjMRydT,0,0,Shnaider Diana,Yastremska Dayana,Shnaider D.,Yastremska D.
+3050262,hWAmVnng,1,0,Cristian Jaqueline,Charaeva Alina,Charaeva A.,Cristian J.
+3050250,nL2jEIf2,0,0,Osorio Camila,Bronzetti Lucia,Osorio C.,Bronzetti L.
+3050240,pG6UQwfE,0,0,Seidel Ella,Jeanjean Leolia,Seidel E.,Jeanjean L.
+3051352,4C9B4fUq,1,0,Li Ann,Jimenez Kasintseva Victoria,Jimenez Kasintseva V.,Li A.
+3050270,EoadTQG5,0,0,Mboko Victoria,Andreescu Bianca Vanessa,Mboko V.,Andreescu B.
+3051346,hYk6Qyi3,1,0,Putintseva Yulia,Korneeva Alina,Korneeva A.,Putintseva Y.
+3051340,QRcK2Ybd,1,0,Sun Lulu,Bouzas Maneiro Jessica,Bouzas Maneiro J.,Sun L.
+3050238,xS08Jenl,0,0,Bondar Anna,Guo Hanyu,Bondar A.,Guo H.
+3048432,E9XhMFJj,0,0,Sonobe Wakana,Bartunkova Nikola,Sonobe W.,Bartunkova N.
+3051348,l0qFOFLF,1,0,Rakotomanga Rajaonah Tiantsoa Sarah,Kudermetova Polina,Kudermetova P.,Rakotomanga Rajaonah T.
+3051350,zcJuAG6M,1,0,Volynets Katie,Kawa Katarzyna,Kawa K.,Volynets K.
+3050264,hIVEGmXa,1,0,Kenin Sofia,Uchijima Moyuka,Uchijima M.,Kenin S.
+3051342,vVPWBxxA,1,0,McNally Caty,Juvan Kaja,Juvan K.,McNally C.
+3050244,4dZGUwuq,0,0,Zhang Shuai,Zakharova Anastasia,Zhang S.,Zakharova A.
+3051260,IsWSIMjg,1,0,Opelka Reilly,Baez Sebastian,Baez S.,Opelka R.
+3051344,MDsNMgjS,1,0,Liu Claire,Eala Alexandra,Eala A.,Liu C.
+3048774,bsPJ3Yee,1,0,Misolic Filip,Ugo Carabelli Camilo,Ugo Carabelli C.,Misolic F.
+3050424,WCpHdWZj,1,0,Cilic Marin,Goffin David,Goffin D.,Cilic M.
+3050236,0OSPSH9e,0,0,Tomljanovic Ajla,Parks Alycia,Tomljanovic A.,Parks A.
+3053408,KIvj7efE,1,0,Royer Valentin,Collignon Raphael,Collignon R.,Royer V.
+3048778,6sqyTlP6,0,0,Norrie Cameron,Rublev Andrey,Norrie C.,Rublev A.
+3048950,xWEjwunL,1,0,Fonseca Joao,Mpetshi Perricard Giovanni,Mpetshi Perricard G.,Fonseca J.
+3048782,n35EPFIE,0,0,Etcheverry Tomas Martin,Budkov Kjaer Nicolai,Etcheverry T. M.,Budkov Kjaer N.
+3051262,llF14rgc,1,0,Shapovalov Denis,Giron Marcos,Giron M.,Shapovalov D.
+3048768,rVbNNgmR,0,0,Cerundolo Francisco,Michelsen Alex,Cerundolo F.,Michelsen A.
+3050428,nNNqFvjI,1,0,Shelton Ben,Majchrzak Kamil,Majchrzak K.,Shelton B.
+3053404,CSNY49NE,1,0,Musetti Lorenzo,Medjedovic Hamad,Medjedovic H.,Musetti L.
+3050418,CtREB5qQ,1,0,Zverev Alexander,Fearnley Jacob,Fearnley J.,Zverev A.
+3048942,jZvQiv1E,1,0,Wawrinka Stan,Kecmanovic Miomir,Kecmanovic M.,Wawrinka S.
+3051270,rsD0JPGN,1,0,Noskova Linda,Kessler McCartney,Kessler M.,Noskova L.
+3052948,rFMIh11M,0,0,Mboko Victoria,Lys Eva,Mboko V.,Lys E.
+3052866,vuNMUxhI,1,0,Kalinskaya Anna,Shnaider Diana,Shnaider D.,Kalinskaya A.
+3051336,G8vktyge,1,0,Muchova Karolina,Joint Maya,Joint M.,Muchova K.
+3050420,Q7ZzH0L5,0,0,Van De Zandschulp Botic,Lehecka Jiri,Van De Zandschulp B.,Lehecka J.
+3048766,dYOdxg2K,1,0,Cobolli Flavio,Machac Tomas,Machac T.,Cobolli F.
+3048776,tQtAEkAD,1,0,Berrettini Matteo,Popyrin Alexei,Popyrin A.,Berrettini M.
+3048938,xfcwUz97,1,0,Humbert Ugo,Korda Sebastian,Korda S.,Humbert U.
+3050422,MFxKKrMt,0,0,Ruud Casper,Halys Quentin,Ruud C.,Halys Q.
+3050414,EZ8SkOM6,1,0,Moutet Corentin,Dzumhur Damir,Dzumhur D.,Moutet C.
+3048780,Yaw2GBu1,0,0,Medvedev Daniil,Borges Nuno,Medvedev D.,Borges N.
+3048956,U7IfJJfk,0,0,Auger Aliassime Felix,Diallo Gabriel,Auger-Aliassime F.,Diallo G.
+3052584,ny7b7EJD,0,0,Griekspoor Tallon,Nakashima Brandon,Griekspoor T.,Nakashima B.
+3048936,QDbEVmpC,0,0,Fritz Taylor,Vacherot Valentin,Fritz T.,Vacherot V.
+3048764,f9IS1CQ7,0,0,Sinner Jannik,Altmaier Daniel,Sinner J.,Altmaier D.
+3053194,neHMJsc3,0,0,De Minaur Alex,Misolic Filip,De Minaur A.,Misolic F.
+3052140,zcJ7rZN8,1,0,Davidovich Fokina Alejandro,Brooksby Jenson,Brooksby J.,Davidovich Fokina A.
+3053246,dIAu10Mt,1,0,Fonseca Joao,Mensik Jakub,Mensik J.,Fonseca J.
+3051268,E1LqN7Hb,0,0,Bencic Belinda,Gracheva Varvara,Bencic B.,Gracheva V.
+3052868,SOX1RO2N,1,0,Rybakina Elena,Fernandez Leylah,Fernandez L.,Rybakina E.
+3052864,0fmFYuAj,0,0,Alexandrova Ekaterina,Cristian Jaqueline,Alexandrova E.,Cristian J.
+3052922,MaY9fNW9,1,0,Li Ann,Osorio Camila,Osorio C.,Li A.
+3052918,rBQYFUbm,0,0,Sun Lulu,Wang Yafan,Sun L.,Wang Y.
+3051816,63Qx9bc2,1,0,Cocciaretto Elisabetta,Wang Xiyu,Wang Xiy.,Cocciaretto E.
+3053212,CdsDbhrh,0,0,McNally Caty,Tomljanovic Ajla,McNally C.,Tomljanovic A.
+3052962,ttBsf5BG,1,0,Kenin Sofia,Sonobe Wakana,Sonobe W.,Kenin S.
+3052920,QgrPQoD5,0,0,Seidel Ella,Putintseva Yulia,Seidel E.,Putintseva Y.
+3053086,4vM37D7t,0,0,Liu Claire,Bondar Anna,Liu C.,Bondar A.
+3053958,QPpYx4P0,0,0,Berrettini Matteo,Norrie Cameron,Berrettini M.,Norrie C.
+3052968,WWxLAXpd,0,0,Zhang Shuai,Erjavec Veronika,Zhang S.,Erjavec V.
+3052966,W2yJOpil,1,0,Volynets Katie,Rakotomanga Rajaonah Tiantsoa Sarah,Rakotomanga Rajaonah T.,Volynets K.
+3054060,vXfn4pIM,0,0,Auger Aliassime Felix,Cilic Marin,Auger-Aliassime F.,Cilic M.
+3053410,QDI8wh5D,1,0,Shapovalov Denis,Royer Valentin,Royer V.,Shapovalov D.
+3054058,jVKLEzWs,1,0,Moutet Corentin,Medvedev Daniil,Medvedev D.,Moutet C.
+3053342,UHmMGkFc,0,0,Munar Jaume,Shelton Ben,Munar J.,Shelton B.
+3053302,byGrKfo9,1,0,Bublik Alexander,Cerundolo Francisco,Cerundolo F.,Bublik A.
+3053884,lhNekysR,0,0,Opelka Reilly,Van De Zandschulp Botic,Opelka R.,Van De Zandschulp B.
+3053964,QLfML5k2,0,0,Ruud Casper,Wawrinka Stan,Ruud C.,Wawrinka S.
+3053562,WOGpJq3F,1,0,Zverev Alexander,Arnaldi Matteo,Arnaldi M.,Zverev A.
+3054182,boRwpjJM,1,0,Humbert Ugo,Fritz Taylor,Fritz T.,Humbert U.
+3054148,YqeHyYCr,0,0,Sinner Jannik,Cobolli Flavio,Sinner J.,Cobolli F.
+3053406,nNo8FoIU,1,0,Musetti Lorenzo,Etcheverry Tomas Martin,Etcheverry T. M.,Musetti L.
+3053764,hQc1P7Cr,1,0,Noskova Linda,Kalinskaya Anna,Kalinskaya A.,Noskova L.
+3054434,6VKDHs85,1,0,Rybakina Elena,Mboko Victoria,Mboko V.,Rybakina E.
+3054542,KCsCi4Zo,1,0,Kenin Sofia,Alexandrova Ekaterina,Alexandrova E.,Kenin S.
+3054484,4pez63L6,0,0,Sun Lulu,McNally Caty,Sun L.,McNally C.
+3054524,AT48bn6C,0,0,Liu Claire,Seidel Ella,Liu C.,Seidel E.
+3054336,fw45kA6M,0,0,Bencic Belinda,Muchova Karolina,Bencic B.,Muchova K.
+3054478,fBZ5wNun,1,0,Li Ann,Cocciaretto Elisabetta,Cocciaretto E.,Li A.
+3054574,KUrdonPP,1,0,Zhang Shuai,Volynets Katie,Volynets K.,Zhang S.
+3054602,hKnQJuVi,0,0,De Minaur Alex,Berrettini Matteo,De Minaur A.,Berrettini M.
+3054690,6FlqWwee,1,0,Munar Jaume,Auger Aliassime Felix,Auger-Aliassime F.,Munar J.
+3054764,8Ukc86S7,0,0,Fonseca Joao,Shapovalov Denis,Fonseca J.,Shapovalov D.
+3054752,KAlJ8JGD,1,0,Zverev Alexander,Griekspoor Tallon,Griekspoor T.,Zverev A.
+3054888,xrBC8Ak3,0,0,Sinner Jannik,Bublik Alexander,Sinner J.,Bublik A.
+3054896,4fpCRnuq,0,0,Humbert Ugo,Opelka Reilly,Humbert U.,Opelka R.
+3054754,QBeAAun1,1,0,Davidovich Fokina Alejandro,Ruud Casper,Ruud C.,Davidovich Fokina A.
+3054912,dnjfKM65,1,0,Musetti Lorenzo,Moutet Corentin,Moutet C.,Musetti L.
+3055054,4CgEr9uA,0,0,Sakatsume Himeno,Kulikova Anastasia,Sakatsume H.,Kulikova A.
+3055046,27y1Z42d,0,0,Inglis Maddison,Melnikova Marina,Inglis M.,Melnikova M.
+3055056,IFJmc8f3,1,0,Kuramochi Miho,Yang Anna,Yang A.,Kuramochi M.
+3054976,zBKBBMbE,0,0,Noskova Linda,Rybakina Elena,Noskova L.,Rybakina E.
+3055072,YLUm4roB,1,0,Falei Aliona,Wang Yuhan,Wang Y.,Falei A.
+3055070,0dlVGLUG,0,0,Gao Xinyu,Yang Yidi,Gao X.,Yang Y.
+3055074,6ZSe2MFN,0,0,Guo Hanyu,Ovcharenko Ekaterina,Guo H.,Ovcharenko E.
+3055048,GjDJMRIj,1,0,Lu Jia-Jing,Ng Man Ying Maggie,Ng M.,Lu J.
+3055064,lOsvsd45,0,0,Sidorova Kristiana,Diyas Zarina,Sidorova K.,Diyas Z.
+3055066,S8gVrIZh,0,0,You Xiaodi,Zhang Ying,You X.,Zhang Y.
+3055104,S2dhwrvB,0,0,Bencic Belinda,Kenin Sofia,Bencic B.,Kenin S.
+3055076,hQ1EK3Vi,1,0,Shi Han,Ren Yufei,Ren Y.,Shi H.
+3055084,QJ9Sd0wo,1,0,Paquet Chloe,Astakhova Darya,Astakhova D.,Paquet C.
+3055068,jTHeenPF,0,0,Kobori Momoko,Yamazaki Ikumi,Kobori M.,Yamazaki I.
+3055052,A9dMtmAM,0,0,Morvayova Viktoria,Appleton Emily,Morvayova V.,Appleton E.
+3055062,fsYhyRXq,0,0,Kaji Haruka,Liu Kallista,Kaji H.,Liu K.
+3055078,vNyu64Gb,0,0,Pridankina Elena,Li Zongyu,Pridankina E.,Li Z.
+3055082,dOsvFaaT,0,0,Lee Carol Young Suh,Wang Jiaqi,Lee C. Y.,Wang J.
+3055058,KrjNpv5t,0,0,Ma Yexin,Li Yuyao,Ma Y.,Li Y.
+3055080,EujNIs04,0,0,Saigo Rina,Yao Xinxin,Saigo R.,Yao X.
+3055050,MkeouzZH,0,0,Okamura Kyoka,Guo Meiqi,Okamura K.,Guo M.
+3055422,hEgXEYGc,1,0,Zhu Amy,Kolb Nadiia,Kolb N.,Zhu A.
+3055294,drrOKxem,1,0,Van De Zandschulp Botic,Brooksby Jenson,Brooksby J.,Van De Zandschulp B.
+3055296,v7Bc4HA6,1,0,Quinn Ethan,Blanchet Ugo,Blanchet U.,Quinn E.
+3055300,IiNl6wtf,1,0,Royer Valentin,Herbert Pierre-Hugues,Herbert P.H.,Royer V.
+3055024,25dhLL3C,0,0,Sun Lulu,Liu Claire,Sun L.,Liu C.
+3055316,8K6URB8U,1,0,Kovacevic Aleksandar,Jacquet Kyrian,Jacquet K.,Kovacevic A.
+3055314,MkTmFYOO,0,0,Dzumhur Damir,Halys Quentin,Dzumhur D.,Halys Q.
+3055132,j7Wa7WoL,1,0,Yamaguchi Mei,Raina Ankita,Raina A.,Yamaguchi M.
+3055136,0I371tb2,1,0,Nugroho Priska Madelyn,Yashina Ekaterina,Yashina E.,Nugroho P. M.
+3055134,fZRV1A9r,0,0,Hartono Arianne,Lansere Sofya,Hartono A.,Lansere S.
+3055298,hAyXIGPa,0,0,Korda Sebastian,Kopriva Vit,Korda S.,Kopriva V.
+3055160,2ZN8xLY2,1,0,Li Ann,Zhang Shuai,Zhang S.,Li A.
+3055318,xGIdZyAt,0,0,Comesana Francisco,Van Assche Luca,Comesana F.,van Assche L.
+3055130,AXdz9O5S,0,0,Rodionova Arina,Ramesh Diya Ramesh,Rodionova Ar.,Ramesh D.
+3056086,trbc2KrC,1,0,Adkar Vaishnavi,Anshba Amina,Anshba A.,Adkar V.
+3055308,nXE52euJ,0,0,De Jong Jesper,Majchrzak Kamil,De Jong J.,Majchrzak K.
+3055312,6eADVg95,0,0,Vukic Aleksandar,Walton Adam,Vukic A.,Walton A.
+3055128,SnQw0lve,0,0,Lew Yan Foon Astrid,Jakupovic Dalila,Lew Yan Foon A.,Jakupovic D.
+3055182,KEl2KP6s,0,0,Sinner Jannik,De Minaur Alex,Sinner J.,De Minaur A.
+3055172,2ol91drC,0,0,Fonseca Joao,Munar Jaume,Fonseca J.,Munar J.
+3056088,hMRFK1bt,1,0,Naklo Thasaporn,Kuwata Hiroko,Kuwata H.,Naklo T.
+3055320,CYWvnFgn,0,0,Goffin David,Medjedovic Hamad,Goffin D.,Medjedovic H.
+3055124,OEJnbS87,1,0,Werner Caroline,Bhatia Riya,Bhatia R.,Werner C.
+3055304,YsC5XFvg,0,0,Fearnley Jacob,Arnaldi Matteo,Fearnley J.,Arnaldi M.
+3055384,fLGrYXCD,1,0,Zverev Alexander,Musetti Lorenzo,Musetti L.,Zverev A.
+3055252,86FsVkvq,1,0,Davidovich Fokina Alejandro,Humbert Ugo,Humbert U.,Davidovich Fokina A.
+3055306,0zuuHffC,0,0,Etcheverry Tomas Martin,Martinez Pedro,Etcheverry T. M.,Martinez P.
+3056094,CMWvu04U,1,0,Hanfmann Yannick,Mannarino Adrian,Mannarino A.,Hanfmann Y.
+3055310,2N3MTXwI,0,0,Opelka Reilly,Bellucci Mattia,Opelka R.,Bellucci M.
+3055380,EDBa10U7,0,0,Sakatsume Himeno,Kuramochi Miho,Sakatsume H.,Kuramochi M.
+3055466,xhjM6GNp,0,0,Inglis Maddison,Lu Jia-Jing,Inglis M.,Lu J.
+3055518,pG4MVNdD,0,0,Bencic Belinda,Noskova Linda,Bencic B.,Noskova L.
+3055458,OpWGScp4,1,0,Falei Aliona,Gao Xinyu,Gao X.,Falei A.
+3055470,hMRmnqsf,1,0,Kobori Momoko,You Xiaodi,You X.,Kobori M.
+3055460,pfBsEbVA,0,0,Guo Hanyu,Shi Han,Guo H.,Shi H.
+3055468,hz7M0rdm,1,0,Sidorova Kristiana,Kaji Haruka,Kaji H.,Sidorova K.
+3055462,Qm5UbMQa,1,0,Paquet Chloe,Lee Carol Young Suh,Lee C. Y.,Paquet C.
+3055532,bFf8P1hU,1,0,Saigo Rina,Pridankina Elena,Pridankina E.,Saigo R.
+3055530,KKgzYSuQ,0,0,Ma Yexin,Zhu Amy,Ma Y.,Zhu A.
+3055528,ATvz9L6c,1,0,Morvayova Viktoria,Okamura Kyoka,Okamura K.,Morvayova V.
+3055696,A5lR6KH7,1,0,Li Ann,Sun Lulu,Sun L.,Li A.
+3055730,E9yvFcSH,0,0,Korda Sebastian,Royer Valentin,Korda S.,Royer V.
+3055542,dxXqO6Ui,1,0,Quinn Ethan,Van De Zandschulp Botic,Van De Zandschulp B.,Quinn E.
+3055736,GChhGt8m,1,0,Yamaguchi Mei,Rodionova Arina,Rodionova Ar.,Yamaguchi M.
+3055702,jZYm4Ld2,0,0,Hartono Arianne,Nugroho Priska Madelyn,Hartono A.,Nugroho P. M.
+3055732,0nVNIuTh,0,0,Dzumhur Damir,Kovacevic Aleksandar,Dzumhur D.,Kovacevic A.
+3056090,0bm7nQ5t,1,0,Werner Caroline,Naklo Thasaporn,Naklo T.,Werner C.
+3055756,MXaccsKb,0,0,Comesana Francisco,Goffin David,Comesana F.,Goffin D.
+3056092,EoL9CJO9,1,0,Lew Yan Foon Astrid,Adkar Vaishnavi,Adkar V.,Lew Yan Foon A.
+3055776,rwkCRqV6,0,0,Sinner Jannik,Zverev Alexander,Sinner J.,Zverev A.
+3056096,vTMIviQh,1,0,Fearnley Jacob,Hanfmann Yannick,Hanfmann Y.,Fearnley J.
+3056076,WMaiOVuC,1,0,Fonseca Joao,Davidovich Fokina Alejandro,Davidovich Fokina A.,Fonseca J.
+3056078,8MTYz9PH,0,0,Etcheverry Tomas Martin,De Jong Jesper,Etcheverry T. M.,De Jong J.
+3056080,OCbuY0AT,1,0,Vukic Aleksandar,Opelka Reilly,Opelka R.,Vukic A.
+3056864,0z7PcQrA,0,0,Guo Hanyu,Korneeva Alina,Guo H.,Korneeva A.
+3055502,hd01I7Nk,1,0,Bondar Anna,Wei Sijia,Wei S.,Bondar A.
+3056866,SM8HanEc,0,0,Salkova Dominika,Falei Aliona,Salkova D.,Falei A.
+3055510,2P6GRWH0,0,0,Korpatsch Tamara,Kudermetova Polina,Korpatsch T.,Kudermetova P.
+3055508,W2mTW6xq,0,0,Seidel Ella,Rakotomanga Rajaonah Tiantsoa Sarah,Seidel E.,Rakotomanga Rajaonah T.
+3055512,tItdvkp9,0,0,Putintseva Yulia,Jimenez Kasintseva Victoria,Putintseva Y.,Jimenez Kasintseva V.
+3056946,UXFo3LKk,0,0,Bucsa Cristina,Ma Yexin,Bucsa C.,Ma Y.
+3056944,AmZE8scS,1,0,Wang Yafan,Inglis Maddison,Inglis M.,Wang Y.
+3055496,0rupTOy8,1,0,Zakharova Anastasia,Shibahara Ena,Shibahara E.,Zakharova A.
+3056954,OjalNtCL,1,0,Lys Eva,Sidorova Kristiana,Sidorova K.,Lys E.
+3056952,rytLHKZr,1,0,Tomljanovic Ajla,Kobori Momoko,Kobori M.,Tomljanovic A.
+3055226,44gnRktm,0,0,Cobolli Flavio,Machac Tomas,Cobolli F.,Machac T.
+3055208,WhQ6151e,0,0,Altmaier Daniel,Giron Marcos,Altmaier D.,Giron M.
+3055224,rRjFSs0f,1,0,Cazaux Arthur,Darderi Luciano,Darderi L.,Cazaux A.
+3055514,21OTzyeE,0,0,Zheng Wushuang,Starodubtseva Yulia,Zheng W.,Starodubtseva Y.
+3056950,GQetP2s9,1,0,Morvayova Viktoria,Wong Hong Yi Cody,Wong Hong Yi C.,Morvayova V.
+3055202,McNXF4Gl,0,0,Norrie Cameron,Baez Sebastian,Norrie C.,Baez S.
+3055228,4tuOQLU6,0,0,Tien Learner,Borges Nuno,Tien L.,Borges N.
+3055480,vZFsv17N,1,0,Joint Maya,Sevastova Anastasija,Sevastova A.,Joint M.
+3055450,SA6zXRgt,1,0,Rinderknech Arthur,Marozsan Fabian,Marozsan F.,Rinderknech A.
+3057274,4EpQjePk,0,0,Vukic Aleksandar,Atmane Terence,Vukic A.,Atmane T.
+3057288,l2KTAGGL,1,0,Kecmanovic Miomir,Kovacevic Aleksandar,Kovacevic A.,Kecmanovic M.
+3057286,ERCF1Cw8,0,0,Cerundolo Francisco,Dzumhur Damir,Cerundolo F.,Dzumhur D.
+3057284,SnWKCxn9,1,0,Rublev Andrey,Fearnley Jacob,Fearnley J.,Rublev A.
+3055232,z1m7U3Vs,1,0,Bergs Zizou,Michelsen Alex,Michelsen A.,Bergs Z.
+3055210,0WnePTAa,1,0,Bublik Alexander,Popyrin Alexei,Popyrin A.,Bublik A.
+3057280,tEE73Y8e,0,0,Sonego Lorenzo,Korda Sebastian,Sonego L.,Korda S.
+3055206,xQo1LQhR,0,0,Muller Alexandre,Nakashima Brandon,Muller A.,Nakashima B.
+3055218,8Y7GWBIP,1,0,Dimitrov Grigor,Mpetshi Perricard Giovanni,Mpetshi Perricard G.,Dimitrov G.
+3057278,Eq6obwXF,0,0,Khachanov Karen,Quinn Ethan,Khachanov K.,Quinn E.
+3056868,Spi4jryp,0,0,Blinkova Anna,Paquet Chloe,Blinkova A.,Paquet C.
+3055498,zFMyZEPQ,0,0,Parks Alycia,Zhu Lin,Parks A.,Zhu L.
+3056872,l0uDlM5d,1,0,Golubic Viktorija,Saigo Rina,Saigo R.,Golubic V.
+3055504,lOgAGoh2,1,0,Cocciaretto Elisabetta,Osorio Camila,Osorio C.,Cocciaretto E.
+3056948,zVIg1ak2,1,0,Sakatsume Himeno,Kenin Sofia,Kenin S.,Sakatsume H.
+3055490,zBQidrNi,0,0,Cirstea Sorana-Mihaela,Galfi Dalma,Cirstea S.,Galfi D.
+3055488,AgOQsq8b,1,0,Mboko Victoria,Gibson Talia,Gibson T.,Mboko V.
+3056870,d20Ye4DM,1,0,Pridankina Elena,Yuan Yue (1998),Yuan Y.,Pridankina E.
+3055506,0KdcxTEL,0,0,Tagger Lilli,Zhu Chenting,Tagger L.,Zhu C.
+3055500,fa38Thml,0,0,Juvan Kaja,Liu Claire,Juvan K.,Liu C.
+3055478,4jI8h0MG,0,0,Chong Eudice,Lamens Suzan,Chong E.,Lamens S.
+3055476,6LHZuNxB,1,0,Arango Emiliana,Uchijima Moyuka,Uchijima M.,Arango E.
+3055492,bkBHjviT,1,0,Fernandez Leylah,Wang Xiyu,Wang Xiy.,Fernandez L.
+3055494,hIyxVp7e,1,0,Bai Zhuoxuan,Li Ann,Li A.,Bai Z.
+3055482,fLdmoIEj,0,0,Kalinskaya Anna,Rakhimova Kamilla,Kalinskaya A.,Rakhimova K.
+3055204,UargNnOE,0,0,Vacherot Valentin,Lehecka Jiri,Vacherot V.,Lehecka J.
+3055216,46OEaqW7,1,0,Diallo Gabriel,Griekspoor Tallon,Griekspoor T.,Diallo G.
+3057272,0tvZlZg2,0,0,Auger Aliassime Felix,Comesana Francisco,Auger-Aliassime F.,Comesana F.
+3057282,pnLb5fvq,1,0,Ugo Carabelli Camilo,Etcheverry Tomas Martin,Etcheverry T. M.,Ugo Carabelli C.
+3055474,2TKIq5wn,0,0,Bencic Belinda,Sasnovich Aliaksandra,Bencic B.,Sasnovich A.
+3057276,8rafdH1S,0,0,Moutet Corentin,Opelka Reilly,Moutet C.,Opelka R.
+3055484,dQE0fMi4,1,0,Zhang Shuai,Erjavec Veronika,Erjavec V.,Zhang S.
+3055486,84Y5YvVp,0,0,Eala Alexandra,Boulter Katie,Eala A.,Boulter K.
+3055214,UNQuEro1,1,0,Fonseca Joao,Shapovalov Denis,Shapovalov D.,Fonseca J.
+3055220,hv52N7uC,1,0,Medvedev Daniil,Munar Jaume,Munar J.,Medvedev D.
+3058816,YN5OHCrJ,0,0,Davidovich Fokina Alejandro,Royer Valentin,Davidovich Fokina A.,Royer V.
+3058610,fu983lg5,0,0,Shelton Ben,Cobolli Flavio,Shelton B.,Cobolli F.
+3058746,QTruOPTI,1,0,Norrie Cameron,Alcaraz Carlos,Alcaraz C.,Norrie C.
+3059240,vTrGRst9,1,0,Rublev Andrey,Tien Learner,Tien L.,Rublev A.
+3059236,MwyT24kl,0,0,Fritz Taylor,Vukic Aleksandar,Fritz T.,Vukic A.
+3060082,plUPv0Ck,1,0,Tagger Lilli,Cocciaretto Elisabetta,Cocciaretto E.,Tagger L.
+3058464,dxReUD3b,1,0,Korpatsch Tamara,Seidel Ella,Seidel E.,Korpatsch T.
+3055718,xl07irDd,0,0,Birrell Kimberly,Bartunkova Nikola,Birrell K.,Bartunkova N.
+3057230,Q9x1S5Os,1,0,Fruhvirtova Linda,Lew Yan Foon Astrid,Lew Yan Foon A.,Fruhvirtova L.
+3057238,KCHuPWHk,1,0,Garland Joanna,Hartono Arianne,Hartono A.,Garland J.
+3060830,x8UD1w4C,0,0,Rodionova Arina,Stojanovic Nina,Rodionova Ar.,Stojanovic N.
+3059188,8dEGD0n9,1,0,Joint Maya,Morvayova Viktoria,Morvayova V.,Joint M.
+3060114,2FZlcx3c,0,0,Bucsa Cristina,Arango Emiliana,Bucsa C.,Arango E.
+3060092,zB4hKmmd,1,0,Golubic Viktorija,Pridankina Elena,Pridankina E.,Golubic V.
+3055720,8CY0pR5T,1,0,Bhamidipaty Shrivalli Rashmikaa,Rajeshwaran Revathi Maaya,Rajeshwaran Revathi M.,Bhamidipaty S. R.
+3055724,UsmgFo53,1,0,Hunter Storm,Hontama Mai,Hontama M.,Hunter S.
+3060084,84Ml4Gu1,0,0,Cirstea Sorana-Mihaela,Tomljanovic Ajla,Cirstea S.,Tomljanovic A.
+3057228,YZu9Qqgf,0,0,Tjen Janice,Werner Caroline,Tjen J.,Werner C.
+3057240,OtW9UhfS,0,0,Yamaguchi Mei,Jones Francesca,Yamaguchi M.,Jones F.
+3057236,6LPSpEv9,1,0,Vekic Donna,Adkar Vaishnavi,Adkar V.,Vekic D.
+3055706,4rKWv5Tj,0,0,Tararudee Lanlana,Timofeeva Maria,Tararudee L.,Timofeeva M.
+3055710,rk7bg4rp,0,0,Kawa Katarzyna,Bronzetti Lucia,Kawa K.,Bronzetti L.
+3058654,6ZbfgJml,0,0,Altmaier Daniel,Ruud Casper,Altmaier D.,Ruud C.
+3060118,jHsf2Opf,1,0,Vacherot Valentin,Rinderknech Arthur,Rinderknech A.,Vacherot V.
+3058744,OdExO4CL,0,0,Putintseva Yulia,Zheng Wushuang,Putintseva Y.,Zheng W.
+3055708,Q9t2DPZF,0,0,Iatcenko Polina,Charaeva Alina,Iatcenko P.,Charaeva A.
+3060110,fFFXXLZo,1,0,Fernandez Leylah,Lys Eva,Lys E.,Fernandez L.
+3057234,vFXtNAn2,0,0,Yamalapalli Sahaja,Nugroho Priska Madelyn,Yamalapalli S.,Nugroho P. M.
+3057232,SEx1WEPF,1,0,Parry Diane,Naklo Thasaporn,Naklo T.,Parry D.
+3059238,dxXrEUAG,0,0,Cerundolo Francisco,Kecmanovic Miomir,Cerundolo F.,Kecmanovic M.
+3060142,zutbkCtg,0,0,Auger Aliassime Felix,Muller Alexandre,Auger-Aliassime F.,Muller A.
+3055716,C6GSbQKM,1,0,Pohankova Mia,Hibino Nao,Hibino N.,Pohankova M.
+3055704,CpuhnmyH,0,0,Sonmez Zeynep,Prozorova Tatiana,Sonmez Z.,Prozorova T.
+3060376,CpJKrBI7,1,0,Medvedev Daniil,Dimitrov Grigor,Dimitrov G.,Medvedev D.
+3060140,fRuYdcqe,1,0,Zverev Alexander,Ugo Carabelli Camilo,Ugo Carabelli C.,Zverev A.
+3060460,n79QCv9K,0,0,Davidovich Fokina Alejandro,Cazaux Arthur,Davidovich Fokina A.,Cazaux A.
+3059550,d4ZOn1V0,1,0,Sinner Jannik,Bergs Zizou,Bergs Z.,Sinner J.
+3059584,IVuHEPx1,1,0,Sonego Lorenzo,Musetti Lorenzo,Musetti L.,Sonego L.
+3060176,t8iprP96,1,0,Bublik Alexander,Moutet Corentin,Moutet C.,Bublik A.
+3060120,htvtVYye,1,0,De Minaur Alex,Diallo Gabriel,Diallo G.,De Minaur A.
+3060374,SvMYiFeL,0,0,Khachanov Karen,Fonseca Joao,Khachanov K.,Fonseca J.
+3060144,W6Z6mjB5,0,0,Kalinskaya Anna,Zhang Shuai,Kalinskaya A.,Zhang S.
+3060112,dESceGX9,0,0,Parks Alycia,Juvan Kaja,Parks A.,Juvan K.
+3058462,dbKznwV0,0,0,Salkova Dominika,Zakharova Anastasia,Salkova D.,Zakharova A.
+3060128,dQhbKisJ,0,0,Bencic Belinda,Wang Yafan,Bencic B.,Wang Y.
+3060058,Gzy3Xrhe,0,0,Blinkova Anna,Bondar Anna,Blinkova A.,Bondar A.
+3060998,AegqYQO0,0,0,Rodionova Arina,Hunter Storm,Rodionova Ar.,Hunter S.
+3060982,lpJ2oMtR,0,0,Tjen Janice,Fruhvirtova Linda,Tjen J.,Fruhvirtova L.
+3061144,nsOgoFK0,1,0,Vacherot Valentin,Norrie Cameron,Norrie C.,Vacherot V.
+3060166,Kh3ypouf,1,0,Mboko Victoria,Eala Alexandra,Eala A.,Mboko V.
+3060108,js9tWa4b,0,0,Bai Zhuoxuan,Guo Hanyu,Bai Z.,Guo H.
+3061108,Gd8oZTFU,0,0,Iatcenko Polina,Kawa Katarzyna,Iatcenko P.,Kawa K.
+3061228,dflSfWoK,0,0,Auger Aliassime Felix,Altmaier Daniel,Auger-Aliassime F.,Altmaier D.
+3061106,Q9QBQsRr,1,0,Vekic Donna,Yamalapalli Sahaja,Yamalapalli S.,Vekic D.
+3060980,hIPgmrCE,0,0,Garland Joanna,Yamaguchi Mei,Garland J.,Yamaguchi M.
+3060098,UV0gEFLb,0,0,Sakatsume Himeno,Chong Eudice,Sakatsume H.,Chong E.
+3060644,Of1T8HHF,0,0,Shelton Ben,Rublev Andrey,Shelton B.,Rublev A.
+3060938,6Tuq4XiU,0,0,Birrell Kimberly,Bhamidipaty Shrivalli Rashmikaa,Birrell K.,Bhamidipaty S. R.
+3061460,jqGfVmuo,1,0,Bublik Alexander,Fritz Taylor,Fritz T.,Bublik A.
+3061520,0pItJg94,1,0,De Minaur Alex,Khachanov Karen,Khachanov K.,De Minaur A.
+3061226,6wVKPGB6,1,0,Tararudee Lanlana,Sonmez Zeynep,Sonmez Z.,Tararudee L.
+3061142,MJSVJZQP,0,0,Pohankova Mia,Parry Diane,Pohankova M.,Parry D.
+3061462,zmSwa4sh,1,0,Medvedev Daniil,Sonego Lorenzo,Sonego L.,Medvedev D.
+3061392,nZi2hQCF,1,0,Sinner Jannik,Cerundolo Francisco,Cerundolo F.,Sinner J.
+3061342,CpDF7s0T,1,0,Zverev Alexander,Davidovich Fokina Alejandro,Davidovich Fokina A.,Zverev A.
+3060900,Cbb8LhCr,0,0,Tagger Lilli,Korpatsch Tamara,Tagger L.,Korpatsch T.
+3061014,AughjfLP,1,0,Golubic Viktorija,Putintseva Yulia,Putintseva Y.,Golubic V.
+3061728,IZsPfTJG,1,0,Bucsa Cristina,Bencic Belinda,Bencic B.,Bucsa C.
+3061870,pvcb4mYp,1,0,Salkova Dominika,Bai Zhuoxuan,Bai Z.,Salkova D.
+3061926,v3q3sXOP,1,0,Joint Maya,Sakatsume Himeno,Sakatsume H.,Joint M.
+3061776,h0b55giI,1,0,Blinkova Anna,Parks Alycia,Parks A.,Blinkova A.
+3062016,b1mbQ2P7,1,0,Garland Joanna,Rodionova Arina,Rodionova Ar.,Garland J.
+3061874,pdjU0ERh,1,0,Mboko Victoria,Kalinskaya Anna,Kalinskaya A.,Mboko V.
+3061036,l49UKZ0c,1,0,Fernandez Leylah,Cirstea Sorana-Mihaela,Cirstea S.,Fernandez L.
+3062076,xMgDjEe3,0,0,Tjen Janice,Pohankova Mia,Tjen J.,Pohankova M.
+3061924,hzXzbzmo,1,0,Auger Aliassime Felix,Vacherot Valentin,Vacherot V.,Auger-Aliassime F.
+3061998,zP1fqNUg,0,0,Birrell Kimberly,Vekic Donna,Birrell K.,Vekic D.
+3062018,x8zQv2v1,0,0,Bublik Alexander,De Minaur Alex,Bublik A.,De Minaur A.
+3062078,dnh1ulm2,0,0,Tararudee Lanlana,Iatcenko Polina,Tararudee L.,Iatcenko P.
+3062104,tYEtW1W9,1,0,Sinner Jannik,Shelton Ben,Shelton B.,Sinner J.
+3062128,2eVMtS3B,1,0,Zverev Alexander,Medvedev Daniil,Medvedev D.,Zverev A.
