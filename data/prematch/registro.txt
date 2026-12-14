@@ -1,11 +1,1 @@
-[2026-12-14 16:24:57] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
-[2026-12-14 17:00:01] Fotografie: diretta 0, TE 1, righe con cambi 0
-[2026-12-14 17:25:27] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
-[2026-12-14 18:00:33] Fotografie: diretta 0, TE 1, righe con cambi 0
-[2026-12-14 18:25:57] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
-[2026-12-14 19:01:01] Fotografie: diretta 0, TE 1, righe con cambi 0
-[2026-12-14 19:26:26] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
-[2026-12-14 20:01:30] Fotografie: diretta 0, TE 1, righe con cambi 0
-[2026-12-14 20:26:58] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
-[2026-12-14 21:02:02] Fotografie: diretta 0, TE 1, righe con cambi 0
-[2026-12-14 21:27:27] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
+[2026-12-14 21:58:04] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
