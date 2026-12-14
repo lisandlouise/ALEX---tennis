@@ -9,6 +9,8 @@ on:
       riavvii:
         description: "Riavvii automatici rimasti (0 = nessuno)"
         default: "40"
+  schedule:
+    - cron: "23 */3 * * *"   # rete di sicurezza: se la catena si interrompe, riparte da qui (se tutto e' finito, esce subito)
 
 permissions:
   contents: write
@@ -39,7 +41,7 @@ jobs:
       - name: Raccolta
         id: run
         env:
-          MESI: ${{ github.event.inputs.mesi }}
+          MESI: ${{ github.event.inputs.mesi || '2026-11:2022-01' }}
           MAX_MINUTI: "300"
         run: python mese.py
 
@@ -62,7 +64,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nessuna modifica"
           else
-            git commit -q -m "Storico tennis: ${{ github.event.inputs.mesi }}"
+            git commit -q -m "Storico tennis"
             for i in 1 2 3; do
               git pull -q --rebase origin main && git push -q origin HEAD:main && break
               sleep 5
@@ -73,11 +75,15 @@ jobs:
         if: success() && steps.run.outputs.restano != '0'
         env:
           GH_TOKEN: ${{ github.token }}
-          LEFT: ${{ github.event.inputs.riavvii }}
-          MESI: ${{ github.event.inputs.mesi }}
+          LEFT: ${{ github.event.inputs.riavvii || '40' }}
+          MESI: ${{ github.event.inputs.mesi || '2026-11:2022-01' }}
         run: |
           if [[ "$LEFT" =~ ^[0-9]+$ ]] && [ "$LEFT" -gt 0 ]; then
-            gh workflow run storico.yml -f mesi="$MESI" -f riavvii="$((LEFT - 1))"
+            for i in 1 2 3 4 5; do
+              gh workflow run storico.yml -f mesi="$MESI" -f riavvii="$((LEFT - 1))" && exit 0
+              echo "Riavvio non riuscito, riprovo tra 30 secondi"; sleep 30
+            done
+            echo "Riavvio non riuscito: ci pensa il controllo programmato"
           else
             echo "Nessun riavvio"
           fi
