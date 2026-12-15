@@ -1,6 +1,6 @@
 # Storico tennis – riepilogo per mese
 
-Aggiornato: 2026-12-15 03:00 UTC
+Aggiornato: 2026-12-15 08:01 UTC
 
 | Mese | TennisExplorer | diretta | collegate | stato |
 |---|---|---|---|---|
@@ -24,11 +24,11 @@ Aggiornato: 2026-12-15 03:00 UTC
 | 2025-06 | 1135 | 639 | 637 | ok |
 | 2025-05 | 1153 | 660 | 658 | ok |
 | 2025-04 | 667 | 649 | 647 | ok |
-| 2025-03 | 0 | 603 | 0 | da rifare (TE) |
-| 2025-02 | 0 | 751 | 0 | da rifare (TE) |
-| 2025-01 | 0 | 619 | 0 | da rifare (TE) |
-| 2024-12 | 0 | 135 | 0 | da rifare (TE) |
-| 2024-11 | 0 | 140 | 0 | da rifare (TE) |
+| 2025-03 | 630 | 603 | 598 | ok |
+| 2025-02 | 1487 | 751 | 750 | ok |
+| 2025-01 | 1128 | 619 | 619 | ok |
+| 2024-12 | 140 | 135 | 135 | ok |
+| 2024-11 | 373 | 140 | 140 | ok |
 | 2024-10 | 0 | 775 | 0 | da rifare (TE) |
 | 2024-09 | 0 | 493 | 0 | da rifare (TE) |
 | 2024-08 | 0 | 720 | 0 | da rifare (TE) |
