@@ -332,9 +332,445 @@ te_id,diretta_id,invertiti,diff_inizio_min,te_g1,te_g2,di_g1,di_g2
 2743651,MHiuIt5d,1,0,Bergs Zizou,Diaz Acosta Facundo,Diaz Acosta F.,Bergs Z.
 2743649,tp1pT6Dc,0,0,Rinderknech Arthur,Blockx Alexander,Rinderknech A.,Blockx A.
 2743655,Ic4vQ6R0,1,0,Muller Alexandre,Borg Leo,Borg L.,Muller A.
+2745515,j749qGCi,0,0,Lamens Suzan,Bronzetti Lucia,Lamens S.,Bronzetti L.
+2746945,lvIODrgC,0,0,Lys Eva,Kessler McCartney,Lys E.,Kessler M.
+2747145,zyzjU3wg,1,0,Tauson Clara,Dart Harriet,Dart H.,Tauson C.
+2745545,txDEl2fl,0,0,Ito Aoi,Cocciaretto Elisabetta,Ito A.,Cocciaretto E.
 2743069,pABLfRc2,1,0,Vukic Aleksandar,Duckworth James,Duckworth J.,Vukic A.
 2746661,pMq3HPbe,1,0,Cerundolo Francisco,Engel Justin,Engel J.,Cerundolo F.
+2744531,4x3SOv95,0,0,Muchova Karolina,Gadecki Olivia,Muchova K.,Gadecki O.
+2747285,MmOqML3M,0,0,Putintseva Yulia,Seidel Ella,Putintseva Y.,Seidel E.
 2747185,vZoG90Xr,1,0,Diallo Gabriel,Coric Borna,Coric B.,Diallo G.
 2743075,hGKpee9r,1,0,Machac Tomas,Skatov Timofey,Skatov T.,Machac T.
+2744529,x2qoC1Pa,0,0,Yuan Yue (1998),Tomljanovic Ajla,Yuan Y.,Tomljanovic A.
+2747283,QeopkKX8,0,0,Kasatkina Darya,Siniakova Katerina,Kasatkina D.,Siniakova K.
 2746663,Qu5xWODl,1,0,Tabilo Alejandro,Marterer Maximilian,Marterer M.,Tabilo A.
+2747405,6HJAYiR1,0,0,Bautista-Agut Roberto,Etcheverry Tomas Martin,Bautista R.,Etcheverry T. M.
+2745045,xzTtcg8d,0,0,Davidovich Fokina Alejandro,Tirante Thiago Agustin,Davidovich Fokina A.,Tirante T. A.
+2745697,CAQEwGFc,1,0,Andreeva Mirra,Korpatsch Tamara,Korpatsch T.,Andreeva M.
+2743667,UHkExpB6,0,0,Halys Quentin,Nagal Sumit,Halys Q.,Nagal S.
+2743657,jB2nOpdD,0,0,Wawrinka Stan,Nakashima Brandon,Wawrinka S.,Nakashima B.
+2745867,vyVSCesh,1,0,Altmaier Daniel,Bailly Gilles Arnaud,Bailly G. A.,Altmaier D.
+2745703,bwoUAZB4,1,0,Badosa Paula,Wang Xiyu,Wang Xiy.,Badosa P.
+2747361,jo3JROdK,0,0,Griekspoor Tallon,Fearnley Jacob,Griekspoor T.,Fearnley J.
+2746787,ji854XYQ,1,0,Stricker Dominic,Berrettini Matteo,Berrettini M.,Stricker D.
 2747537,dKiLoiVN,1,0,Shevchenko Alexander,Karatsev Aslan,Karatsev A.,Shevchenko A.
+2747349,4x7CP7jg,0,0,Gaston Hugo,Navone Mariano,Gaston H.,Navone M.
+2746665,ra8uMTfn,1,0,Ruud Casper,Sonego Lorenzo,Sonego L.,Ruud C.
+2746659,WfZmQBGF,0,0,De Minaur Alex,Carballes Baena Roberto,De Minaur A.,Carballes Baena R.
+2747525,z53CmD0B,0,0,Paul Tommy,Djere Laslo,Paul T.,Djere L.
+2746933,MBEQk4yQ,0,0,Auger Aliassime Felix,Fucsovics Marton,Auger-Aliassime F.,Fucsovics M.
+2747141,IZywp7Z7,0,0,Bogdan Ana,Bouzkova Marie,Bogdan A.,Bouzkova M.
+2747143,M7rUoT4e,0,0,Parry Diane,Minnen Greetje,Parry D.,Minnen G.
+2747287,dvApo6am,1,0,Birrell Kimberly,Mertens Elise,Mertens E.,Birrell K.
+2747883,G6uoFKxA,0,0,Zhukayev Beibit,Machac Tomas,Zhukayev B.,Machac T.
+2747655,OM9uxccD,0,0,Haddad Maia Beatriz,Boulter Katie,Haddad Maia B.,Boulter K.
+2747147,vim31IcC,0,0,Saito Sara,Avanesyan Elina,Saito S.,Avanesyan E.
+2747187,beKTHwrg,0,0,Khachanov Karen,Virtanen Otto,Khachanov K.,Virtanen O.
+2747425,SpmhoVA7,1,0,Krejcikova Barbora,Ma Yexin,Ma Y.,Krejcikova B.
+2747881,S2pGKjBd,0,0,Vukic Aleksandar,Mannarino Adrian,Vukic A.,Mannarino A.
+2747893,WnPGnJuh,0,0,Kalinskaya Anna,Yuan Yue (1998),Kalinskaya A.,Yuan Y.
+2748127,KpirrGvg,0,0,Lehecka Jiri,Altmaier Daniel,Lehecka J.,Altmaier D.
+2747683,S2zBfG4t,0,0,Kecmanovic Miomir,Jarry Nicolas,Kecmanovic M.,Jarry N.
+2748021,AZiy5H2k,0,0,Muchova Karolina,Cristian Jaqueline,Muchova K.,Cristian J.
+2747679,QuLzFEAU,0,0,Giron Marcos,Rinderknech Arthur,Giron M.,Rinderknech A.
+2747345,hbwf7QzP,0,0,Tiafoe Frances,Evans Daniel,Tiafoe F.,Evans D.
+2748103,tMhtS3le,1,0,Wawrinka Stan,Davidovich Fokina Alejandro,Davidovich Fokina A.,Wawrinka S.
+2747523,WC6eie1n,1,0,Tsitsipas Stefanos,Seyboth Wild Thiago,Seyboth Wild T.,Tsitsipas S.
+2747727,GQiqrYeE,0,0,Rublev Andrey,Muller Alexandre,Rublev A.,Muller A.
+2747681,YiJg0uxe,0,0,Bergs Zizou,Baez Sebastian,Bergs Z.,Baez S.
+2748101,f5SFu804,1,0,Dimitrov Grigor,Halys Quentin,Halys Q.,Dimitrov G.
+2748463,bciKGVOG,0,0,Lamens Suzan,Bogdan Ana,Lamens S.,Bogdan A.
+2747889,tnMY7DRj,1,0,Ito Aoi,Lys Eva,Lys E.,Ito A.
+2748025,EyCBY02C,0,0,Diallo Gabriel,Tabilo Alejandro,Diallo G.,Tabilo A.
+2748023,rPTgueCb,0,0,Kasatkina Darya,Putintseva Yulia,Kasatkina D.,Putintseva Y.
+2748473,beC0d1w2,0,0,Parry Diane,Tauson Clara,Parry D.,Tauson C.
+2748351,69Vh30MG,1,0,Cerundolo Francisco,Shevchenko Alexander,Shevchenko A.,Cerundolo F.
+2748593,tp3A1ePk,0,0,Andreeva Mirra,Krejcikova Barbora,Andreeva M.,Krejcikova B.
+2748517,dbvie1j3,0,0,Birrell Kimberly,Saito Sara,Birrell K.,Saito S.
+2748811,URprjtHq,1,0,Vukic Aleksandar,Tiafoe Frances,Tiafoe F.,Vukic A.
+2748763,2a1PYPTI,0,0,Paul Tommy,Kecmanovic Miomir,Paul T.,Kecmanovic M.
+2748529,reCvncDk,1,0,Badosa Paula,Haddad Maia Beatriz,Haddad Maia B.,Badosa P.
+2748405,KSerzFLs,1,0,Bautista-Agut Roberto,Auger Aliassime Felix,Auger-Aliassime F.,Bautista R.
+2748891,xxYeRHX7,1,0,Wawrinka Stan,Rublev Andrey,Rublev A.,Wawrinka S.
+2748785,OWppxvJD,1,0,Muchova Karolina,Kalinskaya Anna,Kalinskaya A.,Muchova K.
+2748531,Q9xVPXCi,0,0,Khachanov Karen,Zhukayev Beibit,Khachanov K.,Zhukayev B.
+2748377,ppbsGeJl,1,0,Gaston Hugo,De Minaur Alex,De Minaur A.,Gaston H.
+2748409,jDmo4eP0,0,0,Griekspoor Tallon,Ruud Casper,Griekspoor T.,Ruud C.
+2748905,rFd0xrt9,0,0,Lehecka Jiri,Tsitsipas Stefanos,Lehecka J.,Tsitsipas S.
+2748929,baxDGefT,1,0,Dimitrov Grigor,Stricker Dominic,Stricker D.,Dimitrov G.
+2748903,pCOKKnkm,0,0,Giron Marcos,Bergs Zizou,Giron M.,Bergs Z.
+2749079,8M3AG8Nt,1,0,Shimizu Ayano,Kuramochi Miho,Kuramochi M.,Shimizu A.
+2749073,235QCQM5,0,0,Baptiste Hailey,Koike Ena,Baptiste H.,Koike E.
+2749081,UyhJEnhg,0,0,Sasnovich Aliaksandra,Wang Qiang,Sasnovich A.,Wang Q.
+2749077,Ozm57VpQ,0,0,Hontama Mai,Kato Miyu,Hontama M.,Kato M.
+2749083,fJwy298m,1,0,Hon Priscilla,Zheng Saisai,Zheng S.,Hon P.
+2749075,ruAIqShJ,1,0,Okamura Kyoka,Akita Shiho,Akita S.,Okamura K.
+2749071,IcO0d5xP,1,15,Ishii Sayaka,Noguchi Sae,Noguchi S.,Ishii S.
+2749089,lIWq0mw0,0,0,Sonmez Zeynep,Yamaguchi Kanon,Sonmez Z.,Yamaguchi K.
+2749087,MVUibR7C,0,0,Yamaguchi Mei,Kaji Haruka,Yamaguchi M.,Kaji H.
+2749085,zF6AolO6,1,0,Shimizu Eri,Birrell Kimberly,Birrell K.,Shimizu E.
+2749091,bVbZA4iI,1,0,Saito Sara,Hozumi Eri,Hozumi E.,Saito S.
+2749069,GCj9mAgf,0,0,Tauson Clara,Koyama Honori,Tauson C.,Koyama H.
+2749187,Ea036cdd,0,0,Goffin David,Hanfmann Yannick,Goffin D.,Hanfmann Y.
+2749189,dMbW9W2l,1,0,Van De Zandschulp Botic,Monteiro Thiago,Monteiro T.,Van De Zandschulp B.
+2749205,j1J9tVwQ,1,0,Muller Alexandre,Marterer Maximilian,Marterer M.,Muller A.
+2749203,0GtbOVHs,0,0,Mensik Jakub,Ritschard Alexander,Mensik J.,Ritschard A.
+2749049,8zVHLonf,1,0,Diallo Gabriel,Cerundolo Francisco,Cerundolo F.,Diallo G.
+2749209,2uwFKmH6,0,0,Gasquet Richard,Lajovic Dusan,Gasquet R.,Lajovic D.
+2749107,z5LIzdDs,1,0,Kasatkina Darya,Badosa Paula,Badosa P.,Kasatkina D.
+2749207,rablZnWa,1,0,Fucsovics Marton,Kotov Pavel,Kotov P.,Fucsovics M.
+2749199,Ug3HF1Z9,0,0,Duckworth James,Brunold Mika,Duckworth J.,Brunold M.
+2749201,2LtbSvJF,0,0,Nagal Sumit,Diaz Acosta Facundo,Nagal S.,Diaz Acosta F.
+2749153,Q5bIxh2B,1,0,Paul Tommy,Wawrinka Stan,Wawrinka S.,Paul T.
+2749213,zgyNIRoJ,0,0,Halys Quentin,Moutet Corentin,Halys Q.,Moutet C.
+2749211,MqAuy91m,0,0,Munar Jaume,Rodionov Jurij,Munar J.,Rodionov J.
+2749159,hlQijo6b,1,0,Khachanov Karen,Vukic Aleksandar,Vukic A.,Khachanov K.
+2749197,Mird8JRq,0,0,Bernet Henry,Fognini Fabio,Bernet H.,Fognini F.
+2749175,Ch54V4VO,1,0,Bautista-Agut Roberto,Gaston Hugo,Gaston H.,Bautista R.
+2749167,rcojatkT,0,0,Andreeva Mirra,Muchova Karolina,Andreeva M.,Muchova K.
+2749217,8tp6M9nf,1,0,Seyboth Wild Thiago,Carreno-Busta Pablo,Carreno-Busta P.,Seyboth Wild T.
+2749195,fewjU0l3,1,0,Kym Jerome,Rinderknech Arthur,Rinderknech A.,Kym J.
+2749647,lp7h1mVb,1,0,Kovacevic Aleksandar,Yunchaokete Bu,Bu Y.,Kovacevic A.
+2749263,nmLiHroe,1,0,Lehecka Jiri,Giron Marcos,Giron M.,Lehecka J.
+2749193,YR98HN4c,0,0,Fearnley Jacob,O'Connell Christopher,Fearnley J.,O'Connell C.
+2749259,lWo6HWNt,0,0,Dimitrov Grigor,Griekspoor Tallon,Dimitrov G.,Griekspoor T.
+2749419,bPgI4l7m,1,0,Altmaier Daniel,De Jong Jesper,De Jong J.,Altmaier D.
+2749333,hGEDTing,1,0,Hon Priscilla,Sasnovich Aliaksandra,Sasnovich A.,Hon P.
+2749331,r5oeBAWO,0,0,Hontama Mai,Shimizu Ayano,Hontama M.,Shimizu A.
+2749047,f5tYDfpo,0,0,Lamens Suzan,Parry Diane,Lamens S.,Parry D.
+2749067,bqbUXzom,1,0,Birrell Kimberly,Ito Aoi,Ito A.,Birrell K.
+2749329,GdO271Vj,0,0,Baptiste Hailey,Okamura Kyoka,Baptiste H.,Okamura K.
+2749451,Q7LMokJb,0,0,Dolehide Caroline,You Xiaodi,Dolehide C.,You X.
+2749449,bLJUqTmB,1,0,Eala Alexandra,Gao Xinyu,Gao X.,Eala A.
+2749447,0Qi4T73U,1,0,Pridankina Elena,Starodubtseva Yulia,Starodubtseva Y.,Pridankina E.
+2749583,6kudTCSj,1,0,Yamaguchi Mei,Shimizu Eri,Shimizu E.,Yamaguchi M.
+2749357,46Of7mSh,0,0,Sonmez Zeynep,Saito Sara,Sonmez Z.,Saito S.
+2749459,bgeKjy1e,0,0,Ponchet Jessika,Zhao Carol,Ponchet J.,Zhao C.
+2749453,UuSDmBln,1,0,Bektas Emina,Betova Margarita,Betova M.,Bektas E.
+2749463,bezvB5nA,0,0,Parks Alycia,Von Deichmann Kathinka,Parks A.,Deichmann K.
+2749827,4n2E4oup,1,0,Lamens Suzan,Birrell Kimberly,Birrell K.,Lamens S.
+2749355,xIPvtBTg,1,0,Ishii Sayaka,Tauson Clara,Tauson C.,Ishii S.
+2749455,8jwDd6XG,0,0,Fett Jana,Liu Le Yi,Fett J.,Liu L. Y.
+2749461,COq4bS24,1,0,Hartono Arianne,Ren Yufei,Ren Y.,Hartono A.
+2749457,4f2BhcWr,0,0,Ma Yexin,Trevisan Martina,Ma Y.,Trevisan M.
+2749467,AZgqkOPj,0,0,Seidel Ella,Fruhvirtova Linda,Seidel E.,Fruhvirtova L.
+2749603,I35Uut3L,0,0,Kasatkina Darya,Andreeva Mirra,Kasatkina D.,Andreeva M.
+2749469,xtnVCRHc,0,0,Sawangkaew Mananchaya,Korpatsch Tamara,Sawangkaew M.,Korpatsch T.
+2749635,6sBf5j0b,0,0,Khachanov Karen,Diallo Gabriel,Khachanov K.,Diallo G.
+2749637,2sdzDan1,1,0,Halys Quentin,Munar Jaume,Munar J.,Halys Q.
+2749465,t4yLfp2T,1,0,Martic Petra,Wang Jiaqi,Wang J.,Martic P.
+2749445,0rgdeWAU,0,0,Mensik Jakub,Muller Alexandre,Mensik J.,Muller A.
+2749559,CzA4N3CD,1,0,Van De Zandschulp Botic,Goffin David,Goffin D.,Van De Zandschulp B.
+2749705,fZyzGGXa,1,0,Seyboth Wild Thiago,Kovacevic Aleksandar,Kovacevic A.,Seyboth Wild T.
+2749645,fwboEoqT,0,0,Duckworth James,Nagal Sumit,Duckworth J.,Nagal S.
+2749581,zFlRSJ5j,0,0,Fucsovics Marton,Gasquet Richard,Fucsovics M.,Gasquet R.
+2749707,8x29UFng,0,0,Paul Tommy,Dimitrov Grigor,Paul T.,Dimitrov G.
+2749643,4leUrclK,0,0,Kym Jerome,Bernet Henry,Kym J.,Bernet H.
+2749689,pM9p5aJs,0,0,Bautista-Agut Roberto,Lehecka Jiri,Bautista R.,Lehecka J.
+2749811,hE1RJg9E,0,0,Altmaier Daniel,Fearnley Jacob,Altmaier D.,Fearnley J.
+2749317,OMJUJQBb,0,0,Tomova Viktoriya,Kudermetova Veronika,Tomova V.,Kudermetova V.
+2749911,dIOIonie,0,0,Dolehide Caroline,Bektas Emina,Dolehide C.,Bektas E.
+2749919,bcFqREA4,0,0,Ponchet Jessika,Hartono Arianne,Ponchet J.,Hartono A.
+2749909,WzuvgUbL,1,0,Eala Alexandra,Pridankina Elena,Pridankina E.,Eala A.
+2749923,x8QD62oB,0,0,Gracheva Varvara,Hontama Mai,Gracheva V.,Hontama M.
+2749959,UPTZBcNj,0,0,Fett Jana,Ma Yexin,Fett J.,Ma Y.
+2749961,UwmIm3cM,1,0,Sawangkaew Mananchaya,Seidel Ella,Seidel E.,Sawangkaew M.
+2749927,OOOL4tGN,0,0,Sonmez Zeynep,Frech Magdalena,Sonmez Z.,Frech M.
+2749973,AZTTgYKl,1,0,Martic Petra,Parks Alycia,Parks A.,Martic P.
+2749945,U13njs1U,1,0,Wei Sijia,Sramkova Rebecca,Sramkova R.,Wei S.
+2749943,dl5vh3WH,0,0,Danilovic Olga,Andreeva Erika,Danilovic O.,Andreeva E.
+2752927,WrX8JHMF,1,0,Fernandez Leylah,Sasnovich Aliaksandra,Sasnovich A.,Fernandez L.
+2749949,8SYdApnn,1,0,Cristian Jaqueline,Golubic Viktorija,Golubic V.,Cristian J.
+2749937,xSleJuVG,0,0,Andreescu Bianca Vanessa,Yamaguchi Mei,Andreescu B.,Yamaguchi M.
+2749491,dAvJUB0c,0,0,Cobolli Flavio,Davidovich Fokina Alejandro,Cobolli F.,Davidovich Fokina A.
+2750003,6cwGaJyK,0,0,Humbert Ugo,Kym Jerome,Humbert U.,Kym J.
+2752943,lMGQ4Bod,0,0,Goffin David,Arnaldi Matteo,Goffin D.,Arnaldi M.
+2749983,0lbBOMGP,1,0,Berrettini Matteo,Fucsovics Marton,Fucsovics M.,Berrettini M.
+2750001,dSHfhyUg,1,0,Fils Arthur,Altmaier Daniel,Altmaier D.,Fils A.
+2749471,nykZUKft,0,5,Zverev Alexander,Schwaerzler Joel,Zverev A.,Schwaerzler J. J.
+2750005,zDTofcas,1,0,Mpetshi Perricard Giovanni,Duckworth James,Duckworth J.,Mpetshi Perricard G.
+2749987,rDTQGAcJ,1,0,Mensik Jakub,Popyrin Alexei,Popyrin A.,Mensik J.
+2749651,SbtG9HMP,0,0,Rublev Andrey,Borges Nuno,Rublev A.,Borges N.
+2749929,r95haKwo,1,0,Kenin Sofia,Wang Xinyu,Wang Xin.,Kenin S.
+2749321,WYs435RH,1,0,Kessler McCartney,Cocciaretto Elisabetta,Cocciaretto E.,Kessler M.
+2750093,j1VwsteK,1,0,Parry Diane,Bektas Emina,Bektas E.,Parry D.
+2749951,xY94uQnC,0,0,Bronzetti Lucia,Avanesyan Elina,Bronzetti L.,Avanesyan E.
+2750097,KWm2yKIs,0,0,Shi Han,Ponchet Jessika,Shi H.,Ponchet J.
+2749925,WUomL104,1,0,Ishii Sayaka,Saito Sara,Saito S.,Ishii S.
+2749935,z3hvNNVi,0,0,Okamura Kyoka,Baptiste Hailey,Okamura K.,Baptiste H.
+2753467,QXrD9i6D,1,0,Sawangkaew Mananchaya,Seidel Ella,Seidel E.,Sawangkaew M.
+2750095,lCuJXyI6,0,0,Bouzas Maneiro Jessica,Fett Jana,Bouzas Maneiro J.,Fett J.
+2749931,bsw4HJaT,1,0,Tauson Clara,Hibino Nao,Hibino N.,Tauson C.
+2749947,GvcWgP15,0,0,Wang Xiyu,Rus Arantxa,Wang Xiy.,Rus A.
+2750089,AHQDgJvQ,1,0,Pera Bernarda,Eala Alexandra,Eala A.,Pera B.
+2750087,SdiAZcmf,1,0,Parks Alycia,Bondar Anna,Bondar A.,Parks A.
+2753469,CvAmPoyI,1,0,Dolehide Caroline,Pridankina Elena,Pridankina E.,Dolehide C.
+2750085,6mCqlc2m,0,0,Siniakova Katerina,Martic Petra,Siniakova K.,Martic P.
+2749313,O8vd5Rd5,1,0,Uchijima Moyuka,Stojsavljevic Mika,Stojsavljevic M.,Uchijima M.
+2749953,na5Fc72t,1,0,Bouzkova Marie,Lamens Suzan,Lamens S.,Bouzkova M.
+2749941,8EgOeoXh,0,0,Yuan Yue (1998),Minnen Greetje,Yuan Y.,Minnen G.
+2749489,UyhQSkV9,0,0,Kecmanovic Miomir,Navone Mariano,Kecmanovic M.,Navone M.
+2749939,dzQ5w4HO,0,0,Zhang Shuai,Rakhimova Kamilla,Zhang S.,Rakhimova K.
+2749933,Ghx58OGb,0,0,Boulter Katie,Hon Priscilla,Boulter K.,Hon P.
+2749493,Q3oZQTaM,1,0,De Minaur Alex,Struff Jan-Lennard,Struff J-L.,De Minaur A.
+2749473,ruIaskp3,1,0,Giron Marcos,Michelsen Alex,Michelsen A.,Giron M.
+2749667,nqNn4epm,0,0,Shapovalov Denis,Shang Juncheng,Shapovalov D.,Shang J.
+2749671,n1YM58Li,0,0,Stricker Dominic,Griekspoor Tallon,Stricker D.,Griekspoor T.
+2749999,lM8Vi7ID,0,0,Van De Zandschulp Botic,Bublik Alexander,Van De Zandschulp B.,Bublik A.
+2749657,KdLf2ZEa,1,0,Shelton Ben,Etcheverry Tomas Martin,Etcheverry T. M.,Shelton B.
+2749485,I1QDJohd,0,0,Tiafoe Frances,Norrie Cameron,Tiafoe F.,Norrie C.
+2749981,AaVIIWS6,1,0,Monfils Gael,Halys Quentin,Halys Q.,Monfils G.
+2749653,65ezr5Tp,1,0,Tabilo Alejandro,Cilic Marin,Cilic M.,Tabilo A.
+2749481,GE1W688j,1,0,Darderi Luciano,Thiem Dominic,Thiem D.,Darderi L.
+2749663,M1gUoEUI,1,0,Rune Holger,Jarry Nicolas,Jarry N.,Rune H.
+2749475,MZW4L7Nq,1,0,Musetti Lorenzo,Sonego Lorenzo,Sonego L.,Musetti L.
+2749659,df84iI0s,0,0,Tsitsipas Stefanos,Cerundolo Francisco,Tsitsipas S.,Cerundolo F.
+2749483,tzrrTbPh,1,0,Draper Jack,Nishikori Kei,Nishikori K.,Draper J.
+2752929,vB3pjmLr,1,0,Fernandez Leylah,Gracheva Varvara,Gracheva V.,Fernandez L.
+2750029,2mmLYgRQ,0,0,Shnaider Diana,Tomova Viktoriya,Shnaider D.,Tomova V.
+2753217,hKp5BDy1,1,0,Bronzetti Lucia,Cristian Jaqueline,Cristian J.,Bronzetti L.
+2753231,xSYbaM0d,0,0,Ishii Sayaka,Sonmez Zeynep,Ishii S.,Sonmez Z.
+2753215,dhidDZ6l,0,0,Danilovic Olga,Parry Diane,Danilovic O.,Parry D.
+2753219,rNKtubEl,0,0,Bouzas Maneiro Jessica,Shi Han,Bouzas Maneiro J.,Shi H.
+2752201,KSBIW5IF,0,0,Andreescu Bianca Vanessa,Haddad Maia Beatriz,Andreescu B.,Haddad Maia B.
+2753245,OWh5sTjn,1,0,Wang Xiyu,Wei Sijia,Wei S.,Wang Xiy.
+2749477,dC9PAH9O,0,0,Dimitrov Grigor,Zhang Zhizhen,Dimitrov G.,Zhang Z.
+2749665,GOE30DqC,0,0,Auger Aliassime Felix,Baez Sebastian,Auger-Aliassime F.,Baez S.
+2749479,EmtjRxf5,0,0,Machac Tomas,Marozsan Fabian,Machac T.,Marozsan F.
+2749669,hM1DkdVg,0,0,Martinez Pedro,Lehecka Jiri,Martinez P.,Lehecka J.
+2749673,0n5Lmz06,0,0,Bautista-Agut Roberto,Ruud Casper,Bautista R.,Ruud C.
+2749985,WWlsJ0vm,0,0,Khachanov Karen,Seyboth Wild Thiago,Khachanov K.,Seyboth Wild T.
+2749487,AFZbPGOH,0,0,Nakashima Brandon,Paul Tommy,Nakashima B.,Paul T.
+2752945,vXjcpraS,1,0,Goffin David,Humbert Ugo,Humbert U.,Goffin D.
+2749655,fRyV3nj4,1,0,Wawrinka Stan,Mannarino Adrian,Mannarino A.,Wawrinka S.
+2753475,0ldc4wog,0,0,Zverev Alexander,Giron Marcos,Zverev A.,Giron M.
+2753515,vX2bjQv1,1,0,Berrettini Matteo,Tiafoe Frances,Tiafoe F.,Berrettini M.
+2753659,hf9qiIn9,0,0,Rublev Andrey,Tabilo Alejandro,Rublev A.,Tabilo A.
+2753233,YTpaglZb,0,0,Kenin Sofia,Tauson Clara,Kenin S.,Tauson C.
+2753263,jLoi6nmT,0,0,Siniakova Katerina,Parks Alycia,Siniakova K.,Parks A.
+2752969,AJB9iJpS,1,0,Kasatkina Darya,Kessler McCartney,Kessler M.,Kasatkina D.
+2753473,tpHIj14t,0,0,Dolehide Caroline,Bouzkova Marie,Dolehide C.,Bouzkova M.
+2753289,j3hmrvB7,0,0,Pera Bernarda,Zhang Shuai,Pera B.,Zhang S.
+2753319,bRG6QN2l,0,0,Boulter Katie,Okamura Kyoka,Boulter K.,Okamura K.
+2753287,23cBt6I5,0,0,Zheng Qinwen,Uchijima Moyuka,Zheng Q.,Uchijima M.
+2753277,6y42rSmg,0,0,Mensik Jakub,Kecmanovic Miomir,Mensik J.,Kecmanovic M.
+2753471,vZ1SyNVp,1,0,Sawangkaew Mananchaya,Yuan Yue (1998),Yuan Y.,Sawangkaew M.
+2753683,KQfRZcG7,1,0,Draper Jack,Darderi Luciano,Darderi L.,Draper J.
+2753621,OfqY3bRj,1,0,Musetti Lorenzo,Monfils Gael,Monfils G.,Musetti L.
+2753695,GWzonS5U,0,0,Tsitsipas Stefanos,Van De Zandschulp Botic,Tsitsipas S.,Van De Zandschulp B.
+2754117,hpIwf2Tr,1,0,Machac Tomas,Dimitrov Grigor,Dimitrov G.,Machac T.
+2754183,rVfKrfs3,1,0,Fils Arthur,Martinez Pedro,Martinez P.,Fils A.
+2754373,AVJzZ7kB,1,0,Shelton Ben,Wawrinka Stan,Wawrinka S.,Shelton B.
+2754265,xOEJ8dJF,0,0,Shapovalov Denis,Bautista-Agut Roberto,Shapovalov D.,Bautista R.
+2753323,6RzOkvWa,1,0,De Minaur Alex,Cobolli Flavio,Cobolli F.,De Minaur A.
+2753657,xb97Ictp,1,0,Rune Holger,Stricker Dominic,Stricker D.,Rune H.
+2754221,Yk8S6zlS,0,0,Khachanov Karen,Nakashima Brandon,Khachanov K.,Nakashima B.
+2754083,2F9YlGon,1,0,Mpetshi Perricard Giovanni,Auger Aliassime Felix,Auger-Aliassime F.,Mpetshi Perricard G.
+2754589,QgItugcm,0,0,Boulter Katie,Andreescu Bianca Vanessa,Boulter K.,Andreescu B.
+2754565,hzTWfmzJ,0,0,Kenin Sofia,Kasatkina Darya,Kenin S.,Kasatkina D.
+2754571,0ClOMBsJ,0,0,Siniakova Katerina,Pera Bernarda,Siniakova K.,Pera B.
+2753913,jVfKGcxR,0,0,Shnaider Diana,Ishii Sayaka,Shnaider D.,Ishii S.
+2754661,d66oIFfJ,1,0,Danilovic Olga,Sawangkaew Mananchaya,Sawangkaew M.,Danilovic O.
+2754613,jFMOHgz3,0,0,Zheng Qinwen,Fernandez Leylah,Zheng Q.,Fernandez L.
+2754617,xQLaLGJt,1,0,Dolehide Caroline,Bouzas Maneiro Jessica,Bouzas Maneiro J.,Dolehide C.
+2754057,nmmD76uh,1,0,Bronzetti Lucia,Wang Xiyu,Wang Xiy.,Bronzetti L.
+2754819,QXnLpkxn,1,0,Draper Jack,Machac Tomas,Machac T.,Draper J.
+2754765,WQBo7gdn,1,0,Fils Arthur,Tsitsipas Stefanos,Tsitsipas S.,Fils A.
+2754817,xABRiOkT,1,0,Shelton Ben,Rublev Andrey,Rublev A.,Shelton B.
+2754517,EgTKwo6c,1,0,Musetti Lorenzo,Zverev Alexander,Zverev A.,Musetti L.
+2754861,UcLGW7mn,1,0,Rune Holger,Goffin David,Goffin D.,Rune H.
+2754905,h2wfRtnm,1,0,Khachanov Karen,Berrettini Matteo,Berrettini M.,Khachanov K.
+2754901,8ruPTKke,0,0,Mpetshi Perricard Giovanni,Shapovalov Denis,Mpetshi Perricard G.,Shapovalov D.
+2754863,p8Y9zHlK,1,0,De Minaur Alex,Mensik Jakub,Mensik J.,De Minaur A.
+2755171,Kb0Rtubm,0,0,Shi Han,Eikeri Ulrikke,Shi H.,Eikeri U.
+2755169,pKbxYAFF,1,0,Prozorova Tatiana,Leong Justine Sophie Kwan Tung,Leong J.,Prozorova T.
+2755167,6mSJplaL,1,0,Zhao Carol,Ng Man Ying Maggie,Ng M.,Zhao C.
+2755019,C2bucrV1,0,0,Kenin Sofia,Boulter Katie,Kenin S.,Boulter K.
+2755195,6u2v7JRb,1,0,Nugroho Priska Madelyn,Kulambayeva Zhibek,Kulambayeva Z.,Nugroho P. M.
+2755191,hY5356jf,1,0,Liu Fangzhou,Wang Jiaqi,Wang J.,Liu F.
+2755193,0MBPClbK,0,0,Feng Shuo,Portillo Ramirez Maria Jose,Feng S.,Portillo Ramirez M. J.
+2755173,Y3e7ypM7,1,0,Liang En Shuo,Cho Yi Tsen,Cho T.,Liang E. S.
+2755175,C6IYvJSa,1,0,Ninomiya Makoto,Ma Yexin,Ma Y.,Ninomiya M.
+2755189,bNOBnAU8,1,0,Naklo Thasaporn,Leung Yui Hei Hebe,Leung Y.,Naklo T.
+2755177,rFtPO6x2,1,0,Okamura Kyoka,Cho I-hsuan,Cho I-H.,Okamura K.
+2755201,MDcK1OkJ,0,0,You Xiaodi,Yang Yidi,You X.,Yang Y.
+2755181,hp2pWlpS,0,0,Gao Xinyu,Tsao Chia Yi,Gao X.,Tsao C. Y.
+2755187,xx2bw6ie,0,0,Jang Su Jeong,Che Sin Yu,Jang S. J.,Che S. Y.
+2755227,nVJNTJCU,0,0,Zheng Qinwen,Shnaider Diana,Zheng Q.,Shnaider D.
+2755183,A1rHQS7k,0,0,Inoue Hina,Wu Ho Ching,Inoue H.,Wu Ho C.
+2755179,jL3juSMr,0,0,Lu Jia-Jing,Kolb Nadiia,Lu J.,Kolb N.
+2755185,QcrgamEE,1,0,Yamaguchi Mei,Guo Meiqi,Guo M.,Yamaguchi M.
+2755231,fgQ5T2sT,1,0,Davidovich Fokina Alejandro,Diaz Acosta Facundo,Diaz Acosta F.,Davidovich Fokina A.
+2755249,tWyfxXP0,0,0,Yunchaokete Bu,Shevchenko Alexander,Bu Y.,Shevchenko A.
+2755053,A73QnDPp,1,0,Danilovic Olga,Siniakova Katerina,Siniakova K.,Danilovic O.
+2755247,bmK3RFBr,1,0,Halys Quentin,Norrie Cameron,Norrie C.,Halys Q.
+2755751,CdkBgIaK,1,1,O'Connell Christopher,Nagal Sumit,Nagal S.,O'Connell C.
+2755239,lYdFqFXQ,1,0,Kecmanovic Miomir,Kotov Pavel,Kotov P.,Kecmanovic M.
+2755237,0CGKNXA7,0,0,Giron Marcos,Gaston Hugo,Giron M.,Gaston H.
+2755233,0YiezBfD,0,0,Shang Juncheng,Duckworth James,Shang J.,Duckworth J.
+2755235,S0cWqOR9,1,0,Bergs Zizou,Mayot Harold,Mayot H.,Bergs Z.
+2755121,EaQpfXGr,1,0,Dolehide Caroline,Bronzetti Lucia,Bronzetti L.,Dolehide C.
+2755243,vR1xOt5j,1,0,Carballes Baena Roberto,Muller Alexandre,Muller A.,Carballes Baena R.
+2755219,ChVrL4FL,1,0,Draper Jack,Musetti Lorenzo,Musetti L.,Draper J.
+2755157,GSQsdctg,0,0,Shelton Ben,Fils Arthur,Shelton B.,Fils A.
+2755253,WY3Nopcc,0,0,Fognini Fabio,Marozsan Fabian,Fognini F.,Marozsan F.
+2755241,nTMcVOCG,0,0,Sonego Lorenzo,Van De Zandschulp Botic,Sonego L.,Van De Zandschulp B.
+2755245,t8g7oy3E,0,0,Moutet Corentin,Munar Jaume,Moutet C.,Munar J.
+2755329,YeZiAHyp,1,0,Mpetshi Perricard Giovanni,Rune Holger,Rune H.,Mpetshi Perricard G.
+2755343,S62EBehg,0,0,Khachanov Karen,De Minaur Alex,Khachanov K.,De Minaur A.
+2755251,8Iwnvgel,1,0,Cazaux Arthur,Goffin David,Goffin D.,Cazaux A.
+2755381,zJbplm4b,0,0,Chwalinska Maja,Kononova Maria,Chwalinska M.,Kononova M.
+2755389,UuxJXRJH,1,0,Tikhonova Anastasia,Kozyreva Maria,Kozyreva M.,Tikhonova A.
+2755383,jeQRV5lU,0,0,Bulgaru Miriam,Guadiana Campos Ana Karen,Bulgaru M.,Guadiana Campos A. K.
+2755753,tYWucCN9,0,0,Mensik Jakub,Lajovic Dusan,Mensik J.,Lajovic D.
+2755387,tK5yj9Zo,0,0,Mandlik Elizabeth,Rodriguez Victoria,Mandlik E.,Rodriguez V.
+2755385,8WdhnRYA,1,0,Chang Sophie,Frey Anna,Frey A.,Chang S.
+2755391,rk52wWkt,1,0,Zidansek Tamara,Hu Victoria,Hu V.,Zidansek T.
+2755393,G23AyAKh,0,0,Vedder Eva,Sobolieva Anastasiia,Vedder E.,Sobolieva A.
+2755395,MFYAZmk5,0,0,Sharma Astra,Aney Jessie,Sharma A.,Aney J.
+2755427,O0YJRghK,1,0,Prozorova Tatiana,Ninomiya Makoto,Ninomiya M.,Prozorova T.
+2755431,roFjMXFs,0,0,Shi Han,Liang En Shuo,Shi H.,Liang E. S.
+2755421,pCQrm1Kc,0,0,Zheng Qinwen,Kenin Sofia,Zheng Q.,Kenin S.
+2755429,SEIsK2jB,1,0,Okamura Kyoka,Jang Su Jeong,Jang S. J.,Okamura K.
+2755425,tIrHY154,0,0,Gao Xinyu,Zhao Carol,Gao X.,Zhao C.
+2755197,E55n5cdB,0,0,Silva Eden,Li Zongyu,Silva E.,Li Z.
+2755203,pQDV8ucn,0,0,Yashina Ekaterina,Plipuech Peangtarn,Yashina E.,Plipuech P.
+2755205,Qo4B3pL6,0,0,Sawangkaew Mananchaya,Jiang Xinyu,Sawangkaew M.,Jiang X.
+2755435,YoxaqJJM,0,0,Inoue Hina,Naklo Thasaporn,Inoue H.,Naklo T.
+2755445,x40xGBBb,1,0,Yamaguchi Mei,Lu Jia-Jing,Lu J.,Yamaguchi M.
+2755433,CQ67IkF6,0,0,Nugroho Priska Madelyn,Feng Shuo,Nugroho P. M.,Feng S.
+2755199,d6Cf7SLs,0,0,Yao Xinxin,Lu Jing-Jing,Yao X.,Lu J-J.
+2756517,xphvY3BG,0,0,Sawangkaew Mananchaya,Silva Eden,Sawangkaew M.,Silva E.
+2755627,dCX3JlCD,0,0,Danilovic Olga,Dolehide Caroline,Danilovic O.,Dolehide C.
+2757005,vBDKDZP1,0,0,You Xiaodi,Yashina Ekaterina,You X.,Yashina E.
+2755755,tSwkPqPh,1,0,Davidovich Fokina Alejandro,O'Connell Christopher,O'Connell C.,Davidovich Fokina A.
+2755613,nRBfS9y2,0,0,Giron Marcos,Kecmanovic Miomir,Giron M.,Kecmanovic M.
+2757007,6LmBik86,1,0,Liu Fangzhou,Yao Xinxin,Yao X.,Liu F.
+2755521,8vR8YVuo,0,0,Halys Quentin,Yunchaokete Bu,Halys Q.,Bu Y.
+2755763,SS5a2BgC,0,0,Sonego Lorenzo,Carballes Baena Roberto,Sonego L.,Carballes Baena R.
+2755629,phnU6BS7,0,0,Shang Juncheng,Bergs Zizou,Shang J.,Bergs Z.
+2755765,Y5SQIWwg,0,0,Draper Jack,Khachanov Karen,Draper J.,Khachanov K.
+2756395,Mm20dwSE,1,0,Moutet Corentin,Mensik Jakub,Mensik J.,Moutet C.
+2755759,SY89gGAs,1,0,Mpetshi Perricard Giovanni,Shelton Ben,Shelton B.,Mpetshi Perricard G.
+2756397,UgFEYZZ7,1,0,Fognini Fabio,Cazaux Arthur,Cazaux A.,Fognini F.
+2756229,hA78Uree,0,0,Chwalinska Maja,Chang Sophie,Chwalinska M.,Chang S.
+2756401,veHVhYe3,1,0,Zidansek Tamara,Bulgaru Miriam,Bulgaru M.,Zidansek T.
+2756409,MLuj7OGD,1,0,Tikhonova Anastasia,Sharma Astra,Sharma A.,Tikhonova A.
+2756411,KSPfHNdB,0,0,Mandlik Elizabeth,Vedder Eva,Mandlik E.,Vedder E.
+2756989,WSYZSSim,0,0,Korpatsch Tamara,Nugroho Priska Madelyn,Korpatsch T.,Nugroho P. M.
+2756973,r1aGLnZa,0,0,Fruhvirtova Linda,Von Deichmann Kathinka,Fruhvirtova L.,Deichmann K.
+2756975,dpyZ89kf,1,0,Rus Arantxa,Starodubtseva Yulia,Starodubtseva Y.,Rus A.
+2756979,GC00fAz1,1,0,Rakhimova Kamilla,Martic Petra,Martic P.,Rakhimova K.
+2756977,4YteGicK,0,0,Pridankina Elena,Seidel Ella,Pridankina E.,Seidel E.
+2755471,0bNCjerm,0,0,Hon Priscilla,Chong Eudice,Hon P.,Chong E.
+2757371,QNVTYwc3,1,0,Pera Bernarda,Saito Sara,Saito S.,Pera B.
+2756803,AcUnGdMt,0,0,Wang Xiyu,Inoue Hina,Wang Xiy.,Inoue H.
+2756795,nLIs7JqQ,1,0,Shi Han,Betova Margarita,Betova M.,Shi H.
+2756983,OELL1hrR,0,0,Bouzas Maneiro Jessica,Diyas Zarina,Bouzas Maneiro J.,Diyas Z.
+2756981,0IsQAVKs,0,0,Bouzkova Marie,Eala Alexandra,Bouzkova M.,Eala A.
+2755481,zsLoxdTg,0,0,Yuan Yue (1998),Halep Simona,Yuan Y.,Halep S.
+2755293,Y35P79ce,1,0,Griekspoor Tallon,Darderi Luciano,Darderi L.,Griekspoor T.
+2755303,WMgH5vYO,1,0,Rinderknech Arthur,Machac Tomas,Machac T.,Rinderknech A.
+2757027,WUePDsUh,0,0,Thompson Jordan,Martinez Pedro,Thompson J.,Martinez P.
+2757025,dxsk8wbU,1,0,Cerundolo Francisco,Halys Quentin,Halys Q.,Cerundolo F.
+2755301,dxiKTjKE,0,0,Etcheverry Tomas Martin,Zhang Zhizhen,Etcheverry T. M.,Zhang Z.
+2755485,WS4ldHKP,0,0,Ponchet Jessika,Wang Xinyu,Ponchet J.,Wang Xin.
+2757029,ClHbStqn,1,0,Giron Marcos,Shang Juncheng,Shang J.,Giron M.
+2755317,WzZkKwmI,0,0,Humbert Ugo,Nakashima Brandon,Humbert U.,Nakashima B.
+2758471,0G2UANTH,1,1,Kecmanovic Miomir,Baez Sebastian,Baez S.,Kecmanovic M.
+2757019,pG2u6jSq,1,0,Bublik Alexander,Fognini Fabio,Fognini F.,Bublik A.
+2757023,0AmtAaTH,0,0,Tsitsipas Stefanos,Carballes Baena Roberto,Tsitsipas S.,Carballes Baena R.
+2757031,hppYBLb5,0,0,Jarry Nicolas,Sonego Lorenzo,Jarry N.,Sonego L.
+2756637,fof8SoT0,1,0,Jacquemot Elsa,Montgomery Robin,Montgomery R.,Jacquemot E.
+2755299,2HI9zaXb,1,0,Tabilo Alejandro,Borges Nuno,Borges N.,Tabilo A.
+2756649,xUBbw3sJ,1,0,Li Ann,Parrizas-Diaz Nuria,Parrizas-Diaz N.,Li A.
+2755315,rF28xL2n,0,0,Mannarino Adrian,Paul Tommy,Mannarino A.,Paul T.
+2756653,OOGIrbJb,1,0,Stojanovic Nina,Maria Tatjana,Maria T.,Stojanovic N.
+2756645,8lKssorf,1,0,Korneeva Alina,Parks Alycia,Parks A.,Korneeva A.
+2757445,Ykf3oAKr,0,0,Chwalinska Maja,Marino Rebecca,Chwalinska M.,Marino R.
+2757447,63hBqlke,1,0,Tomljanovic Ajla,Mandlik Elizabeth,Mandlik E.,Tomljanovic A.
+2757449,E5DWjWdL,0,0,Teichmann Jil Belen,Tikhonova Anastasia,Teichmann J.,Tikhonova A.
+2756651,29S9pKln,0,0,Ruzic Antonia,Samson Laura,Ruzic A.,Samson L.
+2757003,6X5Mgh2t,1,0,Yao Xinxin,Liu Fangzhou,Liu F.,Yao X.
+2756995,UcZt7mK6,1,0,Zheng Saisai,Fett Jana,Fett J.,Zheng S.
+2756985,SnfViWWh,1,0,Golubic Viktorija,You Xiaodi,You X.,Golubic V.
+2756987,E3hwjA15,1,0,Sawangkaew Mananchaya,Bronzetti Lucia,Bronzetti L.,Sawangkaew M.
+2756991,vgxrR6Ma,0,0,Bondar Anna,Hartono Arianne,Bondar A.,Hartono A.
+2756793,M1kwdgyP,1,0,Lamens Suzan,Gao Xinyu,Gao X.,Lamens S.
+2755489,r7Ogzzb6,1,0,Boulter Katie,Ito Aoi,Ito A.,Boulter K.
+2758643,UHiJGXgS,0,0,Hibino Nao,Lu Jia-Jing,Hibino N.,Lu J.
+2756993,zyd8N84m,1,0,Trevisan Martina,Zheng Wushuang,Zheng W.,Trevisan M.
+2755473,hKzLlEe2,1,0,Bucsa Cristina,Wong Hong Yi Cody,Wong Hong Yi C.,Bucsa C.
+2756791,QZeUcF6C,0,0,Shnaider Diana,Okamura Kyoka,Shnaider D.,Okamura K.
+2756997,QPSk5RlJ,0,0,Siegemund Laura,Uchijima Moyuka,Siegemund L.,Uchijima M.
+2757001,Ox48hl5D,1,0,Wei Sijia,Hontama Mai,Hontama M.,Wei S.
+2756799,df4D1c7m,0,0,Gracheva Varvara,Prozorova Tatiana,Gracheva V.,Prozorova T.
+2755477,Ae55dQE8,1,0,Birrell Kimberly,Bogdan Ana,Bogdan A.,Birrell K.
+2755305,OAVsMaI5,0,0,Michelsen Alex,Hurkacz Hubert,Michelsen A.,Hurkacz H.
+2755297,S2SbIHHU,0,0,Struff Jan-Lennard,Musetti Lorenzo,Struff J-L.,Musetti L.
+2755295,0j7H9VSr,0,0,Fils Arthur,Cilic Marin,Fils A.,Cilic M.
+2756797,hMcMayx0,1,0,Kenin Sofia,Yamaguchi Mei,Yamaguchi M.,Kenin S.
+2756999,j3KyTUtQ,1,0,Sramkova Rebecca,Zhang Shuai,Zhang S.,Sramkova R.
+2755311,UVbY5mS7,0,0,Popyrin Alexei,Berrettini Matteo,Popyrin A.,Berrettini M.
+2756801,YTrrBz5d,1,0,Zakharova Anastasia,Jang Su Jeong,Jang S. J.,Zakharova A.
+2757707,redIfjMM,0,0,Cerundolo Francisco,Rublev Andrey,Cerundolo F.,Rublev A.
+2755307,AsMHYx2B,1,0,Mpetshi Perricard Giovanni,Tiafoe Frances,Tiafoe F.,Mpetshi Perricard G.
+2755475,K6xDjzRk,0,0,Fernandez Leylah,Watson Heather,Fernandez L.,Watson H.
+2758825,ribyYCpn,0,0,Khachanov Karen,O'Connell Christopher,Khachanov K.,O'Connell C.
+2755287,2s209MYa,1,0,Rune Holger,Arnaldi Matteo,Arnaldi M.,Rune H.
+2758645,8AZsGooR,0,0,Bergs Zizou,Gasquet Richard,Bergs Z.,Gasquet R.
+2757017,QRk7ObrB,0,0,Shelton Ben,Moutet Corentin,Shelton B.,Moutet C.
+2755289,rZQpFi5L,0,0,De Minaur Alex,Navone Mariano,De Minaur A.,Navone M.
+2755291,b9e9703C,0,0,Draper Jack,Lehecka Jiri,Draper J.,Lehecka J.
+2758487,zJdXNl1e,1,0,Alcaraz Carlos,Jarry Nicolas,Jarry N.,Alcaraz C.
+2758491,n9vdDSNG,0,0,Tsitsipas Stefanos,Tabilo Alejandro,Tsitsipas S.,Tabilo A.
+2757451,CGNBsSJ7,1,0,Lepchenko Varvara,Zidansek Tamara,Zidansek T.,Lepchenko V.
+2757697,n5nrh8Oi,1,0,Thompson Jordan,Ruud Casper,Ruud C.,Thompson J.
+2756641,r7z3lTkK,1,0,Stefanini Lucrezia,Niemeier Jule,Niemeier J.,Stefanini L.
+2756639,2BcGQPcD,0,0,Sonmez Zeynep,Carle Maria Lourdes,Sonmez Z.,Carle M. L.
+2758669,S6ORAcjJ,0,0,Bouzkova Marie,Yao Xinxin,Bouzkova M.,Yao X.
+2758717,fZDQl2Q1,1,0,Siegemund Laura,Korpatsch Tamara,Korpatsch T.,Siegemund L.
+2757553,8WQkcdeR,1,0,Rakhimova Kamilla,Pridankina Elena,Pridankina E.,Rakhimova K.
+2758707,zXD2cKfE,0,0,Yuan Yue (1998),Hibino Nao,Yuan Y.,Hibino N.
+2757557,zcagEO56,1,0,Pera Bernarda,Shi Han,Shi H.,Pera B.
+2758685,UyONUCbk,1,0,Boulter Katie,Wang Xiyu,Wang Xiy.,Boulter K.
+2757875,2aTrBB63,0,0,Dimitrov Grigor,Etcheverry Tomas Martin,Dimitrov G.,Etcheverry T. M.
+2758731,zqz6ZPLj,0,0,Rinderknech Arthur,Michelsen Alex,Rinderknech A.,Michelsen A.
+2758851,YwjrbvYI,0,0,Popyrin Alexei,Medvedev Daniil,Popyrin A.,Medvedev D.
+2758673,4Ssa3X4E,0,0,Sawangkaew Mananchaya,Zheng Saisai,Sawangkaew M.,Zheng S.
+2758715,d2n80p7N,0,0,Shnaider Diana,Hon Priscilla,Shnaider D.,Hon P.
+2759093,rowTaeWI,1,0,Mannarino Adrian,Bergs Zizou,Bergs Z.,Mannarino A.
+2758737,lW751q4U,0,0,Fils Arthur,Struff Jan-Lennard,Fils A.,Struff J-L.
+2758059,jPXpytPb,0,0,Humbert Ugo,Giron Marcos,Humbert U.,Giron M.
+2759091,dSqu7Cwn,1,0,Rune Holger,Bublik Alexander,Bublik A.,Rune H.
+2759105,d81d187N,1,0,Khachanov Karen,Mpetshi Perricard Giovanni,Mpetshi Perricard G.,Khachanov K.
+2759133,UF6DRJwJ,0,0,De Minaur Alex,Kecmanovic Miomir,De Minaur A.,Kecmanovic M.
+2756655,djUPtxlB,1,0,Stakusic Marina,Joint Maya,Joint M.,Stakusic M.
+2756657,hINYvGIN,0,0,Kudermetova Polina,Podoroska Nadia,Kudermetova P.,Podoroska N.
+2756643,EkRYr7Ds,0,0,Sorribes Tormo Sara,Sanchez Ana Sofia,Sorribes Tormo S.,Sanchez A. S.
+2757561,0bP0BGjI,0,0,Zverev Alexander,Griekspoor Tallon,Zverev A.,Griekspoor T.
+2759257,zkgiNJ4N,0,0,Draper Jack,Fritz Taylor,Draper J.,Fritz T.
+2756635,zqv7U7bl,0,0,Zarazua Renata,Urhobo Akasha,Zarazua R.,Urhobo A.
+2756647,t2IkuPC6,1,0,Blinkova Anna,Tsurenko Lesya,Tsurenko L.,Blinkova A.
+2759259,ppru7ncS,0,0,Cazaux Arthur,Shelton Ben,Cazaux A.,Shelton B.
+2758507,pC4qB6p2,0,0,Li Ann,Ruzic Antonia,Li A.,Ruzic A.
+2758671,nHv1Pd5C,1,0,Golubic Viktorija,Bouzas Maneiro Jessica,Bouzas Maneiro J.,Golubic V.
+2757555,67C4ROng,1,0,Rus Arantxa,Fruhvirtova Linda,Fruhvirtova L.,Rus A.
+2758709,URSQm7NH,0,0,Lamens Suzan,Bucsa Cristina,Lamens S.,Bucsa C.
+2758847,4bbR1MYg,1,0,Zakharova Anastasia,Gracheva Varvara,Gracheva V.,Zakharova A.
+2758733,KIvabJiL,1,0,Sramkova Rebecca,Wei Sijia,Wei S.,Sramkova R.
+2758849,Aqchn7aJ,0,0,Kenin Sofia,Ponchet Jessika,Kenin S.,Ponchet J.
+2758705,nBoAiU6e,1,0,Trevisan Martina,Bondar Anna,Bondar A.,Trevisan M.
+2759691,08OE4wPh,0,0,Thompson Jordan,Mannarino Adrian,Thompson J.,Mannarino A.
+2758953,E55bFZ3n,0,0,Fernandez Leylah,Birrell Kimberly,Fernandez L.,Birrell K.
+2759295,tn8eZvG8,0,0,Tsitsipas Stefanos,Cerundolo Francisco,Tsitsipas S.,Cerundolo F.
+2759771,E3hk0n9t,0,0,Khachanov Karen,Popyrin Alexei,Khachanov K.,Popyrin A.
+2759855,zPT1xE3S,0,0,Zverev Alexander,Fils Arthur,Zverev A.,Fils A.
+2759857,OzPI2piL,0,0,De Minaur Alex,Draper Jack,De Minaur A.,Draper J.
+2758501,0bBeMWh3,0,0,Teichmann Jil Belen,Tomljanovic Ajla,Teichmann J.,Tomljanovic A.
+2759655,2auEzPzP,0,0,Humbert Ugo,Alcaraz Carlos,Humbert U.,Alcaraz C.
+2759859,bFWuXn2T,1,0,Rune Holger,Cazaux Arthur,Cazaux A.,Rune H.
+2759751,88I1AL8K,1,0,Kudermetova Polina,Lepchenko Varvara,Lepchenko V.,Kudermetova P.
+2759799,IiwOJmjt,0,0,Stojanovic Nina,Stakusic Marina,Stojanovic N.,Stakusic M.
+2759605,xWfmfRfk,0,0,Dimitrov Grigor,Rinderknech Arthur,Dimitrov G.,Rinderknech A.
