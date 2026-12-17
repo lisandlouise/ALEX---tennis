@@ -1,6 +1,6 @@
 # Storico tennis – riepilogo per mese
 
-Aggiornato: 2026-12-17 00:05 UTC
+Aggiornato: 2026-12-17 05:05 UTC
 
 | Mese | TennisExplorer | diretta | collegate | stato |
 |---|---|---|---|---|
@@ -49,3 +49,7 @@ Aggiornato: 2026-12-17 00:05 UTC
 | 2023-05 | 0 | 623 | 0 | TE mancante |
 | 2023-04 | 0 | 729 | 0 | TE mancante |
 | 2023-03 | 0 | 609 | 0 | TE mancante |
+| 2023-02 | 0 | 804 | 0 | TE mancante |
+| 2023-01 | 0 | 659 | 0 | TE mancante |
+| 2022-12 | 0 | 0 | 0 | ok |
+| 2022-11 | 0 | 70 | 0 | TE mancante |
