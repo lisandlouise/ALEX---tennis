@@ -8,3 +8,4 @@
 [2026-12-18 04:19:17] Fotografie: diretta 0, TE 1, righe con cambi 0
 [2026-12-18 04:49:42] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
 [2026-12-18 05:19:47] Fotografie: diretta 0, TE 1, righe con cambi 0
+[2026-12-18 05:50:09] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
