@@ -1,6 +1,6 @@
 # Storico tennis – riepilogo per mese
 
-Aggiornato: 2026-12-20 12:36 UTC
+Aggiornato: 2026-12-20 19:24 UTC
 
 | Mese | TennisExplorer | diretta | collegate | stato |
 |---|---|---|---|---|
