@@ -19,6 +19,7 @@ MAX_MINUTI (default 335), NOTIFICHE=0 per non mandare messaggi. Richiede mese.py
 import datetime
 import gzip
 import json
+import math
 import os
 import pathlib
 import re
@@ -41,8 +42,8 @@ LIVE_URL = "https://400.ds.lsapp.eu/pq_graphql"
 BOOKS_IT = {419: "bet365.it", 159: "Sisal", 199: "SNAI", 322: "Eurobet", 773: "Betsson", 188: "GoldBet",
             335: "Lottomatica", 823: "Betflag", 467: "Planetwin"}
 CLONI = {"Lottomatica", "Betflag", "Planetwin"}          # stesse quote di GoldBet: non ripetute nel messaggio
-# Favorito prematch che perde il 1° set (Bo3): rimonta storica per fascia di quota (dati AXEL, provvisorio)
-RIMONTA = [(1.15, 0.49), (1.30, 0.42), (1.50, 0.34), (1.70, 0.29), (2.00, 0.21)]
+MODEL_P = pathlib.Path("data/reference/modello_live.json")
+SLAM_NOMI = ("AUSTRALIAN OPEN", "OPEN DI FRANCIA", "FRENCH OPEN", "ROLAND GARROS", "WIMBLEDON", "US OPEN")
 T0 = time.time()
 LOG = []
 mese.PAUSE = 0.15
@@ -92,11 +93,17 @@ def is_main(stage):
     return s.startswith("ATP - SINGOLARE") or s.startswith("WTA - SINGOLARE")
 
 
+ALL_RECS = {}
+
+
 def live_list():
     st, txt = mese.http_get("%s/x/feed/f_2_0_1_it_1" % mese.DI, mese.feed_headers(), attempts=2)
     if st != 200:
         return None
-    return [r for r in mese.parse_feed(txt) if r.get("AB") == "2" and is_main(r.get("_stage"))]
+    recs = mese.parse_feed(txt)
+    ALL_RECS.clear()
+    ALL_RECS.update({r["AA"]: r for r in recs})
+    return [r for r in recs if r.get("AB") == "2" and is_main(r.get("_stage"))]
 
 
 def prematch_close(eid, hp, ap):
@@ -153,13 +160,104 @@ def score_state(eid):
 
 
 # ------------------------------------------------------------------ messaggi
-def fav_info(m):
-    pre = m.get("pre") or {}
-    if not pre:
+def load_model():
+    try:
+        return json.loads(MODEL_P.read_text(encoding="utf-8"))
+    except Exception as e:
+        log("modello non caricato: %s" % e)
         return None
-    q1 = sum(v[0] for v in pre.values()) / len(pre)
-    q2 = sum(v[1] for v in pre.values()) / len(pre)
-    return (1, q1, q2) if q1 <= q2 else (2, q2, q1)
+
+
+def load_top():
+    """(categoria, slug) diretta dei tornei di livello 1000, Slam o Finals."""
+    import csv
+    out = set()
+    try:
+        for r in csv.DictReader(open("data/reference/tournaments.csv", encoding="utf-8")):
+            if r["livello"] in ("1000", "Slam", "Finals") and r.get("slug_diretta"):
+                out.add((r["categoria_diretta"], r["slug_diretta"]))
+    except Exception:
+        pass
+    return out
+
+
+MODEL = None
+TOP = set()
+
+
+def median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    return None if not n else (xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2)
+
+
+def p_pre(m):
+    """Probabilita' prematch del giocatore 1: mediana sui book italiani della chiusura senza margine."""
+    ps = [(1 / q1) / (1 / q1 + 1 / q2) for q1, q2 in (m.get("pre") or {}).values() if q1 and q2]
+    return median(ps)
+
+
+def best_of_five(m):
+    st = (m.get("torneo") or "").upper()
+    return st.startswith("ATP") and any(n in st for n in SLAM_NOMI) and "QUALIFIC" not in st
+
+
+def features(m, s1, game=None):
+    """Input del modello dal punto di vista di L (chi ha perso il 1° set). Ritorna (L, x) oppure (None, motivo)."""
+    a, b = s1
+    L = "1" if a < b else "2"
+    p1 = p_pre(m)
+    if p1 is None:
+        return None, "nessuna quota prematch"
+    pl = min(0.97, max(0.03, p1 if L == "1" else 1 - p1))
+    gl = min(a, b)
+    tb = max(a, b) == 7 and gl == 6
+    st = (m.get("torneo") or "").upper()
+    parts = [x for x in (m.get("zl") or "").split("/") if x]
+    x = {"lg": math.log(pl / (1 - pl)), "s1_3": int(gl == 3), "s1_4": int(gl == 4), "s1_5": int(gl == 5), "s1_TB": int(tb),
+         "wta": int(st.startswith("WTA")), "q": int("QUALIFIC" in st),
+         "top": int(len(parts) >= 3 and (parts[1], parts[2]) in TOP),
+         "clay": int("TERRA" in st), "grass": int("ERBA" in st)}
+    if game is not None:
+        srv, win = game["serve"], game["vince"]
+        x.update({"hold": int(srv == L and win == L), "brk_for": int(srv != L and win == L), "brk_ag": int(srv == L and win != L)})
+    return L, x
+
+
+def predict(name, x):
+    mod = (MODEL or {}).get("modelli", {}).get(name)
+    if not mod:
+        return None
+    z = mod["intercetta"] + sum(c * x.get(k, 0) for k, c in mod["coef"].items())
+    return 1 / (1 + math.exp(-z))
+
+
+def evaluate(m, s1, od, game=None):
+    """Valutazione per entrambi i giocatori. Ritorna dict (o None con motivo)."""
+    if best_of_five(m):
+        return {"motivo": "Slam maschile al meglio dei 5: nessuna valutazione"}
+    L, x = features(m, s1, game)
+    if L is None:
+        return {"motivo": x}
+    p = predict("match_after_g21" if game is not None else "match_after_s1", x)
+    if p is None:
+        return {"motivo": "modello non disponibile"}
+    prob = {L: p, ("2" if L == "1" else "1"): 1 - p}
+    out = {"L": L, "input": x, "p": prob, "migliore": {}, "valore": {}}
+    for side in ("1", "2"):
+        best = None
+        for bk, v in (od or {}).items():
+            if not v["attive"]:
+                continue
+            q = v["q1"] if side == "1" else v["q2"]
+            if q and (best is None or q > best[1]):
+                best = (bk, q)
+        if best:
+            out["migliore"][side] = best
+            out["valore"][side] = round(prob[side] * best[1], 3)
+    soglia = 1.05
+    out["lato_valore"] = [sd for sd, v in out["valore"].items() if v >= soglia]
+    return out
 
 
 def odds_line(od, side=None):
@@ -172,7 +270,23 @@ def odds_line(od, side=None):
     return "\n".join(parts) if parts else "nessuna quota live"
 
 
-def message_set1(m, s1, od, server_next):
+def model_lines(m, ev):
+    if not ev or "motivo" in ev:
+        return ["", "Modello: %s" % ((ev or {}).get("motivo") or "-")]
+    names = {"1": m["g1"], "2": m["g2"]}
+    L = []
+    for sd in ("1", "2"):
+        p = ev["p"][sd]
+        line = "%s: %d%% (giusta %.2f)" % (names[sd], round(p * 100), 1 / p)
+        if sd in ev["migliore"]:
+            bk, q = ev["migliore"][sd]
+            line += ", live %.2f %s → %.2f%s" % (q, bk, ev["valore"][sd], " ✅" if sd in ev["lato_valore"] else "")
+        L.append(line)
+    head = "✅ VALORE su %s" % " e ".join(names[s] for s in ev["lato_valore"]) if ev["lato_valore"] else "Nessun valore (serve probabilità × quota ≥ 1,05)"
+    return ["", "Modello:"] + L + [head]
+
+
+def message_set1(m, s1, od, server_next, ev):
     g1, g2 = m["g1"], m["g2"]
     a, b = s1
     winner = g1 if a > b else g2
@@ -180,32 +294,50 @@ def message_set1(m, s1, od, server_next):
          "1° set: %d-%d (%s)" % (a, b, winner)]
     if server_next:
         L.append("Al servizio nel 2° set: %s" % (g1 if server_next == "1" else g2))
-    fi = fav_info(m)
-    if fi:
-        side, qfav, qdog = fi
-        fav = g1 if side == 1 else g2
-        L.append("Prematch (media chiusura): %s %.2f" % (fav, qfav))
-        lost = (side == 1 and a < b) or (side == 2 and a > b)
-        if lost and qfav < 2.0:
-            p = next(pr for lim, pr in RIMONTA if qfav <= lim)
-            fair = 1 / p
-            best = max((v["q1"] if side == 1 else v["q2"]) for v in od.values()) if od else None
-            L += ["", "Il favorito ha perso il 1° set.",
-                  "Storico (provvisorio): rimonta %d%% → quota giusta %.2f" % (round(p * 100), fair)]
-            if best:
-                L.append("Migliore quota live su %s: %.2f → valore %+d%%" % (fav, best, round((p * best - 1) * 100)))
+    p1 = p_pre(m)
+    if p1:
+        L.append("Prematch (chiusura book IT, senza margine): %s %.2f / %s %.2f" % (g1.split()[0], 1 / p1, g2.split()[0], 1 / (1 - p1)))
+    L += model_lines(m, ev)
     L += ["", "Quote live vincente (%s / %s):" % (g1.split()[0], g2.split()[0]), odds_line(od)]
     return "\n".join(L)
 
 
-def message_game1(m, game, od):
+def message_game1(m, game, od, ev):
     g1, g2 = m["g1"], m["g2"]
     held = game["serve"] == game["vince"]
     srv = g1 if game["serve"] == "1" else g2
     L = ["🎾 2° SET, 1° GAME", "%s – %s" % (g1, g2),
-         "%s %s il servizio (%s-%s)" % (srv, "tiene" if held else "PERDE", game["game_g1"], game["game_g2"]),
-         "", "Quote live vincente (%s / %s):" % (g1.split()[0], g2.split()[0]), odds_line(od)]
+         "%s %s il servizio (%s-%s)" % (srv, "tiene" if held else "PERDE", game["game_g1"], game["game_g2"])]
+    L += model_lines(m, ev)
+    L += ["", "Quote live vincente (%s / %s):" % (g1.split()[0], g2.split()[0]), odds_line(od)]
     return "\n".join(L)
+
+
+def fake_bet(m, momento, s1, od, ev, res):
+    """Giocata finta: ogni notifica, anche senza valore (per la validazione)."""
+    rec = {"t": now().isoformat(), "id": m["id"], "momento": momento, "partita": "%s – %s" % (m["g1"], m["g2"]),
+           "torneo": m["torneo"], "set1": list(s1), "pre_p1": p_pre(m), "pre": m.get("pre"),
+           "modello": (MODEL or {}).get("versione"), "telegram": res,
+           "live": {b: [v["q1"], v["q2"], int(v["attive"])] for b, v in (od or {}).items()}}
+    if ev and "motivo" not in ev:
+        rec.update({"L": ev["L"], "input": ev["input"], "p1": ev["p"]["1"], "migliore": ev["migliore"],
+                    "valore": ev["valore"], "lato_valore": ev["lato_valore"]})
+    else:
+        rec["motivo"] = (ev or {}).get("motivo")
+    p = DIR / "giocate_finte.jsonl"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p, "a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
+def record_result(eid, m):
+    r = ALL_RECS.get(eid) or {}
+    out = {"t": now().isoformat(), "id": eid, "partita": "%s – %s" % (m["g1"], m["g2"]), "stato": r.get("AB"),
+           "vincitore": r.get("AS", ""), "stato_dettaglio": r.get("AC", ""),
+           "set": [r.get(k) for k in ("BA", "BB", "BC", "BD", "BE", "BF")]}
+    p = DIR / "esiti.jsonl"
+    with open(p, "a", encoding="utf-8") as f:
+        f.write(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
 # ------------------------------------------------------------------ git
@@ -249,6 +381,9 @@ def main():
     except Exception:
         tracked = {}
     tracked = {k: v for k, v in tracked.items() if is_main(v.get("torneo"))}
+    global MODEL, TOP
+    MODEL, TOP = load_model(), load_top()
+    log("Modello: %s; tornei top: %d" % ((MODEL or {}).get("versione"), len(TOP)))
     log("Avvio: notifiche %s, filtro %s" % ("attive" if (NOTIFY and TOKEN and CHAT) else "spente", "tutti" if TUTTI else "ATP/WTA"))
     last_list = last_save = 0
     tick = 0
@@ -264,7 +399,7 @@ def main():
                         ids.add(r["AA"])
                         if r["AA"] not in tracked:
                             tracked[r["AA"]] = {"id": r["AA"], "g1": r.get("AE", ""), "g2": r.get("AF", ""),
-                                                "torneo": r.get("_stage", ""), "hp": r.get("JA"), "ap": r.get("JB"),
+                                                "torneo": r.get("_stage", ""), "zl": r.get("_zl", ""), "hp": r.get("JA"), "ap": r.get("JB"),
                                                 "eventi": [], "n_game": 0}
                             m = tracked[r["AA"]]
                             m["pre"] = prematch_close(m["id"], m["hp"], m["ap"])
@@ -282,6 +417,8 @@ def main():
                             tracked[eid]["fuori"] = tracked[eid].get("fuori", 0) + 1
                             if tracked[eid]["fuori"] >= 3:      # finita (3 controlli di fila senza "in corso")
                                 log("Fine partita: %s – %s" % (tracked[eid]["g1"], tracked[eid]["g2"]))
+                                if tracked[eid]["eventi"] and tracked[eid].get("notificata"):
+                                    record_result(eid, tracked[eid])
                                 del tracked[eid]
                         else:
                             tracked[eid]["fuori"] = 0
@@ -310,8 +447,11 @@ def main():
                             server_next = ("2" if tbs[0]["serve"] == "1" else "1") if tbs else ""
                         else:
                             server_next = "2" if last_g["serve"] == "1" else "1"
-                        msg = message_set1(m, (a, b), od, server_next)
-                        res = telegram(msg)
+                        m["s1"] = [a, b]
+                        ev = evaluate(m, (a, b), od)
+                        res = telegram(message_set1(m, (a, b), od, server_next, ev))
+                        m["notificata"] = True
+                        fake_bet(m, "fine_set1", (a, b), od, ev, res)
                         append("eventi.jsonl", {"t": now().isoformat(), "id": eid, "evento": "fine_set1", "set1": [a, b],
                                                 "serve_dopo": server_next, "pre": m.get("pre"), "live": od, "telegram": res})
                         log("FINE 1° SET %s – %s %d-%d, telegram %s" % (m["g1"], m["g2"], a, b, res))
@@ -320,7 +460,12 @@ def main():
                     m["eventi"].append("game1_set2")
                     od = all_live_odds(m)
                     g = sets[1]["games"][0]
-                    res = telegram(message_game1(m, g, od))
+                    s1g = sets[0]["games"][-1]
+                    s1 = tuple(m.get("s1") or (int(s1g["game_g1"] or 0), int(s1g["game_g2"] or 0)))
+                    ev = evaluate(m, s1, od, game=g)
+                    res = telegram(message_game1(m, g, od, ev))
+                    m["notificata"] = True
+                    fake_bet(m, "game1_set2", s1, od, ev, res)
                     append("eventi.jsonl", {"t": now().isoformat(), "id": eid, "evento": "game1_set2", "game": g,
                                             "live": od, "telegram": res})
                 # quote live ogni 30 secondi
