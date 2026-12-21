@@ -171,15 +171,17 @@ def refresh(partite):
 
 
 # ------------------------------------------------------------- fotografie
-def interval_min(start_iso):
+def interval_min(start_iso, te=False):
     h = (datetime.datetime.fromisoformat(start_iso) - now()).total_seconds() / 3600
     if h < 0 or h > ORIZZONTE_H:
         return None
+    if te:   # TennisExplorer: meno richieste (la pagina dice gia' l'orario dell'ultimo cambio), per non farsi bloccare
+        return 20 if h <= 2 else 60 if h <= 6 else 120
     return 10 if h <= 2 else 30 if h <= 6 else 60
 
 
-def due(stato, key, start_iso):
-    iv = interval_min(start_iso) if start_iso else 60
+def due(stato, key, start_iso, te=False):
+    iv = interval_min(start_iso, te) if start_iso else 120
     if iv is None:
         return False
     last = stato.get(key, {}).get("t")
@@ -236,17 +238,18 @@ def snapshot_round(partite, stato):
         if not time_left(5):
             break
     for tid, m in sorted(partite["te"].items(), key=lambda kv: kv[1].get("inizio_utc") or ""):
-        if not due(stato["te"], tid, m.get("inizio_utc") or (now() + datetime.timedelta(hours=12)).isoformat()):
+        if not due(stato["te"], tid, m.get("inizio_utc") or (now() + datetime.timedelta(hours=12)).isoformat(), te=True):
             continue
         try:
             r = mese.te_match(tid, m)
         except Exception as e:
             log("TE %s: %s" % (tid, e))
             continue
-        mese.pause()
+        time.sleep(2.0)
         st = stato["te"].setdefault(tid, {"sig": {}})
         st["t"] = now().isoformat()
         if "errore" in r:
+            log("TE %s: %s" % (tid, r["errore"]))
             continue
         for k in ("inizio_utc", "g1", "g2", "g1_te", "g2_te", "turno"):
             if r.get(k):
