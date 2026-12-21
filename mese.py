@@ -453,11 +453,16 @@ def feed_headers():
     return {"x-fsign": SIGN["v"], "Referer": DI + "/", "Origin": DI}
 
 
+ZL = {}
+
+
 def parse_feed(text):
     recs, stage = [], None
     for chunk in re.split(r"\\?~", text or ""):
         if chunk.startswith("ZA÷"):
             stage = chunk[3:].split("¬", 1)[0]
+            zl = re.search(r"ZL÷([^¬]*)", chunk)
+            ZL["v"] = zl.group(1) if zl else ""
         elif chunk.startswith("AA÷"):
             parts = chunk.split("¬")
             f = {"AA": parts[0][3:]}
@@ -466,6 +471,7 @@ def parse_feed(text):
                     k, v = p.split("÷", 1)
                     f.setdefault(k, v)
             f["_stage"] = stage
+            f["_zl"] = ZL.get("v", "")
             recs.append(f)
     return recs
 
@@ -1067,7 +1073,8 @@ def run_month(te_tour, di_tour):
     if i < len(todo_te) or j < len(todo_di):
         log("TEMPO FINITO: restano %d TE e %d diretta. Rilanciare lo script: riprende da qui." % (len(todo_te) - i, len(todo_di) - j))
     for m in di_done.values():
-        m.setdefault("qualificazione", int("qualific" in m.get("torneo", "").lower()))
+        # qualificazione: solo dal nome del torneo diretta (la versione ricaricata dai CSV aveva "0" testo = vero)
+        m["qualificazione"] = int("qualific" in (m.get("torneo") or m.get("_stage") or "").lower())
         m.setdefault("ritiro_wo", {"8": "ritiro", "9": "walkover"}.get(m.get("stato_dettaglio", ""), ""))
     links_pre = None
     te_ms = sorted(te_done.values(), key=lambda m: m.get("inizio_utc", ""))
@@ -1086,7 +1093,6 @@ def run_month(te_tour, di_tour):
         d["te_id"] = t["id"]
         if t.get("turno"):
             d["turno"] = t["turno"]
-        d["qualificazione"] = int(bool(d.get("qualificazione")) or bool(t.get("qualificazione")))
         t["qualificazione"] = d["qualificazione"]
     n_pl, dubbi = build_players(te_ms, di_ms, links)
     te_cols = ["id", "slug_te", "anno", "circuito", "inizio_utc", "turno", "superficie_te", "g1", "g1_te", "g2", "g2_te",
