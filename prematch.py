@@ -27,6 +27,8 @@ import re
 import subprocess
 import sys
 import time
+import urllib.parse
+import urllib.request
 import traceback
 
 import mese
@@ -39,6 +41,9 @@ DIR = pathlib.Path("data/prematch")
 T0 = time.time()
 LOG = []
 ORIZZONTE_H = 40          # si seguono le partite che iniziano entro 40 ore
+PIN_KEY = os.environ.get("PINNAPI_KEY", "").strip()
+PIN_CAP = int(os.environ.get("PINNAPI_CAP", "24"))     # richieste al giorno per il tennis (il piano gratuito ne ha 100 in tutto, NBA compresa)
+PIN_OGNI_MIN = int(os.environ.get("PINNAPI_OGNI_MIN", "60"))
 mese.PAUSE = float(os.environ.get("PAUSA", "0.8"))
 
 
@@ -268,6 +273,79 @@ def snapshot_round(partite, stato):
     return n_di + n_te
 
 
+# ------------------------------------------------------------- Pinnacle (pinnapi)
+def pin_num(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+
+
+def pin_norm(ev):
+    out = {}
+    for pk, p in sorted((ev.get("periods") or {}).items()):
+        ml = p.get("money_line") or {}
+        sp = [[pin_num(v.get("hdp")), pin_num(v.get("home")), pin_num(v.get("away")), pin_num(v.get("max"))]
+              for v in (p.get("spreads") or {}).values() if isinstance(v, dict)]
+        tt = [[pin_num(v.get("points")), pin_num(v.get("over")), pin_num(v.get("under")), pin_num(v.get("max"))]
+              for v in (p.get("totals") or {}).values() if isinstance(v, dict)]
+        out[pk] = {"d": p.get("description"), "ml": [pin_num(ml.get("home")), pin_num(ml.get("away"))],
+                   "sp": sorted(sp, key=lambda r: (r[0] is None, r[0])), "tot": sorted(tt, key=lambda r: (r[0] is None, r[0]))}
+    return out
+
+
+def pin_main_league(name):
+    n = (name or "").upper()
+    return n.startswith(("ATP", "WTA")) and not any(w in n for w in ("CHALLENGER", "DOUBLES", "ITF", "UTR", "125", "EXHIBITION"))
+
+
+def pinnacle_round(partite, stato):
+    """Una richiesta = tutto il tabellone tennis di Pinnacle (partita + evento '(Games)' con totale e handicap game)."""
+    if not PIN_KEY:
+        return
+    pst = stato.setdefault("pinnacle", {"sig": {}, "cnt": {}})
+    t = now()
+    last = pst.get("t")
+    if last and (t - datetime.datetime.fromisoformat(last)).total_seconds() < PIN_OGNI_MIN * 60 - 30:
+        return
+    soon = [d for d in partite["diretta"].values()
+            if d.get("inizio") and 0 < (datetime.datetime.fromisoformat(d["inizio"]) - t).total_seconds() < 24 * 3600]
+    if not soon and not TUTTI:
+        return
+    day = t.strftime("%Y-%m-%d")
+    if pst["cnt"].get("data") != day:
+        pst["cnt"] = {"data": day, "n": 0}
+    if pst["cnt"]["n"] >= PIN_CAP:
+        return
+    pst["cnt"]["n"] += 1
+    pst["t"] = t.isoformat()
+    url = "https://pinnapi.com/kit/v1/prematch/fixtures?" + urllib.parse.urlencode({"sport_id": 2})
+    req = urllib.request.Request(url, headers={"x-portal-apikey": PIN_KEY, "Accept": "application/json",
+                                               "User-Agent": "Mozilla/5.0 (Linux; Android 14) Chrome/126.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            obj = json.loads(r.read(80_000_000).decode("utf-8", "replace"))
+    except Exception as e:
+        log("Pinnacle: %s" % e)
+        return
+    evs = [e for e in obj.get("events") or [] if pin_main_league(e.get("league_name"))]
+    n_ch = 0
+    for e in evs:
+        eid = str(e.get("event_id"))
+        norm = pin_norm(e)
+        if not norm:
+            continue
+        sig = json.dumps(norm, sort_keys=True, separators=(",", ":"))
+        if pst["sig"].get(eid, {}).get("s") != sig:
+            append(day, "pinnacle", {"t": t.isoformat(), "id": eid, "padre": e.get("parent_id"), "casa": e.get("home"),
+                                     "ospite": e.get("away"), "inizio": e.get("starts"), "lega": e.get("league_name"), "p": norm})
+            n_ch += 1
+        pst["sig"][eid] = {"s": sig, "visto": t.isoformat(), "inizio": e.get("starts")}
+    lim = (t - datetime.timedelta(days=3)).isoformat()
+    pst["sig"] = {k: v for k, v in pst["sig"].items() if v.get("visto", "") >= lim}
+    log("Pinnacle: %d eventi ATP/WTA (con i '(Games)'), %d cambiati; richieste oggi %d/%d" % (len(evs), n_ch, pst["cnt"]["n"], PIN_CAP))
+
+
 # ------------------------------------------------------------- git
 def sh(cmd):
     try:
@@ -314,7 +392,9 @@ def main():
                 last_refresh = time.time()
                 dump(DIR / "partite.json", partite)
             snapshot_round(partite, stato)
+            pinnacle_round(partite, stato)
             # stato: solo partite ancora seguite
+            stato.setdefault("pinnacle", {"sig": {}, "cnt": {}})
             for src in ("diretta", "te"):
                 stato[src] = {k: v for k, v in stato[src].items() if k in partite[src]}
             dump(DIR / "stato.json", stato)
