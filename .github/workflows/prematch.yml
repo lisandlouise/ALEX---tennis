@@ -34,6 +34,8 @@ jobs:
           FILTRO: ${{ github.event.inputs.filtro || 'principali' }}
           PROVA: ${{ github.event.inputs.prova || '0' }}
           MAX_MINUTI: "335"
+          PINNAPI_KEY: ${{ secrets.PINNAPI_KEY }}
+          PINNAPI_CAP: "24"
         run: python prematch.py
       - name: Rilancio automatico
         if: (success() || failure()) && github.event.inputs.prova != '1'
