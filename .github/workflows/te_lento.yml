@@ -1,0 +1,64 @@
+name: TennisExplorer lento
+
+# Rifa' piano piano la parte TennisExplorer dei mesi rimasti senza (2023-07 -> 2022-01).
+# Un mese per esecuzione, una esecuzione ogni 6 ore; se TE blocca, pausa di 8 ore.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: te-lento
+  cancel-in-progress: false
+
+jobs:
+  te:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recupera il lavoro in corso
+        uses: actions/cache/restore@v4
+        with:
+          path: data/work
+          key: lavoro-te-${{ github.run_id }}
+          restore-keys: lavoro-te-
+      - name: Raccolta lenta TennisExplorer
+        env:
+          MESI: "2023-07:2022-01"
+          MAX_MESI: "1"
+          RIPROVA_TE: "1"
+          TE_PAUSA: "6"
+          TE_PAUSA_VAR: "4"
+          BLOCCO_ORE: "8"
+          TE_TENTATIVI: "10"
+          MAX_MINUTI: "300"
+        run: python mese.py
+      - name: Conserva il lavoro in corso
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: data/work
+          key: lavoro-te-${{ github.run_id }}
+      - name: Salva i dati nel repository
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica"
+          else
+            git commit -q -m "TennisExplorer lento"
+            for i in 1 2 3; do
+              git pull -q --rebase origin main && git push -q origin HEAD:main && break
+              sleep 5
+            done
+          fi
