@@ -1,0 +1,102 @@
+{
+ "versione": "2026-12-21",
+ "valido_per": "ATP/WTA singolare, al meglio dei 3 set, partite senza ritiro; costruito su diretta.it 2022-2025 (24.218 partite), verificato su 2026 (5.988)",
+ "punto_di_vista": "L = giocatore che ha PERSO il 1° set. Il modello dà la probabilità che L vinca (match o 2° set). Per l'altro giocatore: 1 - p.",
+ "input": {
+  "lg": "ln(pL/(1-pL)); pL = probabilità prematch di L = mediana sui book italiani delle quote di chiusura vincente match senza margine (1/qL)/(1/qL+1/qA); limitare pL tra 0,03 e 0,97",
+  "s1_3/s1_4/s1_5/s1_TB": "game vinti da L nel 1° set: 3, 4, 5 (perso 7-5) o tie-break (6-7); 0-2 game = tutti 0",
+  "wta": "1 se WTA",
+  "q": "1 se qualificazione (dal nome del torneo, NON dalla colonna qualificazione: è sbagliata)",
+  "top": "1 se livello 1000, Slam o Finals",
+  "clay": "1 se terra",
+  "grass": "1 se erba",
+  "hold": "solo modelli _g21: L ha servito il 1° game del 2° set e l'ha tenuto",
+  "brk_for": "L ha strappato il servizio nel 1° game del 2° set",
+  "brk_ag": "L ha servito il 1° game del 2° set e l'ha perso (se l'avversario ha servito e tenuto: tutti e tre 0)"
+ },
+ "formula": "p = 1/(1+exp(-(intercetta + somma coef*input)))",
+ "soglia_valore": "valore se p * quota_live >= 1.05 (per l'altro giocatore: (1-p) * quota_live >= 1.05)",
+ "book_live": [
+  "Sisal",
+  "SNAI",
+  "Eurobet",
+  "GoldBet (= Lottomatica, Betflag, Planetwin365)",
+  "Betsson"
+ ],
+ "modelli": {
+  "match_after_s1": {
+   "mercato": "vincente match",
+   "momento": "fine 1° set",
+   "intercetta": -1.5416,
+   "coef": {
+    "lg": 0.9239,
+    "s1_3": 0.187,
+    "s1_4": 0.2066,
+    "s1_5": 0.214,
+    "s1_TB": 0.3072,
+    "wta": -0.0052,
+    "q": -0.0205,
+    "top": 0.0286,
+    "clay": 0.0181,
+    "grass": -0.0022
+   }
+  },
+  "match_after_g21": {
+   "mercato": "vincente match",
+   "momento": "dopo il 1° game del 2° set",
+   "intercetta": -1.8504,
+   "coef": {
+    "lg": 0.899,
+    "s1_3": 0.1703,
+    "s1_4": 0.1896,
+    "s1_5": 0.2342,
+    "s1_TB": 0.3133,
+    "wta": 0.0556,
+    "q": -0.0034,
+    "top": 0.0308,
+    "clay": 0.0296,
+    "grass": -0.0234,
+    "hold": 0.5694,
+    "brk_for": 0.7587,
+    "brk_ag": -0.4257
+   }
+  },
+  "set2_after_s1": {
+   "mercato": "vincente 2° set (oggi nessun book italiano live: solo per uso futuro/exchange)",
+   "momento": "fine 1° set",
+   "intercetta": -0.5618,
+   "coef": {
+    "lg": 0.7379,
+    "s1_3": 0.1238,
+    "s1_4": 0.2104,
+    "s1_5": 0.1743,
+    "s1_TB": 0.2634,
+    "wta": -0.0522,
+    "q": -0.0344,
+    "top": 0.0582,
+    "clay": 0.0356,
+    "grass": 0.0228
+   }
+  },
+  "set2_after_g21": {
+   "mercato": "vincente 2° set (oggi nessun book italiano live: solo per uso futuro/exchange)",
+   "momento": "dopo il 1° game del 2° set",
+   "intercetta": -0.9649,
+   "coef": {
+    "lg": 0.7182,
+    "s1_3": 0.0983,
+    "s1_4": 0.1883,
+    "s1_5": 0.1988,
+    "s1_TB": 0.2635,
+    "wta": 0.0248,
+    "q": -0.0097,
+    "top": 0.0644,
+    "clay": 0.052,
+    "grass": -0.0005,
+    "hold": 0.7619,
+    "brk_for": 1.136,
+    "brk_ag": -0.5106
+   }
+  }
+ }
+}
