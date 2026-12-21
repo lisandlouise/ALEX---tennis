@@ -35,8 +35,13 @@ MESE = YEAR = MONTH = None
 MAX_MIN = float(os.environ.get("MAX_MINUTI", "320"))
 PAUSE = float(os.environ.get("PAUSA", "1.0"))
 TE_PAUSE = float(os.environ.get("TE_PAUSA", "2.5"))    # TennisExplorer: piu' lento, per non farsi bloccare
+TE_PAUSE_VAR = float(os.environ.get("TE_PAUSA_VAR", "1.5"))
+BLOCCO_ORE = float(os.environ.get("BLOCCO_ORE", "0"))   # >0: se TE blocca, ci si ferma per queste ore
+MAX_MESI = int(os.environ.get("MAX_MESI", "0"))         # >0: al massimo questi mesi da lavorare per esecuzione
+PAUSA_FILE = pathlib.Path("data/done/_te_pausa.txt")
+BLOCKED = []
 TE_MIN_QUOTA = 0.5        # TE deve avere almeno meta' delle partite diretta (se diretta > 50)
-TE_TENTATIVI = 3
+TE_TENTATIVI = int(os.environ.get("TE_TENTATIVI", "3"))
 TE_TZ = int(os.environ.get("TE_FUSO", "1"))   # usato solo per "today/tomorrow"
 from zoneinfo import ZoneInfo
 TE_ZONE = ZoneInfo(os.environ.get("TE_ZONA", "Europe/Prague"))   # TennisExplorer: ora dell'Europa centrale, con ora legale
@@ -135,7 +140,18 @@ def pause():
 
 
 def te_pause():
-    time.sleep(TE_PAUSE + random.random() * 1.5)
+    time.sleep(TE_PAUSE + random.random() * TE_PAUSE_VAR)
+
+
+def te_blocked(why):
+    """TennisExplorer sembra bloccarci: si registra e (in modalita' lenta) ci si ferma per BLOCCO_ORE."""
+    if not BLOCKED:
+        log("BLOCCO TennisExplorer: %s" % why)
+        BLOCKED.append(why)
+        if BLOCCO_ORE > 0:
+            until = datetime.datetime.now(UTC) + datetime.timedelta(hours=BLOCCO_ORE)
+            PAUSA_FILE.parent.mkdir(parents=True, exist_ok=True)
+            PAUSA_FILE.write_text("%s %s\n" % (until.isoformat()[:16], why[:200]), encoding="utf-8")
 
 
 def fnum(x):
@@ -282,11 +298,14 @@ def te_ts(txt, match_dt):
 def te_day(tour, day):
     url = "%s/results/?type=%s-single&year=%d&month=%d&day=%d" % (TE, tour, day.year, day.month, day.day)
     st, html = http_get(url)
+    if st in (403, 429, 503):
+        te_blocked("pagina giorno %s %s: HTTP %s" % (tour, day, st))
     if st != 200:
         return st, []
     if "match-detail" not in html and ("result" not in html or len(html) < 20000):
         # pagina senza tabella risultati: possibile blocco (captcha o pagina vuota)
         log("TE %s %s: pagina senza risultati (%d caratteri)" % (tour, day, len(html)))
+        te_blocked("pagina giorno %s %s senza risultati (%d caratteri): %s" % (tour, day, len(html), strip(html)[:150]))
         return "vuota", []
     out, cur, seen = [], None, set()
     for m in re.finditer(r'href="(/([a-z0-9-]+)/(\d{4})/(?:atp|wta)-(?:men|women)/)"|href="/match-detail/\?id=(\d+)"', html):
@@ -339,8 +358,13 @@ def te_market_name(menu, head):
 
 def te_match(mid, meta):
     st, html = http_get("%s/match-detail/?id=%s" % (TE, mid))
+    if st in (403, 429, 503):
+        te_blocked("pagina partita %s: HTTP %s" % (mid, st))
     if st != 200:
         return {"id": mid, "errore": "HTTP %s" % st}
+    if 'class="plName"' not in html:
+        te_blocked("pagina partita %s senza giocatori (%d caratteri): %s" % (mid, len(html), strip(html)[:150]))
+        return {"id": mid, "errore": "pagina partita vuota (blocco?)"}
     head = re.search(r'<div class="box boxBasic lGray"><span class="upper">([^<]+)</span>,\s*(\d{2}):(\d{2})?(.*?)</div>', html, re.S)
     match_dt, rnd, surf = None, "", ""
     dm = None
@@ -945,22 +969,25 @@ def run_month(te_tour, di_tour):
     done_txt = done_path().read_text(encoding="utf-8") if done_path().exists() else ""
     m_di = re.search(r"diretta (\d+)", done_txt)
     m_te = re.search(r"TE (\d+)", done_txt)
-    te_missing = bool(m_di and m_te and int(m_di.group(1)) > 50 and int(m_te.group(1)) < TE_MIN_QUOTA * int(m_di.group(1)))
+    m_lk = re.search(r"collegate (\d+)", done_txt)
+    te_missing = bool(m_di and m_te and int(m_di.group(1)) > 50 and (
+        int(m_te.group(1)) < TE_MIN_QUOTA * int(m_di.group(1))
+        or (m_lk and int(m_lk.group(1)) < TE_MIN_QUOTA * int(m_di.group(1)))))
     solo_te = False
     if ("v%d" % TE_VERSION) in done_txt and os.environ.get("FORZA") != "1" and not os.environ.get("SOLO_USCITE"):
-        if te_missing and "TE mancante" not in done_txt:
+        if te_missing and ("TE mancante" not in done_txt or os.environ.get("RIPROVA_TE") == "1"):
             solo_te = True
             log("%s: TennisExplorer mancante, lo riscarico (diretta resta quella gia' salvata)" % MESE)
         else:
             log("%s gia' completo: salto" % MESE)
             return True
-    te_done = {k: v for k, v in load_jsonl(WORK / "te.jsonl").items() if v.get("v") == TE_VERSION}
+    te_done = {k: v for k, v in load_jsonl(WORK / "te.jsonl").items() if v.get("v") == TE_VERSION and v.get("g1")}
     di_done = di_from_csv() if solo_te else load_jsonl(WORK / "diretta.jsonl")
     te_err, di_err, te_days = [], [], []
     # --- elenco partite TE
     todo_te = []
     day = MONTH_START.date()
-    while day < MONTH_END.date() and not os.environ.get("SOLO_USCITE"):
+    while day < MONTH_END.date() and not os.environ.get("SOLO_USCITE") and not BLOCKED:
         for tour in ("atp", "wta"):
             st, ms = te_day(tour, day)
             keep = [m for m in ms if (m["slug_te"], m["anno"], m["circuito"]) in te_tour]
@@ -990,7 +1017,7 @@ def run_month(te_tour, di_tour):
     log("diretta: %d partite da scaricare (%d gia' fatte)" % (len(todo_di), len(di_done)))
     # --- scarico, alternando le fonti
     i = j = 0
-    while (i < len(todo_te) or j < len(todo_di)) and time_left():
+    while (i < len(todo_te) or j < len(todo_di)) and time_left() and not (BLOCKED and BLOCCO_ORE > 0):
         if i < len(todo_te):
             meta = todo_te[i]
             i += 1
@@ -1018,7 +1045,10 @@ def run_month(te_tour, di_tour):
     # controllo: TennisExplorer deve avere almeno meta' delle partite diretta
     te_flag = ""
     n_di_all = len(di_done)
-    if complete and n_di_all > 50 and len(te_done) < TE_MIN_QUOTA * n_di_all:
+    if BLOCKED:
+        complete = False
+    n_link_est = sum(1 for t in te_done.values() if t.get("g1"))
+    if complete and n_di_all > 50 and n_link_est < TE_MIN_QUOTA * n_di_all:
         n_try = te_attempts(add=True)
         if n_try >= TE_TENTATIVI:
             te_flag = " TE mancante (%d tentativi)" % n_try
@@ -1026,9 +1056,12 @@ def run_month(te_tour, di_tour):
                 MESE, len(te_done), n_di_all, n_try))
         else:
             complete = False
-            log("%s: TennisExplorer scarso (%d contro %d diretta), tentativo %d di %d: aspetto 40 minuti e riprovo" % (
-                MESE, len(te_done), n_di_all, n_try, TE_TENTATIVI))
-            if time_left(60):
+            log("%s: TennisExplorer scarso (%d contro %d diretta), tentativo %d di %d: %s" % (
+                MESE, len(te_done), n_di_all, n_try, TE_TENTATIVI,
+                "pausa di %g ore" % BLOCCO_ORE if BLOCCO_ORE > 0 else "aspetto 40 minuti e riprovo"))
+            if BLOCCO_ORE > 0:
+                te_blocked("%s: TE scarso (%d contro %d diretta)" % (MESE, len(te_done), n_di_all))
+            elif time_left(60):
                 time.sleep(40 * 60)
                 RETRY.append(MESE)
     if i < len(todo_te) or j < len(todo_di):
@@ -1100,6 +1133,29 @@ def run_month(te_tour, di_tour):
     return complete
 
 
+def te_check():
+    """Una richiesta di prova a TennisExplorer: scrive l'esito in data/reports/te_stato.md. False se bloccato."""
+    day = (datetime.datetime.now(UTC) - datetime.timedelta(days=30)).date()
+    url = "%s/results/?type=atp-single&year=%d&month=%d&day=%d" % (TE, day.year, day.month, day.day)
+    st, html = http_get(url, attempts=1)
+    ok = st == 200 and ("match-detail" in (html or "") or ("result" in (html or "") and len(html or "") >= 20000))
+    title = re.search(r"<title>(.*?)</title>", html or "", re.S)
+    line = "| %s | %s | %d | %s | %s | %s |" % (
+        datetime.datetime.now(UTC).strftime("%Y-%m-%d %H:%M"), st, len(html or ""), "ok" if ok else "BLOCCATO?",
+        strip(title.group(1))[:60] if title else "", "" if ok else strip(html or "")[:120].replace("|", "/"))
+    p = pathlib.Path("data/reports/te_stato.md")
+    old = p.read_text(encoding="utf-8").splitlines()[6:] if p.exists() else []
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("\n".join(["# TennisExplorer – prove di accesso da GitHub", "",
+                             "Una prova all'inizio di ogni esecuzione lenta (pagina risultati di 30 giorni fa).", "",
+                             "| Ora UTC | HTTP | caratteri | esito | titolo pagina | inizio del testo se bloccato |",
+                             "|---|---|---|---|---|---|", line] + old[:200]) + "\n", encoding="utf-8")
+    log("Prova TennisExplorer: HTTP %s, %d caratteri, %s" % (st, len(html or ""), "ok" if ok else "BLOCCATO?"))
+    if not ok:
+        te_blocked("prova iniziale: HTTP %s, %d caratteri" % (st, len(html or "")))
+    return ok
+
+
 def write_summary():
     """Tabella mese per mese da data/done (TE, diretta, collegate, stato)."""
     rows = []
@@ -1126,12 +1182,27 @@ def main():
     if mm:
         SIGN["v"] = mm.group(1)
     left = []
+    if BLOCCO_ORE > 0 and PAUSA_FILE.exists():
+        until = PAUSA_FILE.read_text(encoding="utf-8").split(" ", 1)[0]
+        if datetime.datetime.now(UTC).isoformat()[:16] < until:
+            log("TennisExplorer in pausa fino alle %s UTC: esco" % until)
+            write_summary()
+            return
+        PAUSA_FILE.unlink()
+    if BLOCCO_ORE > 0 and not te_check():
+        write_summary()
+        return
+    worked = 0
     for m in month_list():
         set_month(m)
-        if not time_left():
+        if not time_left() or BLOCKED or (MAX_MESI and worked >= MAX_MESI):
             left.append(m)
             continue
+        before = done_path().read_text(encoding="utf-8") if done_path().exists() else ""
         done = run_month(te_tour, di_tour)
+        after = done_path().read_text(encoding="utf-8") if done_path().exists() else ""
+        if before != after or not done:
+            worked += 1
         while not done and RETRY and RETRY[-1] == m and time_left(30):
             RETRY.pop()
             done = run_month(te_tour, di_tour)      # nuovo tentativo dopo l'attesa
