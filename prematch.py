@@ -51,7 +51,10 @@ AP_SOGLIA = float(os.environ.get("APERTURA_SOGLIA", "1.04"))     # quota x p_Pin
 AP_MAX = float(os.environ.get("APERTURA_MAX", "1.25"))           # oltre: probabile errore di quota
 AP_P_MIN = float(os.environ.get("APERTURA_P_MIN", "0.25"))       # sfavoriti estremi esclusi (negativi nello studio)
 AP_ORE = float(os.environ.get("APERTURA_ORE", "3"))              # si valuta nelle prime ore dopo l'apertura del book
-PIN_MAX_ETA_MIN = 90                                              # Pinnacle piu' vecchio di cosi': si aggiorna da TE
+PIN_MAX_ETA_MIN = 90
+UN_SOGLIA = float(os.environ.get("UNDER_SOGLIA", "1.02"))         # quota under book x p_under Pinnacle (stessa linea)
+UN_MAX = float(os.environ.get("UNDER_MAX", "1.20"))
+UN_ORE = float(os.environ.get("UNDER_ORE", "2"))                  # valutato nelle ultime ore prima dell'inizio (vicino alla chiusura)                                              # Pinnacle piu' vecchio di cosi': si aggiorna da TE
 CLONI = {"Lottomatica": "GoldBet", "BetflagIT": "GoldBet", "Planetwin365": "GoldBet"}
 mese.PAUSE = float(os.environ.get("PAUSA", "0.8"))
 
@@ -353,11 +356,64 @@ def opening_check(did, d, st, comp, partite, stato, day):
             log("AVVISO apertura: %s %s %.2f valore %.3f (%s)" % (book, gname, q, val, res))
 
 
+def under_check(did, d, st, comp, stato, day):
+    """Under totale game: quota under di un book italiano sulla stessa linea di Pinnacle (evento '(Games)')
+    x probabilita' under Pinnacle senza margine >= 1,02; una giocata per partita (la migliore), nelle ultime ore."""
+    if st.get("avviso_under") or not d.get("pin_id") or not d.get("inizio"):
+        return
+    h = (datetime.datetime.fromisoformat(d["inizio"]) - now()).total_seconds() / 3600
+    if not (0 < h <= UN_ORE):
+        return
+    tot = stato.get("pinnacle", {}).get("tot", {}).get(d["pin_id"])
+    if not tot:
+        return
+    lines, tp = tot
+    age = (now() - datetime.datetime.fromisoformat(tp)).total_seconds() / 60
+    if age > PIN_MAX_ETA_MIN:
+        return
+    pin = {round(l, 1): (o, u, mx) for l, o, u, mx in lines if l and o and u}
+    best = None
+    for book, v in comp.items():
+        for k, q in v.items():
+            mk, per, line, side = k.split("|")
+            if mk != "totale_game" or per != "match" or side != "2" or not q:
+                continue
+            try:
+                ln = round(float(line), 1)
+            except ValueError:
+                continue
+            if ln not in pin:
+                continue
+            o, u, mx = pin[ln]
+            pu = (1 / u) / (1 / o + 1 / u)
+            val = q * pu
+            if UN_SOGLIA <= val <= UN_MAX and (best is None or val > best[3]):
+                best = (book, ln, q, val, pu, o, u, mx)
+    if not best:
+        return
+    book, ln, q, val, pu, o, u, mx = best
+    st["avviso_under"] = {"book": book, "linea": ln, "quota": q}
+    clones = sorted(b for b in comp if CLONI.get(b, b) == CLONI.get(book, book))
+    msg = "\n".join(["📉 UNDER TOTALE GAME (giocata finta)", "%s – %s" % (d.get("g1"), d.get("g2")), (d.get("torneo") or "")[:70],
+                     "Inizio: %s UTC" % (d.get("inizio") or "")[:16].replace("T", " "), "",
+                     "%s: under %.1f a %.2f" % ("/".join(clones), ln, q),
+                     "Pinnacle stessa linea: over %.2f / under %.2f (max %s) → p under %.1f%%" % (o, u, mx, pu * 100),
+                     "Valore %+.1f%% (Pinnacle %d min fa)" % ((val - 1) * 100, age)])
+    res = telegram(msg)
+    rec = {"t": now().isoformat(), "id": did, "te_id": d.get("te_id"), "pin_id": d.get("pin_id"), "book": book, "gruppo": clones,
+           "linea": ln, "quota_under": q, "p_under_pinnacle": pu, "valore": round(val, 4), "pinnacle": [o, u, mx],
+           "eta_pinnacle_min": round(age), "inizio": d.get("inizio"), "partita": "%s – %s" % (d.get("g1"), d.get("g2")),
+           "torneo": d.get("torneo"), "telegram": res}
+    with open(DIR / "giocate_under.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
+    log("AVVISO under: %s %s under %.1f a %.2f valore %.3f (%s)" % (rec["partita"], book, ln, q, val, res))
+
+
 def close_alerts(partite, stato):
     """A inizio partita: quota di chiusura del book e di Pinnacle per le giocate finte (CLV). L'esito si unisce dallo storico."""
     t = now()
     for did, st in stato["diretta"].items():
-        if not st.get("avvisi") or st.get("chiuso"):
+        if not (st.get("avvisi") or st.get("avviso_under")) or st.get("chiuso"):
             continue
         d = partite["diretta"].get(did, {})
         if not d.get("inizio") or datetime.datetime.fromisoformat(d["inizio"]) > t:
@@ -368,6 +424,12 @@ def close_alerts(partite, stato):
         pp = pin_prob(d, stato, partite, t.strftime("%Y-%m-%d"), refresh_te=False)
         rec = {"t": t.isoformat(), "id": did, "chiusura_book": out,
                "pinnacle_chiusura": [pp[1], pp[2]] if pp else None, "p_pinnacle_chiusura_g1": pp[0] if pp else None}
+        au = st.get("avviso_under")
+        if au:
+            ln = au["linea"]
+            rec["under"] = {"linea": ln, "chiusura_book": {b: v.get("totale_game|match|%s|2" % ln) for b, v in books.items()
+                                                           if v.get("totale_game|match|%s|2" % ln)},
+                            "pinnacle_chiusura": stato.get("pinnacle", {}).get("tot", {}).get(d.get("pin_id"))}
         with open(DIR / "giocate_aperture_chiusure.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
 
@@ -394,8 +456,9 @@ def snapshot_round(partite, stato):
         st.setdefault("primo", st["t"])
         try:
             opening_check(did, d, st, comp, partite, stato, day)
+            under_check(did, d, st, comp, stato, day)
         except Exception:
-            log("ERRORE aperture: " + traceback.format_exc()[-400:])
+            log("ERRORE avvisi: " + traceback.format_exc()[-400:])
         n_di += 1
         if not time_left(5):
             break
@@ -482,6 +545,8 @@ def pinnacle_round(partite, stato):
                                      "ospite": e.get("away"), "inizio": e.get("starts"), "lega": e.get("league_name"), "p": norm})
             n_ch += 1
         pst["sig"][eid] = {"s": sig, "visto": t.isoformat(), "inizio": e.get("starts")}
+        if e.get("parent_id") and (norm.get("num_0") or {}).get("tot"):
+            pst.setdefault("tot", {})[str(e["parent_id"])] = [norm["num_0"]["tot"], t.isoformat()]
         ml = (norm.get("num_0") or {}).get("ml") or [None, None]
         if not e.get("parent_id") and ml[0] and ml[1]:
             pst.setdefault("ml", {})[eid] = [ml[0], ml[1], t.isoformat()]
@@ -500,6 +565,7 @@ def pinnacle_round(partite, stato):
     lim = (t - datetime.timedelta(days=3)).isoformat()
     pst["sig"] = {k: v for k, v in pst["sig"].items() if v.get("visto", "") >= lim}
     pst["ml"] = {k: v for k, v in pst.get("ml", {}).items() if v[2] >= lim}
+    pst["tot"] = {k: v for k, v in pst.get("tot", {}).items() if v[1] >= lim}
     log("Pinnacle: %d eventi ATP/WTA (con i '(Games)'), %d cambiati; richieste oggi %d/%d" % (len(evs), n_ch, pst["cnt"]["n"], PIN_CAP))
 
 
