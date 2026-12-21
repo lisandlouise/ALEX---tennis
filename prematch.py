@@ -21,6 +21,7 @@ Salva nel repository ogni 30 minuti (git). Non si ferma per un errore. Richiede 
 import datetime
 import gzip
 import json
+import math
 import os
 import pathlib
 import re
@@ -44,6 +45,14 @@ ORIZZONTE_H = 40          # si seguono le partite che iniziano entro 40 ore
 PIN_KEY = os.environ.get("PINNAPI_KEY", "").strip()
 PIN_CAP = int(os.environ.get("PINNAPI_CAP", "24"))     # richieste al giorno per il tennis (il piano gratuito ne ha 100 in tutto, NBA compresa)
 PIN_OGNI_MIN = int(os.environ.get("PINNAPI_OGNI_MIN", "60"))
+TOKEN = os.environ.get("TELEGRAM_TOKEN_TENNIS", "").strip()
+CHAT = os.environ.get("TELEGRAM_CHAT_ID_TENNIS", "").strip()
+AP_SOGLIA = float(os.environ.get("APERTURA_SOGLIA", "1.04"))     # quota x p_Pinnacle corretta
+AP_MAX = float(os.environ.get("APERTURA_MAX", "1.25"))           # oltre: probabile errore di quota
+AP_P_MIN = float(os.environ.get("APERTURA_P_MIN", "0.25"))       # sfavoriti estremi esclusi (negativi nello studio)
+AP_ORE = float(os.environ.get("APERTURA_ORE", "3"))              # si valuta nelle prime ore dopo l'apertura del book
+PIN_MAX_ETA_MIN = 90                                              # Pinnacle piu' vecchio di cosi': si aggiorna da TE
+CLONI = {"Lottomatica": "GoldBet", "BetflagIT": "GoldBet", "Planetwin365": "GoldBet"}
 mese.PAUSE = float(os.environ.get("PAUSA", "0.8"))
 
 
@@ -77,6 +86,25 @@ def append(day, name, obj):
     p.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(p, "at", encoding="utf-8") as f:
         f.write(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
+def telegram(text):
+    if not (TOKEN and CHAT):
+        return "spento"
+    try:
+        data = urllib.parse.urlencode({"chat_id": CHAT, "text": text}).encode()
+        with urllib.request.urlopen("https://api.telegram.org/bot%s/sendMessage" % TOKEN, data, timeout=20) as r:
+            return "ok" if r.status == 200 else "HTTP %s" % r.status
+    except Exception as e:
+        return "errore %s" % e
+
+
+def p_corretta(q1, q2):
+    """Pinnacle senza margine (proporzionale), poi correzione favorito-sfavorito (tennis-testa-a-testa-v1)."""
+    p = (1 / q1) / (1 / q1 + 1 / q2)
+    p = min(0.999, max(0.001, p))
+    z = 1.099 * math.log(p / (1 - p)) - 0.011
+    return 1 / (1 + math.exp(-z))
 
 
 # ------------------------------------------------------------- elenco partite
@@ -134,7 +162,7 @@ def di_upcoming():
     return out
 
 
-def refresh(partite):
+def refresh(partite, with_te=True):
     slugs = main_slugs()
     n_te = n_di = 0
     for d in di_upcoming():
@@ -142,7 +170,7 @@ def refresh(partite):
         old.update(d)
         partite["diretta"][d["id"]] = old
         n_di += 1
-    for off in (0, 1, 2):
+    for off in ((0, 1, 2) if with_te else ()):
         day = (now() + datetime.timedelta(days=off)).date()
         for tour in ("atp", "wta"):
             st, ms = te_upcoming(tour, day, slugs)
@@ -182,7 +210,7 @@ def interval_min(start_iso, te=False):
         return None
     if te:   # TennisExplorer: meno richieste (la pagina dice gia' l'orario dell'ultimo cambio), per non farsi bloccare
         return 20 if h <= 2 else 60 if h <= 6 else 120
-    return 10 if h <= 2 else 30 if h <= 6 else 60
+    return 10 if h <= 2 else 30     # diretta: ogni 30 minuti (le aperture dei book contano), ultime 2 ore ogni 10
 
 
 def due(stato, key, start_iso, te=False):
@@ -220,6 +248,130 @@ def changed(prev_sig, cur):
     return out
 
 
+def te_snapshot(tid, m, stato, day):
+    """Una fotografia TE di una partita. Ritorna 1/0 (righe scritte) oppure None se non riuscita."""
+    try:
+        r = mese.te_match(tid, m)
+    except Exception as e:
+        log("TE %s: %s" % (tid, e))
+        return None
+    time.sleep(2.0)
+    st = stato["te"].setdefault(tid, {"sig": {}})
+    st["t"] = now().isoformat()
+    if "errore" in r:
+        log("TE %s: %s" % (tid, r["errore"]))
+        return None
+    for k in ("inizio_utc", "g1", "g2", "g1_te", "g2_te", "turno"):
+        if r.get(k):
+            m[k] = r[k]
+    if m.get("inizio_utc") and datetime.datetime.fromisoformat(m["inizio_utc"]) <= now():
+        return None
+    odds = [o for o in r["odds"] if not o["dopo_inizio"]]
+    pin = {o["lato"]: o["chiusura"] for o in odds if o["bookmaker"] == "Pinnacle" and o["mercato"] == "vincente"}
+    if pin.get("1") and pin.get("2"):
+        st["pin"] = [pin["1"], pin["2"], st["t"]]
+    ch = changed(st["sig"], compact_te(odds))
+    if ch:
+        append(day, "te", {"t": st["t"], "id": tid, "b": ch})
+        return 1
+    return 0
+
+
+def pin_prob(d, stato, partite, day, refresh_te=True):
+    """Probabilita' Pinnacle (corretta) del giocatore 1 di diretta: dalla fonte piu' recente (TE o pinnapi)."""
+    cands = []
+    tid = d.get("te_id")
+    if tid and stato["te"].get(tid, {}).get("pin"):
+        q1, q2, t = stato["te"][tid]["pin"]
+        if d.get("invertiti"):
+            q1, q2 = q2, q1
+        cands.append((t, q1, q2, "via TennisExplorer"))
+    pid = d.get("pin_id")
+    ml = stato.get("pinnacle", {}).get("ml", {}).get(pid) if pid else None
+    if ml:
+        q1, q2, t = ml
+        if d.get("pin_inv"):
+            q1, q2 = q2, q1
+        cands.append((t, q1, q2, "via pinnapi"))
+    best = max(cands) if cands else None
+    age = (now() - datetime.datetime.fromisoformat(best[0])).total_seconds() / 60 if best else None
+    if (best is None or age > PIN_MAX_ETA_MIN) and refresh_te and tid and tid in partite["te"]:
+        if te_snapshot(tid, partite["te"][tid], stato, day) is not None:
+            return pin_prob(d, stato, partite, day, refresh_te=False)
+    if best is None or age > PIN_MAX_ETA_MIN or not best[1] or not best[2]:
+        return None
+    return p_corretta(best[1], best[2]), best[1], best[2], best[3], round(age)
+
+
+def opening_check(did, d, st, comp, partite, stato, day):
+    """Aperture dei book italiani sul vincente: orario della prima comparsa + avviso se c'e' valore."""
+    t = now()
+    ap = st.setdefault("aperti", {})
+    alerted = st.setdefault("avvisi", [])
+    cands = []
+    for book, v in comp.items():
+        q1, q2 = v.get("vincente|match||1"), v.get("vincente|match||2")
+        if not (q1 and q2):
+            continue
+        if book not in ap:
+            ap[book] = t.isoformat()
+            append(day, "aperture", {"t": ap[book], "id": did, "book": book, "q1": q1, "q2": q2,
+                                     "partita": "%s – %s" % (d.get("g1"), d.get("g2")), "inizio": d.get("inizio"),
+                                     "primo_controllo": st.get("n", 0) <= 1})
+        if (t - datetime.datetime.fromisoformat(ap[book])).total_seconds() <= AP_ORE * 3600:
+            cands.append((book, q1, q2))
+    if not cands:
+        return
+    pp = pin_prob(d, stato, partite, day)
+    if not pp:
+        return
+    p1, pq1, pq2, fonte, age = pp
+    for book, q1, q2 in cands:
+        grp = CLONI.get(book, book)
+        for side, q, p in (("1", q1, p1), ("2", q2, 1 - p1)):
+            key = "%s|%s" % (grp, side)
+            val = q * p
+            if key in alerted or p < AP_P_MIN or not (AP_SOGLIA <= val <= AP_MAX):
+                continue
+            alerted.append(key)
+            gname = d.get("g1") if side == "1" else d.get("g2")
+            clones = sorted(b for b in comp if CLONI.get(b, b) == grp)
+            msg = "\n".join(["📈 APERTURA CON VALORE (giocata finta)", "%s – %s" % (d.get("g1"), d.get("g2")),
+                             (d.get("torneo") or "")[:70], "Inizio: %s UTC" % (d.get("inizio") or "")[:16].replace("T", " "), "",
+                             "%s: %s a %.2f" % ("/".join(clones), gname, q),
+                             "Quota giusta (Pinnacle corretto): %.2f → valore %+.1f%%" % (1 / p, (val - 1) * 100),
+                             "Pinnacle %.2f / %.2f (%s, %d min fa)" % (pq1, pq2, fonte, age),
+                             "Apertura del book: %s UTC" % ap[book][11:16]])
+            res = telegram(msg)
+            rec = {"t": t.isoformat(), "id": did, "te_id": d.get("te_id"), "pin_id": d.get("pin_id"), "book": book,
+                   "gruppo": clones, "lato": side, "giocatore": gname, "quota": q, "p_pinnacle": p, "valore": round(val, 4),
+                   "pinnacle": [pq1, pq2], "fonte": fonte, "eta_pinnacle_min": age, "apertura_book": ap[book],
+                   "inizio": d.get("inizio"), "partita": "%s – %s" % (d.get("g1"), d.get("g2")), "torneo": d.get("torneo"),
+                   "telegram": res}
+            with open(DIR / "giocate_aperture.jsonl", "a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
+            log("AVVISO apertura: %s %s %.2f valore %.3f (%s)" % (book, gname, q, val, res))
+
+
+def close_alerts(partite, stato):
+    """A inizio partita: quota di chiusura del book e di Pinnacle per le giocate finte (CLV). L'esito si unisce dallo storico."""
+    t = now()
+    for did, st in stato["diretta"].items():
+        if not st.get("avvisi") or st.get("chiuso"):
+            continue
+        d = partite["diretta"].get(did, {})
+        if not d.get("inizio") or datetime.datetime.fromisoformat(d["inizio"]) > t:
+            continue
+        st["chiuso"] = t.isoformat()
+        books = {b: json.loads(sig) for b, sig in st.get("sig", {}).items()}
+        out = {b: [v.get("vincente|match||1"), v.get("vincente|match||2")] for b, v in books.items()}
+        pp = pin_prob(d, stato, partite, t.strftime("%Y-%m-%d"), refresh_te=False)
+        rec = {"t": t.isoformat(), "id": did, "chiusura_book": out,
+               "pinnacle_chiusura": [pp[1], pp[2]] if pp else None, "p_pinnacle_chiusura_g1": pp[0] if pp else None}
+        with open(DIR / "giocate_aperture_chiusure.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
 def snapshot_round(partite, stato):
     t = now()
     day = t.strftime("%Y-%m-%d")
@@ -234,38 +386,27 @@ def snapshot_round(partite, stato):
         st["n"] = st.get("n", 0) + 1
         if kind != "ok":
             continue
-        ch = changed(st["sig"], compact_di(rows))
+        comp = compact_di(rows)
+        ch = changed(st["sig"], comp)
         if ch:
             append(day, "diretta", {"t": st["t"], "id": did, "b": ch})
             n_rows += 1
         st.setdefault("primo", st["t"])
+        try:
+            opening_check(did, d, st, comp, partite, stato, day)
+        except Exception:
+            log("ERRORE aperture: " + traceback.format_exc()[-400:])
         n_di += 1
         if not time_left(5):
             break
     for tid, m in sorted(partite["te"].items(), key=lambda kv: kv[1].get("inizio_utc") or ""):
         if not due(stato["te"], tid, m.get("inizio_utc") or (now() + datetime.timedelta(hours=12)).isoformat(), te=True):
             continue
-        try:
-            r = mese.te_match(tid, m)
-        except Exception as e:
-            log("TE %s: %s" % (tid, e))
+        r = te_snapshot(tid, m, stato, day)
+        if r is None:
             continue
-        time.sleep(2.0)
-        st = stato["te"].setdefault(tid, {"sig": {}})
-        st["t"] = now().isoformat()
-        if "errore" in r:
-            log("TE %s: %s" % (tid, r["errore"]))
-            continue
-        for k in ("inizio_utc", "g1", "g2", "g1_te", "g2_te", "turno"):
-            if r.get(k):
-                m[k] = r[k]
-        if m.get("inizio_utc") and datetime.datetime.fromisoformat(m["inizio_utc"]) <= now():
-            continue
-        ch = changed(st["sig"], compact_te([o for o in r["odds"] if not o["dopo_inizio"]]))
-        if ch:
-            append(day, "te", {"t": st["t"], "id": tid, "b": ch})
-            n_rows += 1
         n_te += 1
+        n_rows += r
         if not time_left(5):
             break
     if n_di or n_te:
@@ -341,8 +482,24 @@ def pinnacle_round(partite, stato):
                                      "ospite": e.get("away"), "inizio": e.get("starts"), "lega": e.get("league_name"), "p": norm})
             n_ch += 1
         pst["sig"][eid] = {"s": sig, "visto": t.isoformat(), "inizio": e.get("starts")}
+        ml = (norm.get("num_0") or {}).get("ml") or [None, None]
+        if not e.get("parent_id") and ml[0] and ml[1]:
+            pst.setdefault("ml", {})[eid] = [ml[0], ml[1], t.isoformat()]
+            for did, d in partite["diretta"].items():
+                if d.get("pin_id") or not d.get("inizio") or not e.get("starts"):
+                    continue
+                gap = abs((datetime.datetime.fromisoformat(d["inizio"]) - datetime.datetime.fromisoformat(
+                    e["starts"].replace("Z", "+00:00"))).total_seconds())
+                if gap > 36 * 3600:
+                    continue
+                a = mese.same_player(d["g1"], e.get("home", "")) and mese.same_player(d["g2"], e.get("away", ""))
+                b = mese.same_player(d["g1"], e.get("away", "")) and mese.same_player(d["g2"], e.get("home", ""))
+                if a or b:
+                    d["pin_id"], d["pin_inv"] = eid, int(b and not a)
+                    break
     lim = (t - datetime.timedelta(days=3)).isoformat()
     pst["sig"] = {k: v for k, v in pst["sig"].items() if v.get("visto", "") >= lim}
+    pst["ml"] = {k: v for k, v in pst.get("ml", {}).items() if v[2] >= lim}
     log("Pinnacle: %d eventi ATP/WTA (con i '(Games)'), %d cambiati; richieste oggi %d/%d" % (len(evs), n_ch, pst["cnt"]["n"], PIN_CAP))
 
 
@@ -384,15 +541,19 @@ def main():
         mese.SIGN["v"] = m.group(1)
     partite = load(DIR / "partite.json", {"diretta": {}, "te": {}})
     stato = load(DIR / "stato.json", {"diretta": {}, "te": {}})
-    last_refresh = last_save = 0
+    last_refresh = last_te = last_save = 0
     while time_left(3):
         try:
-            if time.time() - last_refresh > 3600 or PROVA:
-                refresh(partite)
+            if time.time() - last_refresh > 1200 or PROVA:      # nuove partite diretta ogni 20 minuti, TE ogni ora
+                with_te = time.time() - last_te > 3600 or PROVA
+                refresh(partite, with_te)
                 last_refresh = time.time()
+                if with_te:
+                    last_te = time.time()
                 dump(DIR / "partite.json", partite)
-            snapshot_round(partite, stato)
             pinnacle_round(partite, stato)
+            snapshot_round(partite, stato)
+            close_alerts(partite, stato)
             # stato: solo partite ancora seguite
             stato.setdefault("pinnacle", {"sig": {}, "cnt": {}})
             for src in ("diretta", "te"):
