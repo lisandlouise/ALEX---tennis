@@ -1,1 +1,2 @@
 [2026-12-22 10:22:05] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
+[2026-12-22 10:42:14] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
