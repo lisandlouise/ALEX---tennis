@@ -6,3 +6,4 @@
 [2026-12-23 15:39:09] TE 3400304: pagina partita vuota (blocco?)
 [2026-12-23 15:54:17] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
 [2026-12-23 16:14:38] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
+[2026-12-23 16:34:48] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
