@@ -32,6 +32,7 @@ import urllib.parse
 import urllib.request
 import traceback
 
+import bot_tennis
 import mese
 
 UTC = datetime.timezone.utc
@@ -345,7 +346,11 @@ def opening_check(did, d, st, comp, partite, stato, day):
                              "Quota giusta (Pinnacle corretto): %.2f → valore %+.1f%%" % (1 / p, (val - 1) * 100),
                              "Pinnacle %.2f / %.2f (%s, %d min fa)" % (pq1, pq2, fonte, age),
                              "Apertura del book: %s UTC" % ap[book][11:16]])
-            res = telegram(msg)
+            stake, eur, pausa = bot_tennis.stake_text("TN_APERTURA")
+            msg += "\n" + stake
+            ref = "%s|%s|%d|%d" % (did, side, round(q * 100), round(p * 1000))
+            mid = bot_tennis.send(msg, None if pausa else bot_tennis.play_buttons("AP", ref))
+            res = "ok" if mid else ("spento" if not (TOKEN and CHAT) else "errore")
             rec = {"t": t.isoformat(), "id": did, "te_id": d.get("te_id"), "pin_id": d.get("pin_id"), "book": book,
                    "gruppo": clones, "lato": side, "giocatore": gname, "quota": q, "p_pinnacle": p, "valore": round(val, 4),
                    "pinnacle": [pq1, pq2], "fonte": fonte, "eta_pinnacle_min": age, "apertura_book": ap[book],
@@ -399,9 +404,13 @@ def under_check(did, d, st, comp, stato, day):
                      "%s: under %.1f a %.2f" % ("/".join(clones), ln, q),
                      "Pinnacle stessa linea: over %.2f / under %.2f (max %s) → p under %.1f%%" % (o, u, mx, pu * 100),
                      "Valore %+.1f%% (Pinnacle %d min fa)" % ((val - 1) * 100, age)])
-    res = telegram(msg)
+    stake, eur, pausa = bot_tennis.stake_text("TN_UNDER")
+    msg += "\n" + stake
+    ref = "%s|%d|%d|%d" % (did, round(ln * 10), round(q * 100), round(pu * 1000))
+    mid = bot_tennis.send(msg, None if pausa else bot_tennis.play_buttons("UN", ref))
+    res = "ok" if mid else ("spento" if not (TOKEN and CHAT) else "errore")
     rec = {"t": now().isoformat(), "id": did, "te_id": d.get("te_id"), "pin_id": d.get("pin_id"), "book": book, "gruppo": clones,
-           "linea": ln, "quota_under": q, "p_under_pinnacle": pu, "valore": round(val, 4), "pinnacle": [o, u, mx],
+           "puntata_suggerita": eur, "linea": ln, "quota_under": q, "p_under_pinnacle": pu, "valore": round(val, 4), "pinnacle": [o, u, mx],
            "eta_pinnacle_min": round(age), "inizio": d.get("inizio"), "partita": "%s – %s" % (d.get("g1"), d.get("g2")),
            "torneo": d.get("torneo"), "telegram": res}
     with open(DIR / "giocate_under.jsonl", "a", encoding="utf-8") as f:
