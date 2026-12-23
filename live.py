@@ -29,6 +29,7 @@ import traceback
 import urllib.parse
 import urllib.request
 
+import bot_tennis
 import mese
 
 UTC = datetime.timezone.utc
@@ -357,6 +358,9 @@ def save_git():
     sh(["git", "config", "user.name", "github-actions[bot]"])
     sh(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"])
     sh(["git", "add", str(DIR)])
+    for p in ("data/registro", "giocate_tutte.csv"):
+        if pathlib.Path(p).exists():
+            sh(["git", "add", p])
     if sh(["git", "diff", "--cached", "--quiet"]) == 0:
         return
     sh(["git", "commit", "-q", "-m", "Live tennis"])
@@ -385,7 +389,7 @@ def main():
     MODEL, TOP = load_model(), load_top()
     log("Modello: %s; tornei top: %d" % ((MODEL or {}).get("versione"), len(TOP)))
     log("Avvio: notifiche %s, filtro %s" % ("attive" if (NOTIFY and TOKEN and CHAT) else "spente", "tutti" if TUTTI else "ATP/WTA"))
-    last_list = last_save = 0
+    last_list = last_save = last_settle = 0
     tick = 0
     while time_left(2):
         lt = time.time()
@@ -481,6 +485,18 @@ def main():
             stato_p.write_text(json.dumps(dict(tracked, _salvato=now().isoformat()), ensure_ascii=False), encoding="utf-8")
         except Exception:
             log("ERRORE " + traceback.format_exc()[-600:])
+        # bot: pulsanti, risposte "book quota importo", comandi; esiti ogni 30 minuti; resoconti
+        try:
+            urgent = bot_tennis.handle_updates(log)
+            if time.time() - last_settle > 1800:
+                urgent |= bot_tennis.settle(mese, log)
+                last_settle = time.time()
+            urgent |= bot_tennis.reports(log)
+            if urgent:
+                save_git()
+                last_save = time.time()
+        except Exception:
+            log("ERRORE bot: " + traceback.format_exc()[-600:])
         tick += 1
         if time.time() - last_save > 1800:
             save_git()
