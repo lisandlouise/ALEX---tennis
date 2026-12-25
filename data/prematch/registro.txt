@@ -1,2 +1,5 @@
 [2026-12-25 05:12:59] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
 [2026-12-25 05:33:08] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
+[2026-12-25 05:53:16] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
+[2026-12-25 06:08:20] TE 3400304: pagina partita vuota (blocco?)
+[2026-12-25 06:13:40] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
