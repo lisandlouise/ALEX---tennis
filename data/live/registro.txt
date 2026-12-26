@@ -1,2 +1,2 @@
-[2026-12-26 06:56:07] Modello: 2026-12-21; tornei top: 35
-[2026-12-26 06:56:07] Avvio: notifiche attive, filtro ATP/WTA
+[2026-12-26 12:29:29] Modello: 2026-12-21; tornei top: 35
+[2026-12-26 12:29:29] Avvio: notifiche attive, filtro ATP/WTA
