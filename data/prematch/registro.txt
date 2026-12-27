@@ -11,3 +11,5 @@
 [2026-12-26 22:54:57] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
 [2026-12-26 23:15:19] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
 [2026-12-26 23:35:28] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
+[2026-12-26 23:55:34] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
+[2026-12-27 00:15:56] Elenco: diretta 0, TE 0 (in seguimento: diretta 0, TE 1)
