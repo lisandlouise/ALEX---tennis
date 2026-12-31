@@ -7,3 +7,13 @@
 [2026-12-31 23:09:33] Fotografie: diretta 3, TE 0, righe con cambi 1
 [2026-12-31 23:14:34] Fotografie: diretta 1, TE 0, righe con cambi 0
 [2026-12-31 23:19:39] Fotografie: diretta 3, TE 0, righe con cambi 1
+[2026-12-31 23:24:43] Fotografie: diretta 1, TE 0, righe con cambi 0
+[2026-12-31 23:29:51] Elenco: diretta 12, TE 0 (in seguimento: diretta 12, TE 1)
+[2026-12-31 23:29:56] Fotografie: diretta 3, TE 0, righe con cambi 0
+[2026-12-31 23:34:57] Pinnacle: 22 eventi ATP/WTA (con i '(Games)'), 13 cambiati; richieste oggi 17/24
+[2026-12-31 23:35:20] TE 3400304: pagina partita vuota (blocco?)
+[2026-12-31 23:35:20] Fotografie: diretta 9, TE 0, righe con cambi 6
+[2026-12-31 23:40:27] Fotografie: diretta 3, TE 0, righe con cambi 0
+[2026-12-31 23:45:35] Fotografie: diretta 5, TE 0, righe con cambi 0
+[2026-12-31 23:50:55] Elenco: diretta 12, TE 0 (in seguimento: diretta 12, TE 1)
+[2026-12-31 23:51:01] Fotografie: diretta 3, TE 0, righe con cambi 1
