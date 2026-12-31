@@ -19,3 +19,6 @@
 [2026-12-31 19:58:07] Elenco: diretta 12, TE 0 (in seguimento: diretta 12, TE 1)
 [2026-12-31 19:58:33] Fotografie: diretta 12, TE 0, righe con cambi 4
 [2026-12-31 20:19:00] Elenco: diretta 12, TE 0 (in seguimento: diretta 12, TE 1)
+[2026-12-31 20:29:03] Pinnacle: 22 eventi ATP/WTA (con i '(Games)'), 9 cambiati; richieste oggi 14/24
+[2026-12-31 20:29:30] Fotografie: diretta 12, TE 0, righe con cambi 9
+[2026-12-31 20:39:39] Elenco: diretta 12, TE 0 (in seguimento: diretta 12, TE 1)
