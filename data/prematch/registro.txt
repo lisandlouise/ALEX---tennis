@@ -13,3 +13,4 @@
 [2026-12-31 09:11:18] Elenco: diretta 12, TE 0 (in seguimento: diretta 12, TE 1)
 [2026-12-31 09:11:18] Pinnacle: 0 eventi ATP/WTA (con i '(Games)'), 0 cambiati; richieste oggi 3/24
 [2026-12-31 09:11:44] TE 3400304: pagina partita vuota (blocco?)
+[2026-12-31 09:31:54] Elenco: diretta 12, TE 0 (in seguimento: diretta 12, TE 1)
