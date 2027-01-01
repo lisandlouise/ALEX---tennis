@@ -11,3 +11,6 @@
 [2027-01-01 03:08:05] Nuova partita: Kokkinis T. – Bronzetti L. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
 [2027-01-01 03:20:05] FINE 1° SET Sobolieva A. – Noha Akugue N. 7-6, telegram ok
 [2027-01-01 03:20:12] FINE 1° SET Zhang S. – Hunter S. 6-3, telegram ok
+[2027-01-01 03:32:29] Fine partita: Kudermetova P. – Sramkova R.
+[2027-01-01 03:45:33] Nuova partita: Wan M. – Yaneva E. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 1 book
+[2027-01-01 03:47:11] FINE 1° SET Kokkinis T. – Bronzetti L. 4-6, telegram ok
