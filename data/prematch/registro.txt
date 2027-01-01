@@ -31,3 +31,6 @@
 [2027-01-01 09:30:09] Fotografie: diretta 1, TE 0, righe con cambi 1
 [2027-01-01 09:35:32] Elenco: diretta 69, TE 0 (in seguimento: diretta 63, TE 1)
 [2027-01-01 09:36:12] Fotografie: diretta 22, TE 0, righe con cambi 13
+[2027-01-01 09:41:42] Fotografie: diretta 2, TE 0, righe con cambi 2
+[2027-01-01 09:47:04] Fotografie: diretta 1, TE 0, righe con cambi 1
+[2027-01-01 09:52:08] TE 3400304: pagina partita vuota (blocco?)
