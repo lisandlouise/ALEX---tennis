@@ -6,3 +6,6 @@
 [2027-01-01 22:34:33] FINE 1° SET Friedsam A-L. – Siskova A. 1-6, telegram ok
 [2027-01-01 22:51:36] FINE 1° SET Stoiana M. – Gorgodze E. 6-3, telegram ok
 [2027-01-01 22:52:06] FINE 1° SET Maristany G. – Tse E. 6-3, telegram ok
+[2027-01-01 23:19:45] Fine partita: Friedsam A-L. – Siskova A.
+[2027-01-01 23:28:31] Fine partita: Stoiana M. – Gorgodze E.
+[2027-01-01 23:33:33] Nuova partita: Burillo Escorihuela I. – Hontama M. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
