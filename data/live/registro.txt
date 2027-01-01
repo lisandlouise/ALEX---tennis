@@ -4,3 +4,5 @@
 [2027-01-01 02:05:00] Fine partita: Zakharova A. – Begu I.
 [2027-01-01 02:14:59] FINE 1° SET Oliynykova O. – Gadecki O. 2-6, telegram errore The read operation timed out
 [2027-01-01 02:16:51] Nuova partita: Sobolieva A. – Noha Akugue N. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
+[2027-01-01 02:35:07] FINE 1° SET Kudermetova P. – Sramkova R. 3-6, telegram ok
+[2027-01-01 02:41:42] Fine partita: Oliynykova O. – Gadecki O.
