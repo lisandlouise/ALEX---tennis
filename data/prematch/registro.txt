@@ -58,3 +58,12 @@
 [2027-01-01 19:45:24] Fotografie: diretta 1, TE 0, righe con cambi 1
 [2027-01-01 19:50:49] Elenco: diretta 69, TE 0 (in seguimento: diretta 63, TE 1)
 [2027-01-01 19:52:01] Fotografie: diretta 35, TE 0, righe con cambi 8
+[2027-01-01 19:57:28] Fotografie: diretta 13, TE 0, righe con cambi 3
+[2027-01-01 20:02:32] AVVISO under: Maristany G. – Tse E. Planetwin365 under 17.5 a 1.78 valore 1.050 (ok)
+[2027-01-01 20:02:35] Fotografie: diretta 3, TE 0, righe con cambi 1
+[2027-01-01 20:07:40] TE 3400304: pagina partita vuota (blocco?)
+[2027-01-01 20:07:40] Fotografie: diretta 1, TE 0, righe con cambi 0
+[2027-01-01 20:12:50] Elenco: diretta 69, TE 0 (in seguimento: diretta 63, TE 1)
+[2027-01-01 20:12:59] Fotografie: diretta 4, TE 0, righe con cambi 2
+[2027-01-01 20:18:00] Fotografie: diretta 1, TE 0, righe con cambi 0
+[2027-01-01 20:24:07] Fotografie: diretta 35, TE 0, righe con cambi 8
