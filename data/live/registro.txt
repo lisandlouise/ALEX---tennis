@@ -1,2 +1,6 @@
 [2027-01-01 18:32:55] Modello: 2026-12-21; tornei top: 35
 [2027-01-01 18:32:55] Avvio: notifiche attive, filtro ATP/WTA
+[2027-01-01 22:11:43] Nuova partita: Friedsam A-L. – Siskova A. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
+[2027-01-01 22:11:45] Nuova partita: Maristany G. – Tse E. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
+[2027-01-01 22:11:46] Nuova partita: Stoiana M. – Gorgodze E. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
+[2027-01-01 22:34:33] FINE 1° SET Friedsam A-L. – Siskova A. 1-6, telegram ok
