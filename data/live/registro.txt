@@ -1,2 +1,6 @@
 [2027-01-01 01:52:25] Modello: 2026-12-21; tornei top: 35
 [2027-01-01 01:52:25] Avvio: notifiche attive, filtro ATP/WTA
+[2027-01-01 01:58:36] Nuova partita: Kudermetova P. – Sramkova R. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
+[2027-01-01 02:05:00] Fine partita: Zakharova A. – Begu I.
+[2027-01-01 02:14:59] FINE 1° SET Oliynykova O. – Gadecki O. 2-6, telegram errore The read operation timed out
+[2027-01-01 02:16:51] Nuova partita: Sobolieva A. – Noha Akugue N. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
