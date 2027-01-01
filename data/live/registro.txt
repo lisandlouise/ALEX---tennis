@@ -1,27 +1,2 @@
-[2027-01-01 01:52:25] Modello: 2026-12-21; tornei top: 35
-[2027-01-01 01:52:25] Avvio: notifiche attive, filtro ATP/WTA
-[2027-01-01 01:58:36] Nuova partita: Kudermetova P. – Sramkova R. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
-[2027-01-01 02:05:00] Fine partita: Zakharova A. – Begu I.
-[2027-01-01 02:14:59] FINE 1° SET Oliynykova O. – Gadecki O. 2-6, telegram errore The read operation timed out
-[2027-01-01 02:16:51] Nuova partita: Sobolieva A. – Noha Akugue N. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
-[2027-01-01 02:35:07] FINE 1° SET Kudermetova P. – Sramkova R. 3-6, telegram ok
-[2027-01-01 02:41:42] Fine partita: Oliynykova O. – Gadecki O.
-[2027-01-01 02:54:53] Nuova partita: Zhang S. – Hunter S. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
-[2027-01-01 02:57:15] Fine partita: Burrage J. – Day K.
-[2027-01-01 03:08:05] Nuova partita: Kokkinis T. – Bronzetti L. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
-[2027-01-01 03:20:05] FINE 1° SET Sobolieva A. – Noha Akugue N. 7-6, telegram ok
-[2027-01-01 03:20:12] FINE 1° SET Zhang S. – Hunter S. 6-3, telegram ok
-[2027-01-01 03:32:29] Fine partita: Kudermetova P. – Sramkova R.
-[2027-01-01 03:45:33] Nuova partita: Wan M. – Yaneva E. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 1 book
-[2027-01-01 03:47:11] FINE 1° SET Kokkinis T. – Bronzetti L. 4-6, telegram ok
-[2027-01-01 03:58:01] Fine partita: Zhang S. – Hunter S.
-[2027-01-01 04:10:00] Fine partita: Sobolieva A. – Noha Akugue N.
-[2027-01-01 04:18:47] FINE 1° SET Wan M. – Yaneva E. 1-6, telegram ok
-[2027-01-01 04:23:47] Nuova partita: Teichmann J. – Kawa K. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
-[2027-01-01 04:25:55] Fine partita: Kokkinis T. – Bronzetti L.
-[2027-01-01 04:31:11] Nuova partita: Timofeeva M. – Kostovic T. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
-[2027-01-01 05:03:26] FINE 1° SET Teichmann J. – Kawa K. 6-4, telegram ok
-[2027-01-01 05:25:08] Fine partita: Wan M. – Yaneva E.
-[2027-01-01 05:34:30] FINE 1° SET Timofeeva M. – Kostovic T. 7-6, telegram ok
-[2027-01-01 06:13:29] Fine partita: Teichmann J. – Kawa K.
-[2027-01-01 07:08:29] Fine partita: Timofeeva M. – Kostovic T.
+[2027-01-01 07:25:49] Modello: 2026-12-21; tornei top: 35
+[2027-01-01 07:25:49] Avvio: notifiche attive, filtro ATP/WTA
