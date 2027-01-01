@@ -1,13 +1,2 @@
-[2026-12-31 20:19:00] Modello: 2026-12-21; tornei top: 35
-[2026-12-31 20:19:00] Avvio: notifiche attive, filtro ATP/WTA
-[2027-01-01 00:11:33] Nuova partita: Sasnovich A. – Inglis M. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
-[2027-01-01 00:15:18] Nuova partita: Burrage J. – Day K. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
-[2027-01-01 00:15:21] Nuova partita: Cabrera L. – Liutova K. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
-[2027-01-01 00:18:53] Nuova partita: Zakharova A. – Begu I. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 11 book
-[2027-01-01 00:51:31] FINE 1° SET Sasnovich A. – Inglis M. 6-1, telegram ok
-[2027-01-01 01:01:44] FINE 1° SET Cabrera L. – Liutova K. 7-5, telegram ok
-[2027-01-01 01:15:38] FINE 1° SET Zakharova A. – Begu I. 4-6, telegram ok
-[2027-01-01 01:25:42] FINE 1° SET Burrage J. – Day K. 6-7, telegram ok
-[2027-01-01 01:34:36] Fine partita: Sasnovich A. – Inglis M.
-[2027-01-01 01:44:09] Fine partita: Cabrera L. – Liutova K.
-[2027-01-01 01:45:15] Nuova partita: Oliynykova O. – Gadecki O. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
+[2027-01-01 01:52:25] Modello: 2026-12-21; tornei top: 35
+[2027-01-01 01:52:25] Avvio: notifiche attive, filtro ATP/WTA
