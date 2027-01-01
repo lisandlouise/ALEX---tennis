@@ -8,3 +8,12 @@
 [2027-01-01 21:34:23] Pinnacle: 60 eventi ATP/WTA (con i '(Games)'), 40 cambiati; richieste oggi 21/24
 [2027-01-01 21:34:48] Fotografie: diretta 13, TE 0, righe con cambi 9
 [2027-01-01 21:40:00] Fotografie: diretta 6, TE 0, righe con cambi 3
+[2027-01-01 21:45:05] Fotografie: diretta 1, TE 0, righe con cambi 0
+[2027-01-01 21:50:14] Elenco: diretta 69, TE 0 (in seguimento: diretta 63, TE 1)
+[2027-01-01 21:50:29] Fotografie: diretta 7, TE 0, righe con cambi 2
+[2027-01-01 21:55:31] Fotografie: diretta 1, TE 0, righe con cambi 0
+[2027-01-01 22:01:42] Fotografie: diretta 36, TE 0, righe con cambi 7
+[2027-01-01 22:07:02] Fotografie: diretta 10, TE 0, righe con cambi 4
+[2027-01-01 22:12:25] Elenco: diretta 69, TE 0 (in seguimento: diretta 63, TE 1)
+[2027-01-01 22:12:44] TE 3400304: pagina partita vuota (blocco?)
+[2027-01-01 22:12:44] Fotografie: diretta 8, TE 0, righe con cambi 4
