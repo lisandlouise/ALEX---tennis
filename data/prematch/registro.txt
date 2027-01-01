@@ -68,3 +68,14 @@
 [2027-01-01 03:16:43] Fotografie: diretta 2, TE 0, righe con cambi 0
 [2027-01-01 03:21:45] Fotografie: diretta 1, TE 0, righe con cambi 0
 [2027-01-01 03:26:51] Fotografie: diretta 2, TE 0, righe con cambi 0
+[2027-01-01 03:31:55] Fotografie: diretta 1, TE 0, righe con cambi 0
+[2027-01-01 03:37:01] Elenco: diretta 35, TE 0 (in seguimento: diretta 35, TE 1)
+[2027-01-01 03:37:04] Fotografie: diretta 2, TE 0, righe con cambi 1
+[2027-01-01 03:42:04] Pinnacle: 6 eventi ATP/WTA (con i '(Games)'), 3 cambiati; richieste oggi 4/24
+[2027-01-01 03:42:09] TE 3400304: pagina partita vuota (blocco?)
+[2027-01-01 03:42:09] Fotografie: diretta 1, TE 0, righe con cambi 0
+[2027-01-01 03:47:12] AVVISO under: Wan M. – Yaneva E. WilliamHill.it under 20.5 a 1.85 valore 1.068 (ok)
+[2027-01-01 03:47:13] Fotografie: diretta 2, TE 0, righe con cambi 1
+[2027-01-01 03:52:15] Fotografie: diretta 1, TE 0, righe con cambi 0
+[2027-01-01 03:57:33] Elenco: diretta 53, TE 0 (in seguimento: diretta 47, TE 1)
+[2027-01-01 03:57:58] Fotografie: diretta 1, TE 0, righe con cambi 1
