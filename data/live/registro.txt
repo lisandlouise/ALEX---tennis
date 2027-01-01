@@ -6,3 +6,8 @@
 [2027-01-01 02:16:51] Nuova partita: Sobolieva A. – Noha Akugue N. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
 [2027-01-01 02:35:07] FINE 1° SET Kudermetova P. – Sramkova R. 3-6, telegram ok
 [2027-01-01 02:41:42] Fine partita: Oliynykova O. – Gadecki O.
+[2027-01-01 02:54:53] Nuova partita: Zhang S. – Hunter S. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
+[2027-01-01 02:57:15] Fine partita: Burrage J. – Day K.
+[2027-01-01 03:08:05] Nuova partita: Kokkinis T. – Bronzetti L. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
+[2027-01-01 03:20:05] FINE 1° SET Sobolieva A. – Noha Akugue N. 7-6, telegram ok
+[2027-01-01 03:20:12] FINE 1° SET Zhang S. – Hunter S. 6-3, telegram ok
