@@ -1,2 +1,5 @@
 [2027-01-01 04:23:59] Elenco: diretta 54, TE 0 (in seguimento: diretta 48, TE 1)
 [2027-01-01 04:24:01] Fotografie: diretta 1, TE 0, righe con cambi 0
+[2027-01-01 04:34:31] Fotografie: diretta 1, TE 0, righe con cambi 0
+[2027-01-01 04:44:40] Elenco: diretta 55, TE 0 (in seguimento: diretta 49, TE 1)
+[2027-01-01 04:44:40] Pinnacle: 0 eventi ATP/WTA (con i '(Games)'), 0 cambiati; richieste oggi 5/24
