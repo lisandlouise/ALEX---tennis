@@ -7,3 +7,7 @@
 [2027-01-01 00:51:31] FINE 1° SET Sasnovich A. – Inglis M. 6-1, telegram ok
 [2027-01-01 01:01:44] FINE 1° SET Cabrera L. – Liutova K. 7-5, telegram ok
 [2027-01-01 01:15:38] FINE 1° SET Zakharova A. – Begu I. 4-6, telegram ok
+[2027-01-01 01:25:42] FINE 1° SET Burrage J. – Day K. 6-7, telegram ok
+[2027-01-01 01:34:36] Fine partita: Sasnovich A. – Inglis M.
+[2027-01-01 01:44:09] Fine partita: Cabrera L. – Liutova K.
+[2027-01-01 01:45:15] Nuova partita: Oliynykova O. – Gadecki O. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
