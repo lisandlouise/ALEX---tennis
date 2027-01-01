@@ -26,6 +26,7 @@ import re
 import subprocess
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 import urllib.parse
 import urllib.request
 
@@ -119,7 +120,11 @@ def prematch_close(eid, hp, ap):
 
 def live_odds(eid, bid):
     q = "?_hash=ole2&eventId=%s&bookmakerId=%d&betType=HOME_AWAY&betScope=FULL_TIME" % (eid, bid)
-    st, txt = mese.http_get(LIVE_URL + q, {"Origin": mese.DI, "Referer": mese.DI + "/", "Accept": "application/json"}, attempts=1)
+    hd = {"Origin": mese.DI, "Referer": mese.DI + "/", "Accept": "application/json", "Cache-Control": "no-cache"}
+    # parametro in piu' per non ricevere una copia vecchia dalla cache; se il servizio lo rifiuta, senza
+    st, txt = mese.http_get(LIVE_URL + q + "&_=%d" % int(time.time() * 1000), hd, timeout=15, attempts=1)
+    if st != 200:
+        st, txt = mese.http_get(LIVE_URL + q, hd, timeout=15, attempts=1)
     if st != 200:
         return None
     try:
@@ -135,14 +140,66 @@ def live_odds(eid, bid):
 
 
 def all_live_odds(m):
+    """Legge tutti i book in parallelo (stesso istante) e annota per ciascuno l'ora di lettura e dell'ultimo cambio."""
     out = {}
-    for bid, name in BOOKS_IT.items():
-        v = live_odds(m["id"], bid)
+    with ThreadPoolExecutor(max_workers=len(BOOKS_IT)) as ex:
+        res = dict(zip(BOOKS_IT.values(), ex.map(lambda bid: live_odds(m["id"], bid), BOOKS_IT)))
+    t = time.time()
+    hist = m.setdefault("qstor", {})
+    for name, v in res.items():
         if v and v["q1"] and v["q2"]:
             if v["p1"] and m.get("hp") and v["p1"] != m["hp"]:      # ordine dei giocatori invertito
                 v["q1"], v["q2"] = v["q2"], v["q1"]
+            key = [v["q1"], v["q2"], v["attive"]]
+            old = hist.get(name)
+            if not old or old[:3] != key:
+                hist[name] = key + [t, int(bool(old))]         # [q1, q2, attive, ora del cambio, cambio visto?]
+            v["letta"] = round(t)
+            v["cambio"] = round(hist[name][3])
+            v["cambio_visto"] = hist[name][4]
             out[name] = v
     return out
+
+
+GRUPPO_CLONI = ["GoldBet", "Lottomatica", "Betflag", "Planetwin"]
+MAX_ETA_LETTURA = 30        # secondi
+MAX_SCARTO = 0.10           # 10 punti di probabilita' dalla mediana
+VALORE_ERRORE = 1.25        # oltre: probabile errore dati
+
+
+def p_imp(q1, q2):
+    return (1 / q1) / (1 / q1 + 1 / q2)
+
+
+def clean_odds(od, t=None):
+    """Quote usabili per la valutazione: attive, lette da <=30 s, una sola per i cloni (la cambiata piu' di recente),
+    coerenti con la mediana (entro 10 punti). Ritorna (buone, scartate{book: motivo}, avvisi)."""
+    t = t or time.time()
+    buone, scart, avvisi = {}, {}, []
+    for b, v in (od or {}).items():
+        if not v.get("attive"):
+            scart[b] = "sospesa"
+        elif v.get("letta") is not None and t - v["letta"] > MAX_ETA_LETTURA:
+            scart[b] = "vecchia"
+        else:
+            buone[b] = v
+    cl = [b for b in GRUPPO_CLONI if b in buone]
+    if len(cl) > 1:
+        if len({(buone[b]["q1"], buone[b]["q2"]) for b in cl}) > 1:
+            avvisi.append("cloni diversi tra loro: " + ", ".join("%s %.2f/%.2f" % (b, buone[b]["q1"], buone[b]["q2"]) for b in cl))
+        keep = max(cl, key=lambda b: (buone[b].get("cambio") or 0, -GRUPPO_CLONI.index(b)))
+        for b in cl:
+            if b != keep:
+                scart[b] = "clone (usata %s)" % keep
+                del buone[b]
+    if len(buone) >= 2:
+        med = median([p_imp(v["q1"], v["q2"]) for v in buone.values()])
+        for b in list(buone):
+            v = buone[b]
+            if abs(p_imp(v["q1"], v["q2"]) - med) > MAX_SCARTO:
+                scart[b] = "fuori linea (%d punti dalla mediana)" % round(100 * abs(p_imp(v["q1"], v["q2"]) - med))
+                del buone[b]
+    return buone, scart, avvisi
 
 
 def set_done(a, b):
@@ -244,12 +301,11 @@ def evaluate(m, s1, od, game=None):
     if p is None:
         return {"motivo": "modello non disponibile"}
     prob = {L: p, ("2" if L == "1" else "1"): 1 - p}
-    out = {"L": L, "input": x, "p": prob, "migliore": {}, "valore": {}}
+    buone, scart, avvisi = clean_odds(od)
+    out = {"L": L, "input": x, "p": prob, "migliore": {}, "valore": {}, "scartate": scart, "avvisi": avvisi, "errore": []}
     for side in ("1", "2"):
         best = None
-        for bk, v in (od or {}).items():
-            if not v["attive"]:
-                continue
+        for bk, v in buone.items():
             q = v["q1"] if side == "1" else v["q2"]
             if q and (best is None or q > best[1]):
                 best = (bk, q)
@@ -257,17 +313,29 @@ def evaluate(m, s1, od, game=None):
             out["migliore"][side] = best
             out["valore"][side] = round(prob[side] * best[1], 3)
     soglia = 1.05
-    out["lato_valore"] = [sd for sd, v in out["valore"].items() if v >= soglia]
+    out["errore"] = [sd for sd, v in out["valore"].items() if v > VALORE_ERRORE]
+    out["lato_valore"] = [sd for sd, v in out["valore"].items() if soglia <= v <= VALORE_ERRORE]
     return out
 
 
+def eta(v, t=None):
+    t = t or time.time()
+    if not v.get("cambio_visto"):
+        return "nessun cambio visto"
+    d = int(t - v["cambio"])
+    return "cambiata %s fa" % ("%d s" % d if d < 120 else "%d min" % (d // 60))
+
+
 def odds_line(od, side=None):
-    parts = []
-    for b, v in od.items():
-        if b in CLONI:
-            continue
-        name = "GoldBet (+cloni)" if b == "GoldBet" else b
-        parts.append("%s %.2f/%.2f%s" % (name, v["q1"], v["q2"], "" if v["attive"] else " (sospesa)"))
+    buone, scart, avvisi = clean_odds(od)
+    parts = ["%s %.2f/%.2f (%s)" % (b, v["q1"], v["q2"], eta(v)) for b, v in buone.items()]
+    nososp = [b for b, r in scart.items() if r != "sospesa"]
+    if nososp:
+        parts.append("Scartate: " + "; ".join("%s %.2f/%.2f %s" % (b, od[b]["q1"], od[b]["q2"], scart[b]) for b in nososp))
+    sosp = [b for b, r in scart.items() if r == "sospesa"]
+    if sosp:
+        parts.append("Sospese (non usate): " + ", ".join(sosp))
+    parts += ["⚠️ " + a for a in avvisi]
     return "\n".join(parts) if parts else "nessuna quota live"
 
 
@@ -281,9 +349,15 @@ def model_lines(m, ev):
         line = "%s: %d%% (giusta %.2f)" % (names[sd], round(p * 100), 1 / p)
         if sd in ev["migliore"]:
             bk, q = ev["migliore"][sd]
-            line += ", live %.2f %s → %.2f%s" % (q, bk, ev["valore"][sd], " ✅" if sd in ev["lato_valore"] else "")
+            line += ", live %.2f %s → %.2f%s" % (q, bk, ev["valore"][sd], " ✅" if sd in ev["lato_valore"] else
+                                                 " ⚠️ probabile errore dati" if sd in ev.get("errore", []) else "")
         L.append(line)
-    head = "✅ VALORE su %s" % " e ".join(names[s] for s in ev["lato_valore"]) if ev["lato_valore"] else "Nessun valore (serve probabilità × quota ≥ 1,05)"
+    if ev["lato_valore"]:
+        head = "✅ VALORE su %s" % " e ".join(names[s] for s in ev["lato_valore"])
+    elif ev.get("errore"):
+        head = "⚠️ Valore oltre 25%: probabile errore nelle quote, da ignorare"
+    else:
+        head = "Nessun valore (serve probabilità × quota ≥ 1,05)"
     return ["", "Modello:"] + L + [head]
 
 
@@ -319,10 +393,11 @@ def fake_bet(m, momento, s1, od, ev, res):
     rec = {"t": now().isoformat(), "id": m["id"], "momento": momento, "partita": "%s – %s" % (m["g1"], m["g2"]),
            "torneo": m["torneo"], "set1": list(s1), "pre_p1": p_pre(m), "pre": m.get("pre"),
            "modello": (MODEL or {}).get("versione"), "telegram": res,
-           "live": {b: [v["q1"], v["q2"], int(v["attive"])] for b, v in (od or {}).items()}}
+           "live": {b: [v["q1"], v["q2"], int(v["attive"]), v.get("cambio"), v.get("letta")] for b, v in (od or {}).items()}}
     if ev and "motivo" not in ev:
         rec.update({"L": ev["L"], "input": ev["input"], "p1": ev["p"]["1"], "migliore": ev["migliore"],
-                    "valore": ev["valore"], "lato_valore": ev["lato_valore"]})
+                    "valore": ev["valore"], "lato_valore": ev["lato_valore"], "errore": ev.get("errore", []),
+                    "scartate": ev.get("scartate", {}), "avvisi_quote": ev.get("avvisi", []), "filtro_quote": 1})
     else:
         rec["motivo"] = (ev or {}).get("motivo")
     p = DIR / "giocate_finte.jsonl"
@@ -371,6 +446,40 @@ def save_git():
 
 
 # ------------------------------------------------------------------ ciclo
+def rivaluta_vecchie():
+    """Una volta sola: le giocate finte registrate prima dei filtri sulle quote vengono ricalcolate con i filtri
+    (niente sospese, un solo clone, coerenza con la mediana, valore > 25% = errore dati). Il valore originale resta."""
+    p = DIR / "giocate_finte.jsonl"
+    if not p.exists():
+        return
+    rows, n = [], 0
+    for line in p.read_text(encoding="utf-8").splitlines():
+        try:
+            r = json.loads(line)
+        except Exception:
+            continue
+        if not r.get("filtro_quote") and "p1" in r and r.get("live"):
+            od = {b: {"q1": v[0], "q2": v[1], "attive": bool(v[2])} for b, v in r["live"].items() if v[0] and v[1]}
+            buone, scart, avvisi = clean_odds(od)
+            prob = {"1": r["p1"], "2": 1 - r["p1"]}
+            mig, val = {}, {}
+            for sd in ("1", "2"):
+                c = [(b, v["q1"] if sd == "1" else v["q2"]) for b, v in buone.items()]
+                if c:
+                    mig[sd] = max(c, key=lambda x: x[1])
+                    val[sd] = round(prob[sd] * mig[sd][1], 3)
+            r.update({"valore_orig": r.get("valore"), "lato_valore_orig": r.get("lato_valore"), "migliore": mig,
+                      "valore": val, "errore": [sd for sd, v in val.items() if v > VALORE_ERRORE],
+                      "lato_valore": [sd for sd, v in val.items() if 1.05 <= v <= VALORE_ERRORE],
+                      "scartate": scart, "avvisi_quote": avvisi, "filtro_quote": 2,
+                      "nota": "ricalcolata con i filtri sulle quote (ora di lettura non disponibile)"})
+            n += 1
+        rows.append(r)
+    if n:
+        p.write_text("".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in rows), encoding="utf-8")
+        log("Giocate finte ricalcolate con i filtri sulle quote: %d" % n)
+
+
 def main():
     st, html = mese.http_get(mese.DI + "/tennis/")
     mm = re.search(r"feed_sign[\"']?\s*[:=]\s*[\"']([A-Za-z0-9]{4,20})", html or "")
@@ -388,6 +497,10 @@ def main():
     global MODEL, TOP
     MODEL, TOP = load_model(), load_top()
     log("Modello: %s; tornei top: %d" % ((MODEL or {}).get("versione"), len(TOP)))
+    try:
+        rivaluta_vecchie()
+    except Exception:
+        log("ERRORE ricalcolo: " + traceback.format_exc()[-400:])
     log("Avvio: notifiche %s, filtro %s" % ("attive" if (NOTIFY and TOKEN and CHAT) else "spente", "tutti" if TUTTI else "ATP/WTA"))
     last_list = last_save = last_settle = 0
     tick = 0
