@@ -5,3 +5,6 @@
 [2027-01-01 04:44:40] Pinnacle: 0 eventi ATP/WTA (con i '(Games)'), 0 cambiati; richieste oggi 5/24
 [2027-01-01 05:05:17] Elenco: diretta 55, TE 0 (in seguimento: diretta 49, TE 1)
 [2027-01-01 05:25:44] Elenco: diretta 56, TE 0 (in seguimento: diretta 50, TE 1)
+[2027-01-01 05:46:19] Elenco: diretta 56, TE 0 (in seguimento: diretta 50, TE 1)
+[2027-01-01 05:46:19] Pinnacle: 0 eventi ATP/WTA (con i '(Games)'), 0 cambiati; richieste oggi 6/24
+[2027-01-01 05:46:25] TE 3400304: pagina partita vuota (blocco?)
