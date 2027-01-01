@@ -18,3 +18,5 @@
 [2027-01-01 04:10:00] Fine partita: Sobolieva A. – Noha Akugue N.
 [2027-01-01 04:18:47] FINE 1° SET Wan M. – Yaneva E. 1-6, telegram ok
 [2027-01-01 04:23:47] Nuova partita: Teichmann J. – Kawa K. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
+[2027-01-01 04:25:55] Fine partita: Kokkinis T. – Bronzetti L.
+[2027-01-01 04:31:11] Nuova partita: Timofeeva M. – Kostovic T. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 12 book
