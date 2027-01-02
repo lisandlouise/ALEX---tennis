@@ -54,3 +54,9 @@
 [2027-01-02 04:45:17] FINE 1° SET Zhang S. – Yaneva E. 6-4, telegram ok
 [2027-01-02 04:55:59] Fine partita: Pigato L. – Sorribes Tormo S.
 [2027-01-02 05:02:48] FINE 1° SET Mikulskyte J. – Arango E. 4-6, telegram ok
+[2027-01-02 05:13:47] FINE 1° SET Timofeeva M. – Teichmann J. 3-6, telegram ok
+[2027-01-02 05:15:58] Fine partita: Sramkova R. – Bronzetti L.
+[2027-01-02 05:19:43] Fine partita: Svajda Z. – Dimitrov G.
+[2027-01-02 05:31:00] Nuova partita: Mayo A. – Bonzi B. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
+[2027-01-02 05:31:01] Nuova partita: Sweeny D. – Harris L. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
+[2027-01-02 05:33:29] Fine partita: Zhang S. – Yaneva E.
