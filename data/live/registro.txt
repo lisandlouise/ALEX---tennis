@@ -4,3 +4,7 @@
 [2027-01-02 06:07:07] FINE 1° SET Sweeny D. – Harris L. 4-6, telegram ok
 [2027-01-02 06:14:05] FINE 1° SET Mayo A. – Bonzi B. 3-6, telegram ok
 [2027-01-02 06:24:39] FINE 1° SET Quinn E. – Hoole C. 7-5, telegram ok
+[2027-01-02 06:45:45] Fine partita: Mayo A. – Bonzi B.
+[2027-01-02 06:55:46] Fine partita: Sweeny D. – Harris L.
+[2027-01-02 07:00:47] Nuova partita: Gojo B. – Virtanen O. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
+[2027-01-02 07:03:17] Nuova partita: Shimabukuro S. – Basavareddy N. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
