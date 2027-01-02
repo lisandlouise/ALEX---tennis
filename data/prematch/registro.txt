@@ -56,3 +56,11 @@
 [2027-01-02 06:12:44] Fotografie: diretta 3, TE 0, righe con cambi 3
 [2027-01-02 06:17:47] Fotografie: diretta 2, TE 0, righe con cambi 1
 [2027-01-02 06:22:51] TE 3400304: pagina partita vuota (blocco?)
+[2027-01-02 06:27:56] Fotografie: diretta 2, TE 0, righe con cambi 2
+[2027-01-02 06:33:01] Elenco: diretta 84, TE 0 (in seguimento: diretta 81, TE 1)
+[2027-01-02 06:33:38] Fotografie: diretta 22, TE 0, righe con cambi 11
+[2027-01-02 06:38:41] Fotografie: diretta 2, TE 0, righe con cambi 1
+[2027-01-02 06:43:48] Fotografie: diretta 2, TE 0, righe con cambi 2
+[2027-01-02 06:48:52] Fotografie: diretta 2, TE 0, righe con cambi 1
+[2027-01-02 06:54:08] Elenco: diretta 86, TE 0 (in seguimento: diretta 83, TE 1)
+[2027-01-02 06:54:14] Fotografie: diretta 1, TE 0, righe con cambi 1
