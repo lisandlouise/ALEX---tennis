@@ -17,3 +17,5 @@
 [2027-01-02 08:03:18] Nuova partita: Droguet T. – Sekulic P. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
 [2027-01-02 08:09:31] Fine partita: Gojo B. – Virtanen O.
 [2027-01-02 08:09:31] Fine partita: Mikulskyte J. – Arango E.
+[2027-01-02 08:33:16] Fine partita: Shimabukuro S. – Basavareddy N.
+[2027-01-02 08:34:16] FINE 1° SET Droguet T. – Sekulic P. 6-1, telegram ok
