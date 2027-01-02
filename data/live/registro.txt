@@ -47,3 +47,6 @@
 [2027-01-02 03:53:28] Fine partita: Begu I. – Day K.
 [2027-01-02 03:55:59] Fine partita: Hewitt C. – Bu Y.
 [2027-01-02 04:07:16] Nuova partita: Zhang S. – Yaneva E. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
+[2027-01-02 04:09:44] Fine partita: Montgomery R. – Podoroska N.
+[2027-01-02 04:10:59] Nuova partita: Timofeeva M. – Teichmann J. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
+[2027-01-02 04:17:15] Nuova partita: Mikulskyte J. – Arango E. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
