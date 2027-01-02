@@ -82,3 +82,4 @@
 [2027-01-02 02:26:36] Fotografie: diretta 8, TE 0, righe con cambi 2
 [2027-01-02 02:32:00] Elenco: diretta 78, TE 0 (in seguimento: diretta 77, TE 1)
 [2027-01-02 02:32:07] Fotografie: diretta 3, TE 0, righe con cambi 0
+[2027-01-02 02:37:14] Fotografie: diretta 2, TE 0, righe con cambi 0
