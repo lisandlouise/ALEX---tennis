@@ -32,3 +32,10 @@
 [2027-01-02 02:27:14] Nuova partita: Fearnley J. – Muller A. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
 [2027-01-02 02:27:15] Nuova partita: Sramkova R. – Bronzetti L. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
 [2027-01-02 02:30:59] Nuova partita: Das A. – Jakupovic D. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 0 book
+[2027-01-02 02:46:18] FINE 1° SET Hewitt C. – Bu Y. 3-6, telegram ok
+[2027-01-02 02:49:43] Fine partita: Dolehide C. – Aksu A.
+[2027-01-02 02:56:47] FINE 1° SET Begu I. – Day K. 5-7, telegram ok
+[2027-01-02 02:59:43] Fine partita: Trungelliti M. – Purcell M.
+[2027-01-02 03:00:59] Nuova partita: Pigato L. – Sorribes Tormo S. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
+[2027-01-02 03:03:20] FINE 1° SET Das A. – Jakupovic D. 6-3, telegram ok
+[2027-01-02 03:04:31] FINE 1° SET Sramkova R. – Bronzetti L. 6-4, telegram ok
