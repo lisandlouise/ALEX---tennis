@@ -1,3 +1,10 @@
 [2027-01-02 00:06:10] Modello: 2026-12-21; tornei top: 35
 [2027-01-02 00:06:10] Giocate finte ricalcolate con i filtri sulle quote: 31
 [2027-01-02 00:06:10] Avvio: notifiche attive, filtro ATP/WTA
+[2027-01-02 00:12:28] Nuova partita: Kwon S. – Rocha H. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
+[2027-01-02 00:12:29] Nuova partita: Trungelliti M. – Purcell M. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
+[2027-01-02 00:12:30] Nuova partita: Gadecki O. – Noha Akugue N. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
+[2027-01-02 00:16:14] Nuova partita: Samuel T. – Travaglia S. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
+[2027-01-02 00:16:15] Nuova partita: Sasnovich A. – Cabrera L. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
+[2027-01-02 00:19:00] FINE 1° SET Grabher J. – Ku Y. 2-6, telegram ok
+[2027-01-02 00:36:06] FINE 1° SET Samuel T. – Travaglia S. 0-6, telegram ok
