@@ -11,3 +11,7 @@
 [2027-01-02 14:45:54] Fotografie: diretta 19, TE 0, righe con cambi 10
 [2027-01-02 14:56:14] Elenco: diretta 111, TE 0 (in seguimento: diretta 107, TE 1)
 [2027-01-02 14:56:33] Fotografie: diretta 10, TE 0, righe con cambi 5
+[2027-01-02 15:07:34] Fotografie: diretta 33, TE 0, righe con cambi 13
+[2027-01-02 15:17:41] Elenco: diretta 111, TE 0 (in seguimento: diretta 107, TE 1)
+[2027-01-02 15:18:14] Fotografie: diretta 20, TE 0, righe con cambi 13
+[2027-01-02 15:28:36] Fotografie: diretta 10, TE 0, righe con cambi 7
