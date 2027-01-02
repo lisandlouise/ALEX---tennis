@@ -1,22 +1,2 @@
-[2027-01-02 05:39:29] Modello: 2026-12-21; tornei top: 35
-[2027-01-02 05:39:29] Avvio: notifiche attive, filtro ATP/WTA
-[2027-01-02 05:47:02] Nuova partita: Quinn E. – Hoole C. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
-[2027-01-02 06:07:07] FINE 1° SET Sweeny D. – Harris L. 4-6, telegram ok
-[2027-01-02 06:14:05] FINE 1° SET Mayo A. – Bonzi B. 3-6, telegram ok
-[2027-01-02 06:24:39] FINE 1° SET Quinn E. – Hoole C. 7-5, telegram ok
-[2027-01-02 06:45:45] Fine partita: Mayo A. – Bonzi B.
-[2027-01-02 06:55:46] Fine partita: Sweeny D. – Harris L.
-[2027-01-02 07:00:47] Nuova partita: Gojo B. – Virtanen O. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
-[2027-01-02 07:03:17] Nuova partita: Shimabukuro S. – Basavareddy N. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
-[2027-01-02 07:15:45] Fine partita: Mikulskyte J. – Arango E.
-[2027-01-02 07:19:30] Fine partita: Quinn E. – Hoole C.
-[2027-01-02 07:30:03] FINE 1° SET Gojo B. – Virtanen O. 4-6, telegram ok
-[2027-01-02 07:39:05] FINE 1° SET Shimabukuro S. – Basavareddy N. 3-6, telegram ok
-[2027-01-02 07:43:18] Nuova partita: Mikulskyte J. – Arango E. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
-[2027-01-02 07:45:46] Fine partita: Timofeeva M. – Teichmann J.
-[2027-01-02 08:03:18] Nuova partita: Droguet T. – Sekulic P. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
-[2027-01-02 08:09:31] Fine partita: Gojo B. – Virtanen O.
-[2027-01-02 08:09:31] Fine partita: Mikulskyte J. – Arango E.
-[2027-01-02 08:33:16] Fine partita: Shimabukuro S. – Basavareddy N.
-[2027-01-02 08:34:16] FINE 1° SET Droguet T. – Sekulic P. 6-1, telegram ok
-[2027-01-02 09:25:46] Fine partita: Droguet T. – Sekulic P.
+[2027-01-02 11:12:51] Modello: 2026-12-21; tornei top: 35
+[2027-01-02 11:12:51] Avvio: notifiche attive, filtro ATP/WTA
