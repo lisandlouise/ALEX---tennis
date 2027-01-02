@@ -41,3 +41,9 @@
 [2027-01-02 03:04:31] FINE 1° SET Sramkova R. – Bronzetti L. 6-4, telegram ok
 [2027-01-02 03:11:00] Nuova partita: Svajda Z. – Dimitrov G. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
 [2027-01-02 03:13:31] FINE 1° SET Fearnley J. – Muller A. 6-4, telegram ok
+[2027-01-02 03:45:58] Fine partita: Fearnley J. – Muller A.
+[2027-01-02 03:47:22] FINE 1° SET Svajda Z. – Dimitrov G. 3-6, telegram ok
+[2027-01-02 03:49:18] FINE 1° SET Pigato L. – Sorribes Tormo S. 6-3, telegram ok
+[2027-01-02 03:53:28] Fine partita: Begu I. – Day K.
+[2027-01-02 03:55:59] Fine partita: Hewitt C. – Bu Y.
+[2027-01-02 04:07:16] Nuova partita: Zhang S. – Yaneva E. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
