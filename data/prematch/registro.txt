@@ -47,3 +47,9 @@
 [2027-01-02 12:56:39] Elenco: diretta 111, TE 0 (in seguimento: diretta 107, TE 1)
 [2027-01-02 12:57:46] Fotografie: diretta 33, TE 0, righe con cambi 10
 [2027-01-02 13:08:25] Fotografie: diretta 12, TE 0, righe con cambi 8
+[2027-01-02 13:18:36] Elenco: diretta 111, TE 0 (in seguimento: diretta 107, TE 1)
+[2027-01-02 13:18:58] Fotografie: diretta 3, TE 0, righe con cambi 2
+[2027-01-02 13:30:05] Fotografie: diretta 33, TE 0, righe con cambi 13
+[2027-01-02 13:35:06] Pinnacle: 60 eventi ATP/WTA (con i '(Games)'), 42 cambiati; richieste oggi 13/24
+[2027-01-02 13:40:31] Elenco: diretta 111, TE 0 (in seguimento: diretta 107, TE 1)
+[2027-01-02 13:41:08] Fotografie: diretta 12, TE 0, righe con cambi 9
