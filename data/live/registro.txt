@@ -1,15 +1,3 @@
-[2027-01-01 18:32:55] Modello: 2026-12-21; tornei top: 35
-[2027-01-01 18:32:55] Avvio: notifiche attive, filtro ATP/WTA
-[2027-01-01 22:11:43] Nuova partita: Friedsam A-L. – Siskova A. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
-[2027-01-01 22:11:45] Nuova partita: Maristany G. – Tse E. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
-[2027-01-01 22:11:46] Nuova partita: Stoiana M. – Gorgodze E. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
-[2027-01-01 22:34:33] FINE 1° SET Friedsam A-L. – Siskova A. 1-6, telegram ok
-[2027-01-01 22:51:36] FINE 1° SET Stoiana M. – Gorgodze E. 6-3, telegram ok
-[2027-01-01 22:52:06] FINE 1° SET Maristany G. – Tse E. 6-3, telegram ok
-[2027-01-01 23:19:45] Fine partita: Friedsam A-L. – Siskova A.
-[2027-01-01 23:28:31] Fine partita: Stoiana M. – Gorgodze E.
-[2027-01-01 23:33:33] Nuova partita: Burillo Escorihuela I. – Hontama M. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
-[2027-01-01 23:36:01] Fine partita: Maristany G. – Tse E.
-[2027-01-01 23:41:03] Nuova partita: Mandlik E. – Erjavec V. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
-[2027-01-01 23:44:49] Nuova partita: Grabher J. – Ku Y. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
-[2027-01-02 00:05:44] FINE 1° SET Burillo Escorihuela I. – Hontama M. 2-6, telegram ok
+[2027-01-02 00:06:10] Modello: 2026-12-21; tornei top: 35
+[2027-01-02 00:06:10] Giocate finte ricalcolate con i filtri sulle quote: 31
+[2027-01-02 00:06:10] Avvio: notifiche attive, filtro ATP/WTA
