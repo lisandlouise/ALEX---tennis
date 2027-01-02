@@ -1,2 +1,4 @@
 [2027-01-02 05:39:29] Modello: 2026-12-21; tornei top: 35
 [2027-01-02 05:39:29] Avvio: notifiche attive, filtro ATP/WTA
+[2027-01-02 05:47:02] Nuova partita: Quinn E. – Hoole C. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
+[2027-01-02 06:07:07] FINE 1° SET Sweeny D. – Harris L. 4-6, telegram ok
