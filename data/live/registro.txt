@@ -39,3 +39,5 @@
 [2027-01-02 03:00:59] Nuova partita: Pigato L. – Sorribes Tormo S. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
 [2027-01-02 03:03:20] FINE 1° SET Das A. – Jakupovic D. 6-3, telegram ok
 [2027-01-02 03:04:31] FINE 1° SET Sramkova R. – Bronzetti L. 6-4, telegram ok
+[2027-01-02 03:11:00] Nuova partita: Svajda Z. – Dimitrov G. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
+[2027-01-02 03:13:31] FINE 1° SET Fearnley J. – Muller A. 6-4, telegram ok
