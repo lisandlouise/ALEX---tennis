@@ -8,3 +8,6 @@
 [2027-01-02 06:55:46] Fine partita: Sweeny D. – Harris L.
 [2027-01-02 07:00:47] Nuova partita: Gojo B. – Virtanen O. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
 [2027-01-02 07:03:17] Nuova partita: Shimabukuro S. – Basavareddy N. (ATP - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
+[2027-01-02 07:15:45] Fine partita: Mikulskyte J. – Arango E.
+[2027-01-02 07:19:30] Fine partita: Quinn E. – Hoole C.
+[2027-01-02 07:30:03] FINE 1° SET Gojo B. – Virtanen O. 4-6, telegram ok
