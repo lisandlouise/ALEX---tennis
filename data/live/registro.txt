@@ -50,3 +50,7 @@
 [2027-01-02 04:09:44] Fine partita: Montgomery R. – Podoroska N.
 [2027-01-02 04:10:59] Nuova partita: Timofeeva M. – Teichmann J. (WTA - SINGOLARE: Brisbane (Australia) - Qualificaz), prematch 13 book
 [2027-01-02 04:17:15] Nuova partita: Mikulskyte J. – Arango E. (WTA - SINGOLARE: Auckland (Nuova Zelanda) - Qualif), prematch 13 book
+[2027-01-02 04:39:44] Fine partita: Das A. – Jakupovic D.
+[2027-01-02 04:45:17] FINE 1° SET Zhang S. – Yaneva E. 6-4, telegram ok
+[2027-01-02 04:55:59] Fine partita: Pigato L. – Sorribes Tormo S.
+[2027-01-02 05:02:48] FINE 1° SET Mikulskyte J. – Arango E. 4-6, telegram ok
